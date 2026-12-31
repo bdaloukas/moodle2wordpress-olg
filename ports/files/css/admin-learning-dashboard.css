@@ -1,0 +1,48 @@
+/* Scoped WordPress admin report styles; no public gameplay selectors. */
+.olg-learning-dashboard {
+    margin: 20px 0;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+}
+.olg-learning-dashboard h3,
+.olg-learning-dashboard h4 {
+    margin-top: 0;
+}
+.olg-dashboard-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0 20px;
+}
+.olg-dashboard-controls select {
+    max-width: 100%;
+}
+.olg-dashboard-table {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 12px 0 20px;
+}
+.olg-dashboard-table:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+.olg-analytics-table caption {
+    text-align: left;
+    font-weight: 600;
+    padding: 0 0 8px;
+    color: #1d2327;
+}
+.olg-analytics-table th,
+.olg-analytics-table td {
+    min-width: 90px;
+    font-variant-numeric: tabular-nums;
+    vertical-align: top;
+}
+.olg-dashboard-pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}

@@ -1,0 +1,33 @@
+{
+    "translation-revision-date": "",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "js\/mmogameui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "el",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "js_avatars": [
+                "Avatar"
+            ],
+            "js_code": [
+                "\u039a\u03c9\u03b4\u03b9\u03ba\u03cc\u03c2"
+            ],
+            "js_help": [
+                "\u0392\u03bf\u03ae\u03b8\u03b5\u03b9\u03b1"
+            ],
+            "js_name": [
+                "\u038c\u03bd\u03bf\u03bc\u03b1"
+            ],
+            "js_palette": [
+                "\u03a0\u03b1\u03bb\u03ad\u03c4\u03b1 \u03c7\u03c1\u03c9\u03bc\u03ac\u03c4\u03c9\u03bd"
+            ],
+            "js_sound": [
+                "\u0389\u03c7\u03bf\u03c2"
+            ]
+        }
+    }
+}

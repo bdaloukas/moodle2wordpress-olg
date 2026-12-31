@@ -1,0 +1,9 @@
+# Preserve exact bytes across operating systems. The adapter catalog and
+# historical reference archive are verified against byte-level SHA-256 hashes.
+* -text
+*.zip binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.mo binary
+*.mp3 binary

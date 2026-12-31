@@ -1,0 +1,1205 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Octopus Learning Games\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: octopus-learning-games\n"
+
+msgid "Answer-specific feedback"
+msgstr "Ανατροφοδότηση ανά απάντηση"
+
+msgid "Octopus Learning Games database upgrade failed. Check the database permissions."
+msgstr "Η αναβάθμιση της βάσης του Octopus Learning Games απέτυχε. Ελέγξτε τα δικαιώματα της βάσης."
+
+msgid "Hangman database upgrade failed. Check database permissions."
+msgstr "Η αναβάθμιση της βάσης δεδομένων για την Κρεμάλα απέτυχε. Ελέγξτε τα δικαιώματα της βάσης."
+
+msgid "Invalid game type."
+msgstr "Μη έγκυρος τύπος παιχνιδιού."
+
+msgid "Please select a question category."
+msgstr "Επιλέξτε κατηγορία ερωτήσεων."
+
+msgid "Create a separate game to change the game type."
+msgstr "Δημιουργήστε νέο παιχνίδι για να αλλάξετε τον τύπο του παιχνιδιού."
+
+msgid "Disable this Hangman game instead of deleting its saved history."
+msgstr "Απενεργοποιήστε αυτή την Κρεμάλα αντί να διαγράψετε το αποθηκευμένο ιστορικό της."
+
+msgid "Hangman Alone uses short-answer questions, one player, and less-practised words first. IRT and quiz feedback do not apply."
+msgstr "Η Κρεμάλα Alone χρησιμοποιεί ερωτήσεις σύντομης απάντησης, έναν παίκτη και δίνει προτεραιότητα στις λιγότερο εξασκημένες λέξεις. Δεν εφαρμόζονται το IRT και η ανατροφοδότηση Quiz."
+
+msgid "Hangman modes database upgrade required."
+msgstr "Απαιτείται αναβάθμιση της βάσης δεδομένων για τις λειτουργίες της Κρεμάλας."
+
+msgid "Create a separate Hangman game to change its mode."
+msgstr "Δημιουργήστε νέο παιχνίδι Κρεμάλα για αλλαγή λειτουργίας."
+
+msgid "Use the Hangman Step controls."
+msgstr "Χρησιμοποιήστε τα χειριστήρια του Hangman Step."
+
+msgid "No eligible short-answer questions."
+msgstr "Δεν υπάρχουν κατάλληλες ερωτήσεις σύντομης απάντησης."
+
+msgid "Unable to change the Hangman round. Refresh and retry."
+msgstr "Δεν ήταν δυνατή η αλλαγή του γύρου. Ανανεώστε τη σελίδα και προσπαθήστε ξανά."
+
+msgid "Hangman round updated."
+msgstr "Ο γύρος της Κρεμάλας ενημερώθηκε."
+
+msgid "Unavailable"
+msgstr "Μη διαθέσιμο"
+
+msgid "Start round"
+msgstr "Έναρξη γύρου"
+
+msgid "Reveal word"
+msgstr "Αποκάλυψη λέξης"
+
+msgid "Next round"
+msgstr "Επόμενος γύρος"
+
+msgid "Round"
+msgstr "Γύρος"
+
+msgid "Revealed"
+msgstr "Αποκαλύφθηκε"
+
+msgid "Guessing"
+msgstr "Προσπάθεια εύρεσης"
+
+msgid "Unable to load Hangman round."
+msgstr "Δεν ήταν δυνατή η φόρτωση του γύρου."
+
+msgid "Hangman uses short-answer questions. ADuel requires at least four distinct words. Step is controlled by the teacher. IRT and quiz feedback do not apply."
+msgstr "Η Κρεμάλα χρησιμοποιεί ερωτήσεις σύντομης απάντησης. Το ADuel απαιτεί τουλάχιστον τέσσερις διαφορετικές λέξεις. Το Step ελέγχεται από τον εκπαιδευτικό. Δεν εφαρμόζονται IRT και ανατροφοδότηση Quiz."
+
+msgid "Hangman multiplayer database upgrade is incomplete. Alone remains available."
+msgstr "Η αναβάθμιση της βάσης για τις λειτουργίες πολλών παικτών της Κρεμάλας δεν ολοκληρώθηκε. Το Alone παραμένει διαθέσιμο."
+
+msgid "Anagram database upgrade incomplete. Existing games remain available."
+msgstr "Η αναβάθμιση της βάσης του Αναγραμματισμού δεν ολοκληρώθηκε. Τα υπάρχοντα παιχνίδια παραμένουν διαθέσιμα."
+
+msgid "Create a separate Anagram game to change its mode."
+msgstr "Δημιουργήστε νέο παιχνίδι Αναγραμματισμού για αλλαγή λειτουργίας."
+
+msgid "Disable this Anagram game instead of deleting its saved history."
+msgstr "Απενεργοποιήστε αυτό το παιχνίδι Αναγραμματισμού αντί να διαγράψετε το αποθηκευμένο ιστορικό του."
+
+msgid "Anagram uses full-credit short-answer questions. Alone and Split allow retries. ADuel uses rounds of up to four words. Only heuristic selection is available."
+msgstr "Ο Αναγραμματισμός χρησιμοποιεί ερωτήσεις σύντομης απάντησης με βαθμό 100%. Τα Alone και Split επιτρέπουν επαναληπτικές προσπάθειες. Το ADuel χρησιμοποιεί γύρους έως τεσσάρων λέξεων. Διατίθεται μόνο ευρετική επιλογή."
+
+msgid "Anagram mode is not available in this version."
+msgstr "Η λειτουργία Αναγραμματισμού δεν είναι διαθέσιμη σε αυτή την έκδοση."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:270
+#, php-format
+msgid "%1$s recorded input rows; %2$s result rows."
+msgstr "%1$s καταγεγραμμένες εγγραφές εισόδου· %2$s εγγραφές αποτελεσμάτων."
+
+#: admin/mmogame-admin-grades.php:216
+#, php-format
+msgid "%d recorded events (aggregated)"
+msgstr "%d καταγεγραμμένα συμβάντα (συγκεντρωτικά)"
+
+#: admin/mmogame-admin-grades.php:217
+#, php-format
+msgid "%d source attempts (aggregated)"
+msgstr "%d αρχικές προσπάθειες (συγκεντρωτικά)"
+
+#: admin/mmogame-admin-grades.php:218
+#, php-format
+msgid "%d source records (expanded)"
+msgstr "%d αρχικές εγγραφές (αναλυτική ανάπτυξη)"
+
+#: admin/mmogame-admin-grades.php:218
+#, php-format
+msgid "%d stored records"
+msgstr "%d αποθηκευμένες εγγραφές"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:114
+msgid "Accepted inputs"
+msgstr "Αποδεκτές ενέργειες"
+
+#: admin/mmogame-admin-grades.php:280
+msgid "Additional learning event recording (site-wide):"
+msgstr "Πρόσθετη καταγραφή μαθησιακών συμβάντων (σε όλο τον ιστότοπο):"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:49
+msgid "Ambiguous order"
+msgstr "Αμφίσημη σειρά"
+
+#: admin/mmogame-admin-grades.php:173
+msgid "Anagram attempts"
+msgstr "Αναγραμματισμός – προσπάθειες"
+
+#: admin/mmogame-admin-grades.php:190
+msgid "Anagram race submissions"
+msgstr "Αναγραμματισμός – υποβολές σε αγώνα ταχύτητας"
+
+#: admin/mmogame-admin-grades.php:174
+msgid "Anagram rounds"
+msgstr "Αναγραμματισμός – γύροι"
+
+#: admin/mmogame-admin-grades.php:176
+msgid "Anagram shared seats"
+msgstr "Αναγραμματισμός – θέσεις παικτών"
+
+#: admin/mmogame-admin-grades.php:175
+msgid "Anagram shared words"
+msgstr "Αναγραμματισμός – κοινές λέξεις"
+
+#: admin/mmogame-admin-learning-dashboard.php:26
+msgid "Analysis view"
+msgstr "Προβολή ανάλυσης"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:303
+msgid "Analytics pages"
+msgstr "Σελίδες ανάλυσης"
+
+#: admin/mmogame-admin-learning-dashboard.php:50
+msgid "Analytics unavailable right now. The game may be busy or the selected session may have changed. Reload and retry."
+msgstr "Η ανάλυση δεν είναι διαθέσιμη αυτή τη στιγμή. Το παιχνίδι ίσως είναι απασχολημένο ή η επιλεγμένη περίοδος έχει αλλάξει. Ανανεώστε τη σελίδα και δοκιμάστε ξανά."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:10
+msgid "Attempt overview"
+msgstr "Επισκόπηση προσπαθειών"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:12
+msgid "Attempts by player"
+msgstr "Προσπάθειες ανά παίκτη"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:16
+msgid "Attempts by player and question"
+msgstr "Προσπάθειες ανά παίκτη και ερώτηση"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:14
+msgid "Attempts by question"
+msgstr "Προσπάθειες ανά ερώτηση"
+
+#: admin/mmogame-admin-grades.php:82
+msgid "Avatar"
+msgstr "Εικόνα προφίλ"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:198
+msgid "Change (pp)"
+msgstr "Μεταβολή (ποσοστιαίες μονάδες)"
+
+#: admin/mmogame-admin-learning-dashboard.php:22
+msgid "Choose a view to calculate metrics from this session’s stored records. Use the existing research CSV exports for the full data. Large reports are best loaded after play ends."
+msgstr "Επιλέξτε προβολή για να υπολογιστούν δείκτες από τις αποθηκευμένες εγγραφές της περιόδου. Χρησιμοποιήστε την εξαγωγή CSV για τα πλήρη δεδομένα. Προτιμήστε τη φόρτωση μεγάλων αναφορών μετά το τέλος του παιχνιδιού."
+
+#: admin/mmogame-admin-grades.php:68
+msgid "Collaborative Quiz report and CSV"
+msgstr "Αναφορά συνεργατικού Quiz και CSV"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:195
+msgid "Comparable repeated pairs"
+msgstr "Συγκρίσιμα ζεύγη με επανάληψη"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:172
+msgid "Comparable repetition"
+msgstr "Συγκρίσιμη επανάληψη"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:178
+msgid "Conflicting timestamp groups"
+msgstr "Ομάδες με αντικρουόμενες χρονικές σημάνσεις"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:61
+msgid "Context"
+msgstr "Πλαίσιο"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:141
+#: admin/includes/class-mmogame-learning-dashboard-view.php:39
+msgid "Correct"
+msgstr "Σωστό"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:220
+#: admin/includes/class-mmogame-learning-dashboard-view.php:47
+msgid "Correct → correct"
+msgstr "Σωστό → σωστό"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:220
+#: admin/includes/class-mmogame-learning-dashboard-view.php:46
+msgid "Correct → wrong"
+msgstr "Σωστό → λάθος"
+
+#: admin/mmogame-admin-grades.php:262
+msgid "Could not export this dataset. Refresh and retry."
+msgstr "Δεν ήταν δυνατή η εξαγωγή του συνόλου δεδομένων. Ανανεώστε τη σελίδα και δοκιμάστε ξανά."
+
+#: admin/mmogame-admin-grades.php:154
+msgid "Could not export this session. Refresh and retry."
+msgstr "Δεν ήταν δυνατή η εξαγωγή της περιόδου. Ανανεώστε τη σελίδα και δοκιμάστε ξανά."
+
+#: admin/mmogame-admin-grades.php:302
+msgid "Could not save event recording setting."
+msgstr "Δεν ήταν δυνατή η αποθήκευση της ρύθμισης καταγραφής συμβάντων."
+
+#: admin/mmogame-admin-grades.php:178
+msgid "Crossword participants"
+msgstr "Σταυρόλεξο – συμμετέχοντες"
+
+#: admin/mmogame-admin-grades.php:177
+msgid "Crossword rounds"
+msgstr "Σταυρόλεξο – γύροι"
+
+#: admin/mmogame-admin-grades.php:187
+msgid "Crossword words"
+msgstr "Σταυρόλεξο – λέξεις"
+
+#: admin/mmogame-admin-grades.php:53
+msgid "Current"
+msgstr "Τρέχουσα"
+
+#: admin/mmogame-admin-grades.php:45
+msgid "Current session:"
+msgstr "Τρέχουσα περίοδος παιχνιδιού:"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:278
+msgid "Current session: counts may change as play continues."
+msgstr "Τρέχουσα περίοδος παιχνιδιού: οι μετρήσεις ενδέχεται να αλλάξουν όσο συνεχίζεται το παιχνίδι."
+
+#: admin/mmogame-admin-grades.php:211
+msgid "Dataset"
+msgstr "Σύνολο δεδομένων"
+
+#: admin/mmogame-admin-grades.php:288
+msgid "Disable additional recording"
+msgstr "Απενεργοποίηση πρόσθετης καταγραφής"
+
+#: admin/mmogame-admin-grades.php:281
+#: admin/mmogame-admin-grades.php:46
+msgid "Disabled"
+msgstr "Απενεργοποιημένο"
+
+#: admin/mmogame-admin-grades.php:288
+msgid "Enable additional recording"
+msgstr "Ενεργοποίηση πρόσθετης καταγραφής"
+
+#: admin/mmogame-admin-grades.php:281
+#: admin/mmogame-admin-grades.php:46
+msgid "Enabled"
+msgstr "Ενεργοποιημένο"
+
+#: admin/mmogame-admin-learning-dashboard.php:43
+msgid "Event counts describe observed accepted actions only. Shared contexts and WordSearch finds have no individual transition rates; PWN proposals are not scored responses. Recording may have been off."
+msgstr "Τα πλήθη συμβάντων αφορούν μόνο καταγεγραμμένες αποδεκτές ενέργειες. Για κοινά πλαίσια και εντοπισμούς λέξεων στο WordSearch δεν υπολογίζονται ποσοστά ατομικών μεταβάσεων. Οι προτάσεις στο PWN δεν αποτελούν βαθμολογημένες απαντήσεις. Η καταγραφή ενδέχεται να ήταν απενεργοποιημένη."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:11
+msgid "Event overview"
+msgstr "Επισκόπηση συμβάντων"
+
+#: admin/mmogame-admin-grades.php:205
+msgid "Event reports use recorded accepted actions only. Shared contexts and unlinked moves are not individual item transitions. Recording may have been off for part of this session; the audit reports observed counts and denominators, not recording coverage."
+msgstr "Οι αναφορές συμβάντων χρησιμοποιούν μόνο τις καταγεγραμμένες αποδεκτές ενέργειες. Τα κοινά πλαίσια και οι μη συσχετισμένες κινήσεις δεν αποτελούν μεταβάσεις απαντήσεων μεμονωμένων παικτών. Η καταγραφή ενδέχεται να ήταν απενεργοποιημένη για μέρος της περιόδου. Η επισκόπηση αναφέρει παρατηρούμενα πλήθη και παρονομαστές, όχι την πληρότητα της καταγραφής."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:13
+msgid "Events by player"
+msgstr "Συμβάντα ανά παίκτη"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:17
+msgid "Events by player and question"
+msgstr "Συμβάντα ανά παίκτη και ερώτηση"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:15
+msgid "Events by question"
+msgstr "Συμβάντα ανά ερώτηση"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:173
+msgid "Ever lost"
+msgstr "Λάθος μετά από αρχικά σωστή απάντηση"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:223
+msgid "Ever lost (count)"
+msgstr "Λάθος μετά από αρχικά σωστή απάντηση (πλήθος)"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:173
+msgid "Ever recovered"
+msgstr "Τουλάχιστον μία ανάκτηση"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:221
+msgid "Ever recovered (n/N)"
+msgstr "Τουλάχιστον μία ανάκτηση (n/N)"
+
+#: admin/mmogame-admin-grades.php:77
+msgid "Export grades CSV"
+msgstr "Εξαγωγή βαθμολογιών σε CSV"
+
+#: admin/mmogame-admin-grades.php:222
+msgid "Export research CSV"
+msgstr "Εξαγωγή ερευνητικών δεδομένων σε CSV"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:256
+msgid "Export this view (full CSV)"
+msgstr "Εξαγωγή αυτής της προβολής (πλήρες CSV)"
+
+#: admin/mmogame-admin-grades.php:200
+msgid "Exports use internal player IDs, not account names. Data from a current session may be incomplete. Each file describes stored records, not necessarily completed attempts."
+msgstr "Οι εξαγωγές χρησιμοποιούν εσωτερικά αναγνωριστικά παικτών και όχι ονόματα λογαριασμών. Τα δεδομένα της τρέχουσας περιόδου ενδέχεται να είναι ελλιπή. Κάθε αρχείο περιγράφει αποθηκευμένες εγγραφές, όχι κατ’ ανάγκη ολοκληρωμένες προσπάθειες."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:222
+msgid "Final maintenance (n/N)"
+msgstr "Τελική διατήρηση ορθότητας (n/N)"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:221
+msgid "Final recovery (n/N)"
+msgstr "Τελική ανάκτηση ορθότητας (n/N)"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:306
+msgid "First"
+msgstr "Πρώτη"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:196
+msgid "First accuracy (n/N)"
+msgstr "Αρχική ορθότητα (n/N)"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:197
+msgid "First accuracy, repeated (n/N)"
+msgstr "Αρχική ορθότητα, με επανάληψη (n/N)"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:171
+msgid "First scored"
+msgstr "Πρώτη βαθμολογημένη απάντηση"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:51
+msgid "Found targets only"
+msgstr "Μόνο στόχοι που εντοπίστηκαν"
+
+#: admin/mmogame-admin-grades.php:23
+msgid "Game"
+msgstr "Παιχνίδι"
+
+#: admin/mmogame-admin-grades.php:32
+msgid "Game not found."
+msgstr "Το παιχνίδι δεν βρέθηκε."
+
+#: admin/mmogame-admin-grades.php:83
+msgid "Grade"
+msgstr "Βαθμολογία"
+
+#: admin/mmogame-admin-grades.php:81
+msgid "Grade ID"
+msgstr "Αναγνωριστικό βαθμολογίας"
+
+#: admin/mmogame-admin-grades.php:48
+msgid "Grade records"
+msgstr "Εγγραφές βαθμολογίας"
+
+#: admin/class-mmogame-admin-question-bank.php:98
+#: admin/class-mmogame-admin-question-bank.php:99
+#: admin/mmogame-admin-grades.php:17
+msgid "Grades and history"
+msgstr "Βαθμολογίες και ιστορικό"
+
+#: admin/mmogame-admin-grades.php:171
+msgid "Hangman attempts"
+msgstr "Κρεμάλα – προσπάθειες"
+
+#: admin/mmogame-admin-grades.php:172
+msgid "Hangman series"
+msgstr "Κρεμάλα – σειρές"
+
+#: admin/mmogame-admin-grades.php:53
+msgid "History"
+msgstr "Ιστορική"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:120
+msgid "Incomplete"
+msgstr "Ημιτελείς"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:78
+msgid "Individual"
+msgstr "Ατομικό"
+
+#: admin/mmogame-admin-learning-dashboard.php:39
+msgid "Invalid analytics view or page. Choose a view again."
+msgstr "Μη έγκυρη προβολή ή σελίδα ανάλυσης. Επιλέξτε ξανά προβολή."
+
+#: admin/mmogame-admin-grades.php:124
+msgid "Invalid game or session."
+msgstr "Μη έγκυρο παιχνίδι ή περίοδος."
+
+#: admin/mmogame-admin-grades.php:234
+msgid "Invalid game, session or dataset."
+msgstr "Μη έγκυρο παιχνίδι, περίοδος ή σύνολο δεδομένων."
+
+#: admin/mmogame-admin-grades.php:298
+msgid "Invalid recording setting or database schema."
+msgstr "Μη έγκυρη ρύθμιση καταγραφής ή σχήμα βάσης δεδομένων."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:311
+msgid "Last"
+msgstr "Τελευταία"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:196
+msgid "Last accuracy (n/N)"
+msgstr "Τελική ορθότητα (n/N)"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:197
+msgid "Last accuracy, repeated (n/N)"
+msgstr "Τελική ορθότητα, με επανάληψη (n/N)"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:171
+msgid "Last scored"
+msgstr "Τελευταία βαθμολογημένη απάντηση"
+
+#: admin/mmogame-admin-learning-dashboard.php:12
+msgid "Learning analytics"
+msgstr "Μαθησιακή αναλυτική"
+
+#: admin/mmogame-admin-grades.php:276
+msgid "Learning event recording unavailable until the database upgrade succeeds."
+msgstr "Η καταγραφή μαθησιακών συμβάντων δεν είναι διαθέσιμη μέχρι να ολοκληρωθεί επιτυχώς η αναβάθμιση της βάσης δεδομένων."
+
+#: admin/mmogame-admin-grades.php:202
+msgid "Learning reports describe repeated individual answers within this session (Quiz, Hangman and individual Anagram). Skip, timeout, incomplete and ambiguous records are reported separately; they are not retention-test results."
+msgstr "Οι μαθησιακές αναφορές περιγράφουν επαναλαμβανόμενες ατομικές απαντήσεις εντός της περιόδου (Quiz, Hangman και ατομικό Anagram). Οι παραλείψεις, λήξεις χρόνου, ημιτελείς και αμφίσημες εγγραφές αναφέρονται ξεχωριστά· δεν αποτελούν αποτελέσματα τεστ διατήρησης."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:195
+msgid "Linked pairs"
+msgstr "Συσχετισμένα ζεύγη παίκτη–ερώτησης"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:138
+msgid "Linked rows"
+msgstr "Συσχετισμένες εγγραφές"
+
+#: admin/mmogame-admin-grades.php:83
+msgid "Mastered"
+msgstr "Κατακτημένες γνώσεις"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:61
+msgid "Mode"
+msgstr "Τρόπος παιχνιδιού"
+
+#: admin/mmogame-admin-grades.php:84
+msgid "Modified"
+msgstr "Τροποποιήθηκε"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:310
+msgid "Next"
+msgstr "Επόμενη"
+
+#: admin/mmogame-admin-grades.php:82
+msgid "Nickname"
+msgstr "Ψευδώνυμο"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:35
+msgid "No"
+msgstr "Όχι"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:119
+msgid "No answer"
+msgstr "Χωρίς απάντηση"
+
+#: admin/mmogame-admin-grades.php:79
+msgid "No common grade records for this session. Some collaborative modes have separate reports."
+msgstr "Δεν υπάρχουν κοινές εγγραφές βαθμολογίας για αυτή την περίοδο. Ορισμένοι συνεργατικοί τρόποι διαθέτουν ξεχωριστές αναφορές."
+
+#: admin/mmogame-admin-learning-dashboard.php:14
+msgid "No individual attempt or event analytics for this session. Some collaborative Quiz modes have separate reports."
+msgstr "Δεν υπάρχουν διαθέσιμες αναλύσεις ατομικών προσπαθειών ή συμβάντων για αυτή την περίοδο. Ορισμένοι συνεργατικοί τρόποι του Quiz διαθέτουν ξεχωριστές αναφορές."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:281
+msgid "No observed rows for this view. A zero count does not establish that no game activity occurred."
+msgstr "Δεν βρέθηκαν καταγεγραμμένες εγγραφές για αυτή την προβολή. Το μηδενικό πλήθος δεν αποδεικνύει απουσία δραστηριότητας στο παιχνίδι."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:282
+msgid "No rows on this page. Return to the first page."
+msgstr "Δεν υπάρχουν εγγραφές σε αυτή τη σελίδα. Επιστρέψτε στην πρώτη σελίδα."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:52
+msgid "No scored response"
+msgstr "Χωρίς βαθμολογημένη απάντηση"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:172
+msgid "Observed pattern"
+msgstr "Παρατηρούμενο πρότυπο"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:295
+msgid "Observed practice outcomes"
+msgstr "Παρατηρούμενα αποτελέσματα εξάσκησης"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:48
+msgid "One scored response"
+msgstr "Μία βαθμολογημένη απάντηση"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:118
+msgid "Open"
+msgstr "Ανοικτές"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:143
+msgid "Other recorded outcomes"
+msgstr "Άλλες καταγεγραμμένες εκβάσεις"
+
+#: admin/mmogame-admin-grades.php:180
+msgid "PWN participants"
+msgstr "PWN – συμμετέχοντες"
+
+#: admin/mmogame-admin-grades.php:179
+msgid "PWN rounds"
+msgstr "PWN – γύροι"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:318
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr "Σελίδα %1$s από %2$s"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:299
+msgid "Percentages show the numerator/denominator where defined. A dash means not applicable or not known, never zero. First and last refer to observed practice, not retention assessments."
+msgstr "Όπου ορίζονται, τα ποσοστά εμφανίζονται μαζί με τον αριθμητή/παρονομαστή. Η παύλα δηλώνει μη εφαρμόσιμη ή άγνωστη τιμή, ποτέ μηδέν. Η πρώτη και η τελευταία απάντηση αφορούν την παρατηρούμενη εξάσκηση, όχι αξιολογήσεις διατήρησης της μάθησης."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:64
+#: admin/mmogame-admin-grades.php:81
+msgid "Player ID"
+msgstr "Αναγνωριστικό παίκτη"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:307
+msgid "Previous"
+msgstr "Προηγούμενη"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:67
+msgid "Question ID"
+msgstr "Αναγνωριστικό ερώτησης"
+
+#: admin/mmogame-admin-grades.php:169
+msgid "Question statistics"
+msgstr "Στατιστικά ερωτήσεων"
+
+#: admin/mmogame-admin-grades.php:170
+msgid "Quiz attempts"
+msgstr "Quiz – προσπάθειες"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:294
+msgid "Recorded activity"
+msgstr "Καταγεγραμμένη δραστηριότητα"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:176
+msgid "Recorded intervening reveal"
+msgstr "Καταγεγραμμένη ενδιάμεση αποκάλυψη"
+
+#: admin/mmogame-admin-grades.php:168
+msgid "Recorded learning events"
+msgstr "Καταγεγραμμένα μαθησιακά συμβάντα"
+
+#: admin/mmogame-admin-grades.php:282
+msgid "Records future accepted actions in the supported games using internal player IDs. No historic backfill or raw answers. Enable only when appropriate for your classroom data collection. Disabling does not erase existing events."
+msgstr "Καταγράφει μελλοντικές αποδεκτές ενέργειες στα υποστηριζόμενα παιχνίδια, χρησιμοποιώντας εσωτερικά αναγνωριστικά παικτών. Δεν γίνεται αναδρομική συμπλήρωση ούτε καταγράφεται το ακατέργαστο περιεχόμενο απαντήσεων. Ενεργοποιήστε τη μόνο όταν είναι κατάλληλη για τη συλλογή δεδομένων στην τάξη σας. Η απενεργοποίηση δεν διαγράφει υπάρχοντα συμβάντα."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:226
+msgid "Recoveries with recorded intervening reveal (count)"
+msgstr "Ανακτήσεις με καταγεγραμμένη ενδιάμεση αποκάλυψη (πλήθος)"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:297
+msgid "Recovery and maintenance"
+msgstr "Ανάκτηση και διατήρηση ορθότητας"
+
+#: admin/mmogame-admin-grades.php:198
+msgid "Research data (CSV)"
+msgstr "Ερευνητικά δεδομένα (CSV)"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:116
+msgid "Resolved proposals"
+msgstr "Προτάσεις που επιλύθηκαν"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:113
+msgid "Reveals"
+msgstr "Αποκαλύψεις"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:116
+msgid "Revotes"
+msgstr "Επαναληπτικές ψηφοφορίες"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:141
+msgid "Scored"
+msgstr "Βαθμολογημένες"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:142
+msgid "Scored accuracy (n/N)"
+msgstr "Ορθότητα βαθμολογημένων ενεργειών (n/N)"
+
+#: admin/mmogame-admin-grades.php:24
+msgid "Select game"
+msgstr "Επιλογή παιχνιδιού"
+
+#: admin/mmogame-admin-grades.php:47
+msgid "Session"
+msgstr "Περίοδος παιχνιδιού"
+
+#: admin/mmogame-admin-grades.php:57
+#, php-format
+msgid "Session %d"
+msgstr "Περίοδος παιχνιδιού %d"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:79
+msgid "Shared"
+msgstr "Κοινό"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:50
+msgid "Shared context"
+msgstr "Κοινό πλαίσιο"
+
+#: admin/mmogame-admin-learning-dashboard.php:32
+msgid "Show analytics"
+msgstr "Εμφάνιση ανάλυσης"
+
+#: admin/mmogame-admin-grades.php:29
+msgid "Show history"
+msgstr "Εμφάνιση ιστορικού"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:273
+#, php-format
+msgid "Showing %1$s–%2$s."
+msgstr "Εμφάνιση %1$s–%2$s."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:115
+#: admin/includes/class-mmogame-learning-dashboard-view.php:118
+msgid "Skips"
+msgstr "Παραλείψεις"
+
+#: admin/mmogame-admin-grades.php:182
+msgid "Snakes participants"
+msgstr "Φιδάκι – συμμετέχοντες"
+
+#: admin/mmogame-admin-grades.php:181
+msgid "Snakes rounds"
+msgstr "Φιδάκι – γύροι"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:59
+msgid "Source"
+msgstr "Πηγή"
+
+#: admin/mmogame-admin-grades.php:48
+msgid "Status"
+msgstr "Κατάσταση"
+
+#: admin/mmogame-admin-grades.php:60
+msgid "Stored record counts"
+msgstr "Πλήθη αποθηκευμένων εγγραφών"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:135
+msgid "Stored rows"
+msgstr "Αποθηκευμένες εγγραφές"
+
+#: admin/mmogame-admin-grades.php:184
+msgid "Syllable participants"
+msgstr "Συλλαβές – συμμετέχοντες"
+
+#: admin/mmogame-admin-grades.php:183
+msgid "Syllable rounds"
+msgstr "Συλλαβές – γύροι"
+
+#: admin/mmogame-admin-grades.php:188
+msgid "Syllable targets"
+msgstr "Συλλαβές – στόχοι"
+
+#: admin/mmogame-admin-grades.php:41
+msgid "That session does not belong to this game."
+msgstr "Η περίοδος αυτή δεν ανήκει στο συγκεκριμένο παιχνίδι."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:257
+msgid "The export includes all result rows, not just this page."
+msgstr "Η εξαγωγή περιλαμβάνει όλες τις εγγραφές αποτελεσμάτων, όχι μόνο αυτή τη σελίδα."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:119
+msgid "Timeouts"
+msgstr "Λήξεις χρόνου"
+
+#: admin/mmogame-admin-learning-dashboard.php:55
+msgid "Unable to compute analytics. Check that the database upgrade completed and reload."
+msgstr "Αδυναμία υπολογισμού της ανάλυσης. Ελέγξτε ότι ολοκληρώθηκε η αναβάθμιση της βάσης δεδομένων και ανανεώστε τη σελίδα."
+
+#: admin/mmogame-admin-grades.php:111
+msgid "Unable to read game history. Check the database upgrade and retry."
+msgstr "Αδυναμία ανάγνωσης του ιστορικού του παιχνιδιού. Ελέγξτε την αναβάθμιση της βάσης δεδομένων και δοκιμάστε ξανά."
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:113
+msgid "Unlinked misses"
+msgstr "Αποτυχημένες ενέργειες χωρίς συσχέτιση"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:136
+msgid "Unlinked rows"
+msgstr "Μη συσχετισμένες εγγραφές"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:120
+msgid "Unscored"
+msgstr "Χωρίς βαθμολόγηση"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:114
+msgid "Unscored submissions"
+msgstr "Μη βαθμολογημένες υποβολές"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:115
+msgid "Waiting proposals"
+msgstr "Προτάσεις σε αναμονή"
+
+#: admin/mmogame-admin-grades.php:186
+msgid "WordSearch participants"
+msgstr "Κρυπτόλεξο – συμμετέχοντες"
+
+#: admin/mmogame-admin-grades.php:185
+msgid "WordSearch rounds"
+msgstr "Κρυπτόλεξο – γύροι"
+
+#: admin/mmogame-admin-grades.php:189
+msgid "WordSearch targets"
+msgstr "Κρυπτόλεξο – στόχοι"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:142
+#: admin/includes/class-mmogame-learning-dashboard-view.php:39
+msgid "Wrong"
+msgstr "Λάθος"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:219
+#: admin/includes/class-mmogame-learning-dashboard-view.php:45
+msgid "Wrong → correct"
+msgstr "Λάθος → σωστό"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:219
+#: admin/includes/class-mmogame-learning-dashboard-view.php:44
+msgid "Wrong → wrong"
+msgstr "Λάθος → λάθος"
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:35
+msgid "Yes"
+msgstr "Ναι"
+
+#: admin/mmogame-admin-grades.php:11
+msgid "You do not have permission to access this page."
+msgstr "Δεν διαθέτετε δικαίωμα πρόσβασης σε αυτή τη σελίδα."
+
+#: admin/mmogame-admin-grades.php:293
+msgid "You do not have permission to change event recording."
+msgstr "Δεν διαθέτετε δικαίωμα αλλαγής της καταγραφής συμβάντων."
+
+#: admin/mmogame-admin-grades.php:119
+msgid "You do not have permission to export grades."
+msgstr "Δεν διαθέτετε δικαίωμα εξαγωγής βαθμολογιών."
+
+#: admin/mmogame-admin-grades.php:228
+msgid "You do not have permission to export research data."
+msgstr "Δεν διαθέτετε δικαίωμα εξαγωγής ερευνητικών δεδομένων."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:577
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:397
+msgid "A category is required."
+msgstr "Απαιτείται κατηγορία."
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:412
+msgid "A database error occurred. Please try again or check the WordPress debug log."
+msgstr "Παρουσιάστηκε σφάλμα βάσης δεδομένων. Δοκιμάστε ξανά ή ελέγξτε το αρχείο καταγραφής σφαλμάτων του WordPress."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:597
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:401
+msgid "A multichoice question needs at least one correct answer with fraction > 0."
+msgstr "Μια ερώτηση πολλαπλής επιλογής χρειάζεται τουλάχιστον μία σωστή απάντηση με συντελεστή βαθμολόγησης μεγαλύτερο από 0."
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:177
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:313
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:42
+msgid "Actions"
+msgstr "Ενέργειες"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:581
+msgid "Add Question"
+msgstr "Προσθήκη ερώτησης"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:471
+msgid "Add question"
+msgstr "Προσθήκη ερώτησης"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:605
+msgid "All question types"
+msgstr "Όλοι οι τύποι ερωτήσεων"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:542
+msgid "Answer text"
+msgstr "Κείμενο απάντησης"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:536
+msgid "Answers"
+msgstr "Απαντήσεις"
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:587
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:400
+msgid "At least one answer is required."
+msgstr "Απαιτείται τουλάχιστον μία απάντηση."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:342
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:413
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:583
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:493
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:596
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:313
+msgid "Category"
+msgstr "Κατηγορία"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:612
+msgid "Clear question filters"
+msgstr "Εκκαθάριση φίλτρων"
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:208
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:192
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:213
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:260
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:331
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:326
+msgid "Delete this question?"
+msgstr "Να διαγραφεί αυτή η ερώτηση;"
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:203
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:187
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:208
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:255
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:325
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:98
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:471
+msgid "Edit question"
+msgstr "Επεξεργασία ερώτησης"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:588
+msgid "Existing questions"
+msgstr "Υπάρχουσες ερωτήσεις"
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:672
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:407
+msgid "Failed to delete answers."
+msgstr "Δεν ήταν δυνατή η διαγραφή των απαντήσεων."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:729
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:410
+msgid "Failed to delete old answers."
+msgstr "Δεν ήταν δυνατή η διαγραφή των παλαιών απαντήσεων."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:682
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:408
+msgid "Failed to delete question."
+msgstr "Δεν ήταν δυνατή η διαγραφή της ερώτησης."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:746
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:411
+msgid "Failed to insert answer."
+msgstr "Δεν ήταν δυνατή η εισαγωγή της απάντησης."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:645
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:404
+msgid "Failed to insert question."
+msgstr "Δεν ήταν δυνατή η εισαγωγή της ερώτησης."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:625
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:402
+msgid "Failed to update question."
+msgstr "Δεν ήταν δυνατή η ενημέρωση της ερώτησης."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:426
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:611
+msgid "Filter"
+msgstr "Φιλτράρισμα"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:537
+msgid "For multichoice, enter one or more correct answers with fraction 1. For incorrect answers, enter 0."
+msgstr "Για ερώτηση πολλαπλής επιλογής, δηλώστε μία ή περισσότερες σωστές απαντήσεις με συντελεστή 1 και τις λανθασμένες με 0."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:538
+msgid "For shortanswer, enter the accepted correct answers with fraction 1."
+msgstr "Για ερώτηση σύντομης απάντησης, δηλώστε τις αποδεκτές σωστές απαντήσεις με συντελεστή 1."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:543
+msgid "Fraction"
+msgstr "Συντελεστής βαθμολόγησης"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:525
+msgid "General feedback"
+msgstr "Γενική ανατροφοδότηση"
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:30
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:313
+msgid "ID"
+msgstr "Αναγνωριστικό"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:455
+msgid "Invalid question filters. Choose filters again."
+msgstr "Μη έγκυρα φίλτρα ερωτήσεων. Επιλέξτε ξανά τα φίλτρα."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:580
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:398
+msgid "Invalid question type."
+msgstr "Μη έγκυρος τύπος ερώτησης."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:664
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:406
+msgid "Invalid question."
+msgstr "Μη έγκυρη ερώτηση."
+
+#: admin/includes/class-mmogame-admin-question-list.php:69
+msgid "Multiple choice"
+msgstr "Πολλαπλής επιλογής"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:388
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:44
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:479
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:177
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:31
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:313
+msgid "Name"
+msgstr "Όνομα"
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:309
+msgid "No questions found."
+msgstr "Δεν βρέθηκαν ερωτήσεις."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:467
+msgid "Octopus Learning Games Questions"
+msgstr "Ερωτήσεις Octopus Learning Games"
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:649
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:405
+msgid "Question added."
+msgstr "Η ερώτηση προστέθηκε."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:684
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:409
+msgid "Question deleted."
+msgstr "Η ερώτηση διαγράφηκε."
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:281
+msgid "Question list pages"
+msgstr "Σελίδες λίστας ερωτήσεων"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:513
+msgid "Question text"
+msgstr "Κείμενο ερώτησης"
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:583
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:399
+msgid "Question text is required."
+msgstr "Απαιτείται το κείμενο της ερώτησης."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:502
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:603
+msgid "Question type"
+msgstr "Τύπος ερώτησης"
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:628
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:403
+msgid "Question updated."
+msgstr "Η ερώτηση ενημερώθηκε."
+
+#: admin/class-mmogame-admin-question-bank.php:80
+#: admin/class-mmogame-admin-question-bank.php:81
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:177
+msgid "Questions"
+msgstr "Ερωτήσεις"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:592
+msgid "Search questions by name, text or ID"
+msgstr "Αναζήτηση ερωτήσεων με όνομα, κείμενο ή αναγνωριστικό"
+
+#: admin/includes/class-mmogame-admin-question-list.php:70
+msgid "Short answer"
+msgstr "Σύντομης απάντησης"
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:275
+#, php-format
+msgid "Showing %1$s–%2$s of %3$s matching questions."
+msgstr "Εμφάνιση %1$s–%2$s από %3$s ερωτήσεις που αντιστοιχούν στα φίλτρα."
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:574
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:396
+msgid "The question name is required."
+msgstr "Απαιτείται το όνομα της ερώτησης."
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:413
+msgid "The requested operation failed."
+msgstr "Η ζητούμενη ενέργεια απέτυχε."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:98
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:313
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:35
+msgid "Type"
+msgstr "Τύπος"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:461
+msgid "Unable to load this question list. Refresh and retry."
+msgstr "Δεν ήταν δυνατή η φόρτωση της λίστας ερωτήσεων. Ανανεώστε τη σελίδα και δοκιμάστε ξανά."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:581
+msgid "Update Question"
+msgstr "Ενημέρωση ερώτησης"
+
+#: admin/class-mmogame-gift-exporter.php:60
+#: admin/class-mmogame-gift-importer.php:149
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:448
+msgid "You are not allowed to access this page."
+msgstr "Δεν έχετε δικαίωμα πρόσβασης σε αυτή τη σελίδα."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:598
+msgid "— All categories —"
+msgstr "— Όλες οι κατηγορίες —"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:496
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:70
+msgid "— Select category —"
+msgstr "— Επιλογή κατηγορίας —"
+
+msgid "Check question quality on this page"
+msgstr "Έλεγχος ποιότητας ερωτήσεων σε αυτή τη σελίδα"
+
+msgid "Unable to check question quality. Refresh and retry."
+msgstr "Δεν ήταν δυνατός ο έλεγχος ποιότητας των ερωτήσεων. Ανανεώστε τη σελίδα και δοκιμάστε ξανά."
+
+msgid "Checked %1$s questions on this page; %2$s have warnings; %3$s have missing feedback."
+msgstr "Ελέγχθηκαν %1$s ερωτήσεις σε αυτή τη σελίδα· %2$s έχουν προειδοποιήσεις και %3$s ελλιπή ανατροφοδότηση."
+
+msgid "These checks are advisory. Review flagged questions before changing them; no data is modified."
+msgstr "Οι έλεγχοι είναι συμβουλευτικοί. Εξετάστε τις επισημασμένες ερωτήσεις πριν τις αλλάξετε· δεν τροποποιούνται δεδομένα."
+
+msgid "Non-empty answers: %1$s/%2$s; full credit: %3$s."
+msgstr "Μη κενές απαντήσεις: %1$s/%2$s· πλήρης βαθμολογία: %3$s."
+
+msgid "No issues detected by this check."
+msgstr "Δεν εντοπίστηκαν προβλήματα από αυτόν τον έλεγχο."
+
+msgid "Quality check"
+msgstr "Έλεγχος ποιότητας"
+
+msgid "Missing question name."
+msgstr "Λείπει το όνομα της ερώτησης."
+
+msgid "Missing stored question text."
+msgstr "Λείπει το αποθηκευμένο κείμενο της ερώτησης."
+
+msgid "Question category is missing."
+msgstr "Λείπει η κατηγορία της ερώτησης."
+
+msgid "Unsupported question type."
+msgstr "Μη υποστηριζόμενος τύπος ερώτησης."
+
+msgid "No non-empty answers."
+msgstr "Δεν υπάρχουν μη κενές απαντήσεις."
+
+msgid "One or more stored answers are empty."
+msgstr "Μία ή περισσότερες αποθηκευμένες απαντήσεις είναι κενές."
+
+msgid "Answer fraction outside the range -1 to 1."
+msgstr "Συντελεστής βαθμολογίας απάντησης εκτός του διαστήματος -1 έως 1."
+
+msgid "No answer with positive credit."
+msgstr "Καμία απάντηση δεν έχει θετική βαθμολογία."
+
+msgid "Positive credit exists, but no answer has fraction 1."
+msgstr "Υπάρχει θετική βαθμολογία, αλλά καμία απάντηση δεν έχει συντελεστή 1."
+
+msgid "Fewer than two non-empty multiple-choice options."
+msgstr "Λιγότερες από δύο μη κενές επιλογές στην ερώτηση πολλαπλής επιλογής."
+
+msgid "All non-empty multiple-choice options have positive credit."
+msgstr "Όλες οι μη κενές επιλογές έχουν θετική βαθμολογία."
+
+msgid "No general feedback."
+msgstr "Δεν υπάρχει γενική ανατροφοδότηση."
+
+msgid "Some non-empty answers lack specific feedback."
+msgstr "Ορισμένες μη κενές απαντήσεις δεν έχουν ειδική ανατροφοδότηση."
+
+msgid "Answer fractions must be numbers between -1 and 1."
+msgstr "Οι συντελεστές βαθμολογίας των απαντήσεων πρέπει να είναι αριθμοί μεταξύ -1 και 1."
+
+msgid "Incomplete or invalid question form. Reload and retry."
+msgstr "Ελλιπής ή μη έγκυρη φόρμα ερώτησης. Ανανεώστε τη σελίδα και δοκιμάστε ξανά."
+
+msgid "Question editing requires InnoDB question-bank tables."
+msgstr "Η επεξεργασία ερωτήσεων απαιτεί πίνακες InnoDB στην τράπεζα ερωτήσεων."
+
+msgid "Question operation failed. Check the database before retrying."
+msgstr "Η ενέργεια στην ερώτηση απέτυχε. Ελέγξτε τη βάση δεδομένων πριν δοκιμάσετε ξανά."
+
+msgid "Select an existing question category."
+msgstr "Επιλέξτε υπάρχουσα κατηγορία ερωτήσεων."
+
+msgid "The question changed since this form was opened. Reload before editing."
+msgstr "Η ερώτηση άλλαξε από τότε που ανοίξατε τη φόρμα. Ανανεώστε τη σελίδα πριν την επεξεργαστείτε."
+
+msgid "The question name is required and must be at most 255 characters."
+msgstr "Το όνομα της ερώτησης είναι υποχρεωτικό και πρέπει να έχει έως 255 χαρακτήρες."
+
+msgid "This question has stored attempt, statistics or event references. Save as a new question instead."
+msgstr "Αυτή η ερώτηση συνδέεται με αποθηκευμένες προσπάθειες, στατιστικά ή συμβάντα. Αποθηκεύστε τη ως νέα ερώτηση."
+
+msgid "No question changes to save."
+msgstr "Δεν υπάρχουν αλλαγές στην ερώτηση για αποθήκευση."
+
+msgid "Question saved as a new question; the original was not changed."
+msgstr "Η ερώτηση αποθηκεύτηκε ως νέα. Η αρχική ερώτηση δεν άλλαξε."
+
+msgid "Save as new question"
+msgstr "Αποθήκευση ως νέα ερώτηση"
+
+msgid "Stop games before editing questions. To change a question with saved attempts or statistics, save it as a new question."
+msgstr "Σταματήστε τα παιχνίδια πριν επεξεργαστείτε ερωτήσεις. Για να αλλάξετε ερώτηση με αποθηκευμένες προσπάθειες ή στατιστικά, αποθηκεύστε τη ως νέα."
+
+msgid "This question has too many answers for the manual editor."
+msgstr "Η ερώτηση έχει υπερβολικά πολλές απαντήσεις για τον χειροκίνητο επεξεργαστή."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Target sum"
+msgstr "Άθροισμα-στόχος"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Tiles per column"
+msgstr "Πλακίδια ανά στήλη"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Fall time (milliseconds)"
+msgstr "Χρόνος πτώσης (χιλιοστά του δευτερολέπτου)"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Turn limit (0 = automatic)"
+msgstr "Όριο γύρων (0 = αυτόματο)"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Target points"
+msgstr "Στόχος βαθμών"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Number sequence"
+msgstr "Ακολουθία αριθμών"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Preview next tile"
+msgstr "Προεπισκόπηση επόμενου πλακιδίου"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Two players per gamepad"
+msgstr "Δύο παίκτες ανά χειριστήριο"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Players per screen"
+msgstr "Παίκτες ανά οθόνη"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Board columns (0 = automatic)"
+msgstr "Στήλες πίνακα (0 = αυτόματο)"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Fixed sequence"
+msgstr "Σταθερή ακολουθία"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Random sequence"
+msgstr "Τυχαία ακολουθία"

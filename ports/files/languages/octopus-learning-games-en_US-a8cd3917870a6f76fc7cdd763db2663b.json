@@ -1,0 +1,39 @@
+{
+    "translation-revision-date": "",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "type\/quiz\/js\/mmogametypequizalone.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "js_game_over": [
+                "Game over"
+            ],
+            "js_grade": [
+                "Grade"
+            ],
+            "js_wait_to_start": [
+                "Wait to start."
+            ],
+            "js_aduel_example2": [
+                "The player has Rank 1 in the game with 14 points and a correct answer rate of 27%."
+            ],
+            "js_alone_help": [
+                "For a question with n possible answers, a correct answer gives n\u22121 points, while a wrong answer deducts 1 point. For example, with 4 answers, a correct answer gives 3 points and a wrong answer deducts 1 point."
+            ],
+            "js_correct_answer": [
+                "Correct answer"
+            ],
+            "js_ranking_order": [
+                "Ranking order"
+            ],
+            "js_wrong_answer": [
+                "Wrong answer"
+            ]
+        }
+    }
+}

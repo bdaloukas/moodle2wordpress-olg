@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="bootstrap.php" colors="true" cacheResult="false"
+         failOnRisky="true" failOnWarning="true">
+    <testsuites>
+        <testsuite name="Octopus Learning Games — native schema upgrades (isolated DDL)">
+            <directory suffix="Test.php">cases</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

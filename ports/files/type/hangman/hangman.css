@@ -1,0 +1,36 @@
+.mmogame-wrapper[data-type="hangman"] .mmogame-overlay { background: #e8eff7; overflow: auto; }
+.mmogame-wrapper[data-type="hangman"] .mmogame-root { height: auto; min-height: 100%; padding: 48px 12px 24px; box-sizing: border-box; }
+.mmogame-wrapper[data-type="hangman"] .mmogame-close { position: absolute; top: 8px; right: 12px; z-index: 1; background: #fff; color: #172f49; border: 1px solid #718398; padding: 8px 14px; cursor: pointer; }
+.olg-hangman { box-sizing: border-box; max-width: 860px; margin: 0 auto; padding: clamp(16px,3vw,32px); background: #fff; color: #172f49; border-radius: 12px; font-family: system-ui,sans-serif; text-align: center; }
+.olg-hangman h2 { font-size: clamp(24px,4vw,36px); margin: 0 0 18px; color: #172f49; }
+.olg-hangman-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.olg-hangman-stat { flex: 1; min-width: 110px; background: #edf4fa; padding: 12px 6px; border-radius: 8px; font-size: 15px; }
+.olg-hangman-content { display: flex; gap: 20px; align-items: center; justify-content: center; margin: 24px 0; }
+.olg-hangman-drawing { width: min(190px,32vw); height: auto; flex: 0 0 auto; }
+.olg-hangman-prompt { min-width: 0; flex: 1; }
+.olg-hangman-clue-label { font-weight: 600; font-size: 15px; }
+.olg-hangman-clue { font-size: clamp(18px,3vw,24px); margin: 8px 0 20px; overflow-wrap: anywhere; }
+.olg-hangman-word { font-size: clamp(21px,4vw,34px); font-weight: 700; overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.5; }
+.olg-hangman-help { font-size: 15px; }
+.olg-hangman-keys { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 640px; margin: 0 auto; }
+.olg-hangman-key, .olg-hangman-primary { background: #205a8d; color: #fff; border: 1px solid #205a8d; border-radius: 7px; cursor: pointer; font: 600 18px system-ui,sans-serif; }
+.olg-hangman-key { min-width: 44px; min-height: 46px; padding: 6px 10px; }
+.olg-hangman-primary { min-height: 44px; padding: 10px 20px; }
+.olg-hangman-key:disabled, .olg-hangman-primary:disabled { background: #e2e8f0; border-color: #94a3b8; color: #405166; cursor: default; }
+.olg-hangman button:focus-visible, .olg-hangman input:focus-visible { outline: 3px solid #b45309; outline-offset: 3px; }
+.olg-hangman-gate { display: grid; gap: 16px; max-width: 350px; margin: 24px auto; }
+.olg-hangman-gate input { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: 8px; border: 1px solid #718398; padding: 8px; }
+.olg-hangman-status { margin-top: 16px; }
+.olg-hangman-status button { display: block; margin: 12px auto 0; }
+.olg-hangman-result { margin-top: 16px; font-weight: 600; }
+@media (max-width: 480px) { .olg-hangman-content { flex-direction: column; gap: 10px; margin: 14px 0; } .olg-hangman-drawing { width: 115px; } .olg-hangman-stat { min-width: 76px; font-size: 13px; padding: 8px 4px; } }
+
+/* Independent seats share one display without overlapping controls. */
+.olg-hangman-seats.is-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.olg-hangman-seat { min-width:0; }
+.olg-hangman-seats.is-split .olg-hangman { padding:12px; }
+.olg-hangman-seats.is-split .olg-hangman-content { flex-direction:column; gap:8px; }
+.olg-hangman-seats.is-split .olg-hangman-drawing { max-height:120px; align-self:center; width:120px; }
+.olg-hangman-seats.is-split .olg-hangman-key { min-width:34px; min-height:40px; }
+.olg-hangman-duel { font-weight:600; }
+@media (max-width:760px) { .olg-hangman-seats.is-split { grid-template-columns:1fr; } }

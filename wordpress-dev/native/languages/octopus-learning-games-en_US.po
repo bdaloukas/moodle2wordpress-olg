@@ -1,0 +1,147 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Octopus Learning Games\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: octopus-learning-games\n"
+
+msgid "Answer-specific feedback"
+msgstr "Answer-specific feedback"
+
+msgid "Octopus Learning Games database upgrade failed. Check the database permissions."
+msgstr "Octopus Learning Games database upgrade failed. Check the database permissions."
+
+msgid "Hangman database upgrade failed. Check database permissions."
+msgstr "Hangman database upgrade failed. Check database permissions."
+
+msgid "Invalid game type."
+msgstr "Invalid game type."
+
+msgid "Please select a question category."
+msgstr "Please select a question category."
+
+msgid "Create a separate game to change the game type."
+msgstr "Create a separate game to change the game type."
+
+msgid "Disable this Hangman game instead of deleting its saved history."
+msgstr "Disable this Hangman game instead of deleting its saved history."
+
+msgid "Hangman Alone uses short-answer questions, one player, and less-practised words first. IRT and quiz feedback do not apply."
+msgstr "Hangman Alone uses short-answer questions, one player, and less-practised words first. IRT and quiz feedback do not apply."
+
+msgid "Hangman modes database upgrade required."
+msgstr "Hangman modes database upgrade required."
+
+msgid "Create a separate Hangman game to change its mode."
+msgstr "Create a separate Hangman game to change its mode."
+
+msgid "Use the Hangman Step controls."
+msgstr "Use the Hangman Step controls."
+
+msgid "No eligible short-answer questions."
+msgstr "No eligible short-answer questions."
+
+msgid "Unable to change the Hangman round. Refresh and retry."
+msgstr "Unable to change the Hangman round. Refresh and retry."
+
+msgid "Hangman round updated."
+msgstr "Hangman round updated."
+
+msgid "Unavailable"
+msgstr "Unavailable"
+
+msgid "Start round"
+msgstr "Start round"
+
+msgid "Reveal word"
+msgstr "Reveal word"
+
+msgid "Next round"
+msgstr "Next round"
+
+msgid "Round"
+msgstr "Round"
+
+msgid "Revealed"
+msgstr "Revealed"
+
+msgid "Guessing"
+msgstr "Guessing"
+
+msgid "Unable to load Hangman round."
+msgstr "Unable to load Hangman round."
+
+msgid "Hangman uses short-answer questions. ADuel requires at least four distinct words. Step is controlled by the teacher. IRT and quiz feedback do not apply."
+msgstr "Hangman uses short-answer questions. ADuel requires at least four distinct words. Step is controlled by the teacher. IRT and quiz feedback do not apply."
+
+msgid "Hangman multiplayer database upgrade is incomplete. Alone remains available."
+msgstr "Hangman multiplayer database upgrade is incomplete. Alone remains available."
+
+msgid "Anagram database upgrade incomplete. Existing games remain available."
+msgstr "Anagram database upgrade incomplete. Existing games remain available."
+
+msgid "Create a separate Anagram game to change its mode."
+msgstr "Create a separate Anagram game to change its mode."
+
+msgid "Disable this Anagram game instead of deleting its saved history."
+msgstr "Disable this Anagram game instead of deleting its saved history."
+
+msgid "Anagram uses full-credit short-answer questions. Alone and Split allow retries. ADuel uses rounds of up to four words. Only heuristic selection is available."
+msgstr "Anagram uses full-credit short-answer questions. Alone and Split allow retries. ADuel uses rounds of up to four words. Only heuristic selection is available."
+
+msgid "Anagram mode is not available in this version."
+msgstr "Anagram mode is not available in this version."
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Target sum"
+msgstr "Target sum"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Tiles per column"
+msgstr "Tiles per column"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Fall time (milliseconds)"
+msgstr "Fall time (milliseconds)"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Turn limit (0 = automatic)"
+msgstr "Turn limit (0 = automatic)"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Target points"
+msgstr "Target points"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Number sequence"
+msgstr "Number sequence"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Preview next tile"
+msgstr "Preview next tile"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Two players per gamepad"
+msgstr "Two players per gamepad"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Players per screen"
+msgstr "Players per screen"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Board columns (0 = automatic)"
+msgstr "Board columns (0 = automatic)"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Fixed sequence"
+msgstr "Fixed sequence"
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Random sequence"
+msgstr "Random sequence"

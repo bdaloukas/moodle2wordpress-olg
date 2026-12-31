@@ -1,0 +1,79 @@
+{
+  "anagram": [
+    "alone",
+    "aduel",
+    "split",
+    "splitrace",
+    "splitcoop",
+    "splitrelay",
+    "majority",
+    "unanimity",
+    "splitteamrace"
+  ],
+  "crossword": [
+    "alone",
+    "aduel",
+    "split",
+    "splitrace",
+    "cooperative"
+  ],
+  "hangman": [
+    "alone",
+    "aduel",
+    "split",
+    "step"
+  ],
+  "pwn": [
+    "aduel",
+    "alone",
+    "classchallenge",
+    "cooperative",
+    "majority",
+    "marathon",
+    "puzzle",
+    "split",
+    "splitcoop",
+    "splitrace",
+    "splitrelay",
+    "splitsurvival",
+    "splitteamrace",
+    "sprint",
+    "step",
+    "unanimity"
+  ],
+  "quiz": [
+    "alone",
+    "aduel",
+    "split",
+    "arguegraph",
+    "majority",
+    "unanimity"
+  ],
+  "snakes": [
+    "alone",
+    "aduel",
+    "split",
+    "splitrace",
+    "cooperative",
+    "splitrelay",
+    "splitteamrace"
+  ],
+  "syllable": [
+    "alone",
+    "aduel",
+    "split",
+    "splitrace",
+    "cooperative",
+    "splitrelay",
+    "splitteamrace"
+  ],
+  "wordsearch": [
+    "alone",
+    "aduel",
+    "split",
+    "splitrace",
+    "cooperative",
+    "splitrelay",
+    "splitteamrace"
+  ]
+}

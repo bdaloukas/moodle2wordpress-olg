@@ -1,0 +1,36 @@
+<?php
+/** JSON batch transport for the shared Anagram engine. */
+defined('ABSPATH') || exit;
+require_once dirname(__DIR__, 3) . '/classes/local/mmogame-list.php';
+require_once dirname(__DIR__,3).'/classes/local/wordgame/wordgame-permission.php';
+function mmogame_anagram_shared_request(WP_REST_Request $request): WP_REST_Response {
+    $in=$request->get_json_params();
+    $error=static fn(string $code): WP_REST_Response=>new WP_REST_Response(['data'=>['errorcode'=>$code]],200);
+    if (!mmogame_anagram_shared_schema_ready()) { return $error('schema_pending'); }
+    if (!is_array($in) || !isset($in['id'],$in['action']) || !is_int($in['id']) || $in['id']<=0 || !is_string($in['action'])) {
+        return $error('invalid_parameter');
+    }
+    foreach (['action'=>16,'guid'=>32,'session'=>32,'roundkey'=>64] as $name=>$max) {
+        if (array_key_exists($name,$in) && (!is_string($in[$name]) || strlen($in[$name])>$max)) { return $error('invalid_parameter'); }
+    }
+    foreach (['count'=>8,'revision'=>PHP_INT_MAX] as $name=>$max) {
+        if (array_key_exists($name,$in) && (!is_int($in[$name]) || $in[$name]<0 || $in[$name]>$max)) { return $error('invalid_parameter'); }
+    }
+    foreach (['sessionkeys'=>8,'events'=>800,'avatarids'=>8] as $name=>$max) {
+        if (array_key_exists($name,$in) && (!is_array($in[$name]) || !\mmogame_has_list_keys($in[$name]) || count($in[$name])>$max)) {
+            return $error('invalid_parameter');
+        }
+    }
+    $id=$in['id'];$action=$in['action'];
+    if ($action==='admit' && true!==mmogame_validate_game_session($id,$in['session']??'')) { return $error('invalid_session'); }
+    try {
+        $service=new MmoGame_Anagram_Shared_Service(new MmoGame_Anagram_Shared_Store());
+        $out=$action==='admit'?$service->admit($id,$in['guid']??'',$in['count']??0):
+            $service->play($id,$action,$in['sessionkeys']??[],$in['roundkey']??'',$in['revision']??0,$in['events']??[],$in['avatarids']??[]);
+        return new WP_REST_Response(['data'=>$out],200);
+    } catch (Throwable $e) { return $error('storage_error'); }
+}
+add_action('rest_api_init',static function() {
+    register_rest_route('octopus-learning-games/v1','/anagram-shared',[
+        'methods'=>'POST','permission_callback'=>'mmogame_wordgame_permission','callback'=>'mmogame_anagram_shared_request']);
+});

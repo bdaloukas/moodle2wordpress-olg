@@ -1,0 +1,1126 @@
+{
+  "schema": 1,
+  "moodle_version": "2026122706",
+  "wordpress_version": "1.10.5",
+  "files": {
+    "admin/class-mmogame-admin-question-bank.php": {
+      "sha256": "9dcaa5ab535e6d1b31cfdde7c0cf6f08ae8b566250dc8e07ab89d35820b332f6"
+    },
+    "admin/class-mmogame-gift-exporter.php": {
+      "sha256": "908457aebf170857c6b423dabc2cf2d677e295c5a5eb7c329288bbdd0dec06c8"
+    },
+    "admin/class-mmogame-gift-importer.php": {
+      "sha256": "3e3b96e03f3c15396590805066e79a7a491910d91e0144a90c738f1d9cf8c07b"
+    },
+    "admin/includes/class-mmogame-admin-event-analytics.php": {
+      "sha256": "2e5112281d331b8ec9cc43ae5a1e5e07381092e925ca43561d41433552d91ab5"
+    },
+    "admin/includes/class-mmogame-admin-history.php": {
+      "sha256": "bd61f206f20f2efc4d27a77e622389bc584dbe814e02c81db8766270aed719c6"
+    },
+    "admin/includes/class-mmogame-admin-learning-analytics.php": {
+      "sha256": "e8ad6432589b2b0afcdaf95f90889528943465e798c135934ae1dd306f83b9c2"
+    },
+    "admin/includes/class-mmogame-admin-learning-dashboard.php": {
+      "sha256": "8b46ca284b9bd237264ca5eabde298fcbe365133c98d4fc0671cc9c2545bc282"
+    },
+    "admin/includes/class-mmogame-admin-question-bank-actions-controller.php": {
+      "sha256": "07b8f8308b25e69b70d2e1c317a5b9bed3da980eccdb99bad245483d1c60d7c5"
+    },
+    "admin/includes/class-mmogame-admin-question-bank-base-controller.php": {
+      "sha256": "4d1504bce841b483b78a706cebbf7b856ecd13c2437f7c3d7f7d5c8f36f62d1d"
+    },
+    "admin/includes/class-mmogame-admin-question-bank-pages-controller.php": {
+      "sha256": "2d49d0db146ce6bfdf65c6072a5e41bac7c187898286c129054786b1bbb4fa0a"
+    },
+    "admin/includes/class-mmogame-admin-question-bank-repository-controller.php": {
+      "sha256": "35aa6d69b5fe4467cbcc791b118a59595526d730d236314f692ce3e87df8bd3e"
+    },
+    "admin/includes/class-mmogame-admin-question-bank-tables-controller.php": {
+      "sha256": "8562bc11c7f6a4615bf875e5dd986c20ee79c53f016735763d8c7ddadeaa449e"
+    },
+    "admin/includes/class-mmogame-admin-question-editor-store.php": {
+      "sha256": "b5217d70a3ecc957f538c4d239446c36892657dcd154c4dd4652930a1d5eef2d"
+    },
+    "admin/includes/class-mmogame-admin-question-editor.php": {
+      "sha256": "be62de308233efae6371a25e59ace4ee4535120b39e88b6b94297ac0816567ea"
+    },
+    "admin/includes/class-mmogame-admin-question-list.php": {
+      "sha256": "2ab8ff274d349a98cc2d463d8f03e605900dd22a29e53ca5877bf0eeb906aec6"
+    },
+    "admin/includes/class-mmogame-admin-question-quality.php": {
+      "sha256": "0e5e52d43229ebf74690ca3c2f676e6a81574d0432e55837fa817ae275688615"
+    },
+    "admin/includes/class-mmogame-admin-research-reports.php": {
+      "sha256": "5f2f75abe143bd360fd9f2509c9dc26cf8b63b513befd2175d1665f1769c1261"
+    },
+    "admin/includes/class-mmogame-learning-dashboard-view.php": {
+      "sha256": "b32cb20b097ced53832e7c210a5fda4b58d98a235ddf24002ed539d3a39a13b7"
+    },
+    "admin/mmogame-admin-grades.php": {
+      "sha256": "dd5205a23b6d0bbf7c121faaf16b2387c3a8f31c30937deec5f3b6f09b49bbc3"
+    },
+    "admin/mmogame-admin-learning-dashboard.php": {
+      "sha256": "12fb97bafc9cf2831b654d0b34e1d768c125c516eed039da7debb58985bc8977"
+    },
+    "classes/external/class-mmogame-start-session.php": {
+      "sha256": "3fe3b774db19e71cdf64790666b65b003f230ec13c96607e58ca89da4cb7015f"
+    },
+    "classes/external/class-mmogame-start-sessions.php": {
+      "sha256": "29df2dfcce35008cd00fec1ba2090cf77fb405dbdd87eecd04c741a7b9b47638"
+    },
+    "classes/local/class-mmogame.php": {
+      "sha256": "4ba6812ee1d4c94bcd1c98937994d464f1df3c85eac8b64a092ba843a5bc2afd"
+    },
+    "classes/local/mmogame-list.php": {
+      "sha256": "30433b17d264b27a7ddd92423501e5ba01a7dcb298d2872f019c5c4bcf21c431"
+    },
+    "classes/local/rest/class-mmogame-external-api.php": {
+      "sha256": "657e81fbb99bb8fa9850a572c5bff814b895b25ccbf357a0c50572df96c2fbb8"
+    },
+    "classes/local/rest/class-mmogame-external-multiple-structure.php": {
+      "sha256": "e22295d203deb28ef407f14d7d66aa4565bc20d0f8d5b4e9f3e782c5a046438d"
+    },
+    "classes/local/rest/quiz-permission.php": {
+      "sha256": "67f59c44945d61411f85089fc4059d6527b26cc4b9ee78fd478df50e19e4dfa5"
+    },
+    "classes/local/selection/class-mmogame-selection.php": {
+      "sha256": "4a70d058985627bb2112ae1fd8a895baed252e37ab02fcaffa40a0371c443625"
+    },
+    "classes/local/wordgame/class-mmogame-wordgame-bank.php": {
+      "sha256": "94f8136cb7fe9ab74c8c984c303768832b6710c8d9185c821cbb5f6224bae07a"
+    },
+    "classes/local/wordgame/class-mmogame-wordgame-store.php": {
+      "sha256": "75a39bd243fe54d103a64d43dcb64a70d9ebf1910813fbc694c97a9acff68d15"
+    },
+    "classes/local/wordgame/wordgame-permission.php": {
+      "sha256": "07e967e42f935b31103bffa8a82af9de422a37d456f7d7d7b46512e4d8687cdd"
+    },
+    "css/admin-learning-dashboard.css": {
+      "sha256": "5b6df0a158000fcb5c82290780cdf079ec39e6b47bbed4d813ce6efb53e0c10b"
+    },
+    "db/install-extra.php": {
+      "sha256": "0d2a1236ce76c523fc496db06d7f38dd2054edf604f7a5a9022651dc3cf3b0d0"
+    },
+    "db/install-learning-events.php": {
+      "sha256": "5b846956bf7b5b1faee854e96d011e73b3279c108eefac8d45a6631dc06c32ba"
+    },
+    "db/install-main.php": {
+      "sha256": "e44cf20534f50fd3307913a5d11c1a154ad9be5fc0c475f9f39f42415182f592"
+    },
+    "db/install-seed.php": {
+      "sha256": "256d5b913de444811aa403cb10d39d95c366966cd30003d640665beb11769b21"
+    },
+    "db/install.php": {
+      "sha256": "150671d4d0ead606258c0379070e311ce5c1a008413a8dfcd6667731704a4dc1"
+    },
+    "db/upgrade-feedback.php": {
+      "sha256": "02d98bcf6a34a38d04100063f183741ca2ef7aa5e65a0c96a98ae2575f63bb2d"
+    },
+    "js/admin-question-bank.js": {
+      "sha256": "9baf3ebd1cf2c8263c4ea716cb6e4f05d9b4135499504d1c68b0bfebe9d90b75"
+    },
+    "js/mmogame-bootstrap.js": {
+      "sha256": "ab083078a3e8b7a92453bf574675a9d05a1b3c3071bf3633f12fb616aa7ee7df"
+    },
+    "js/mmogame.js": {
+      "sha256": "a06828d8de7f1db530e8e0dca6e887ef60c2d2d20ecfdefb7c3c52d519cdac21"
+    },
+    "js/mmogamesplit.js": {
+      "sha256": "76f07a0e786d9a19fcd801986539f923f2f486ea4d7ecbd45e1d1bedc245b98b"
+    },
+    "js/mmogameui.js": {
+      "sha256": "0a8bb6ec264e79b302a20c02a927f94a5aa313d1e1f99e3b3d3f29f36ef621b3"
+    },
+    "languages/octopus-learning-games-el-193f06405da63f976719928eabd1afe9.json": {
+      "sha256": "e2180002d8ccd0fc9cbec9825db2954a06b678cace39f144a9f0ab669ab28d1d"
+    },
+    "languages/octopus-learning-games-el-5077a49a066c8149e3e361bca17c8122.json": {
+      "sha256": "51679b1f580720d6040592552c3a65cc3267ff144db05dca8f2b521f6e51f585"
+    },
+    "languages/octopus-learning-games-el-5bc7e3115d79d15a93f0d2854911965e.json": {
+      "sha256": "99389f8e370017159de24a0fcc801c8081c766ab0498d89981d0f3a9b857e9ee"
+    },
+    "languages/octopus-learning-games-el-635d2db68c87ae106385ad74f61b6271.json": {
+      "sha256": "2b24afa38ca0624111996f0d658fc30b8c4c20e1ab79513c14a4d2365954b359"
+    },
+    "languages/octopus-learning-games-el-a8cd3917870a6f76fc7cdd763db2663b.json": {
+      "sha256": "bed61be7f93fe67cea2738b4ba17e3d129da90627b93f226abd69b07bd56e782"
+    },
+    "languages/octopus-learning-games-el-fb06ea817559c1cff41c3ae058d2d496.json": {
+      "sha256": "fd878abbf5ea2224b7d3d7e09760cf3200c05f622124809bba9dcc7ac2e97157"
+    },
+    "languages/octopus-learning-games-el-mmogame-base.json": {
+      "sha256": "d7cb3ae6be89ed1e4364d159d3c2d1c1fc021f072e00e33fbc68378749fdd878"
+    },
+    "languages/octopus-learning-games-el-mmogame-quiz-aduel.json": {
+      "sha256": "d7cb3ae6be89ed1e4364d159d3c2d1c1fc021f072e00e33fbc68378749fdd878"
+    },
+    "languages/octopus-learning-games-el-mmogame-quiz-alone.json": {
+      "sha256": "d7cb3ae6be89ed1e4364d159d3c2d1c1fc021f072e00e33fbc68378749fdd878"
+    },
+    "languages/octopus-learning-games-el-mmogame-quiz-split.json": {
+      "sha256": "bfe8c9dfd9940293a4ea375a1d83e7cab1354dfbf15e67bbc6aa2d8350dba68c"
+    },
+    "languages/octopus-learning-games-el-mmogame-quiz.json": {
+      "sha256": "d7cb3ae6be89ed1e4364d159d3c2d1c1fc021f072e00e33fbc68378749fdd878"
+    },
+    "languages/octopus-learning-games-el-mmogame-split.json": {
+      "sha256": "d7cb3ae6be89ed1e4364d159d3c2d1c1fc021f072e00e33fbc68378749fdd878"
+    },
+    "languages/octopus-learning-games-el-mmogame-ui.json": {
+      "sha256": "d7cb3ae6be89ed1e4364d159d3c2d1c1fc021f072e00e33fbc68378749fdd878"
+    },
+    "languages/octopus-learning-games-el.mo": {
+      "sha256": "20f9673e7f854ec5ad4e06b6fdecba329a132d5db3c2203147d7410d5cfa644a"
+    },
+    "languages/octopus-learning-games-el.po": {
+      "sha256": "bdea24c8b2821c34c5e076b469d903216ba58652cf8498d0ad597d58028deca1"
+    },
+    "languages/octopus-learning-games-en_US-193f06405da63f976719928eabd1afe9.json": {
+      "sha256": "4dfbb5556808ebbe98bffa50e6736eccaa7a76a6d917fdb9fb2adcb3b966f761"
+    },
+    "languages/octopus-learning-games-en_US-5077a49a066c8149e3e361bca17c8122.json": {
+      "sha256": "98ae388e4bd4b477c133528459d04a49717d945f18cb94b645b934a38cbc8ba9"
+    },
+    "languages/octopus-learning-games-en_US-5bc7e3115d79d15a93f0d2854911965e.json": {
+      "sha256": "630b9b106ee6e23e245acaa3dd1f8c296994a340563132b351c81e11d8d7fc46"
+    },
+    "languages/octopus-learning-games-en_US-635d2db68c87ae106385ad74f61b6271.json": {
+      "sha256": "880306ab52d1b4c3380ec8ba326f423330ef2be8fa2ccf7f5c27f6dbc7516e76"
+    },
+    "languages/octopus-learning-games-en_US-a8cd3917870a6f76fc7cdd763db2663b.json": {
+      "sha256": "9035922a18f6d93458a9f2ca6e128326becd4b3ef0a00315164454b33810fe7f"
+    },
+    "languages/octopus-learning-games-en_US-fb06ea817559c1cff41c3ae058d2d496.json": {
+      "sha256": "2504d429302e3045c99006405acb90f509649fed34addad3a5ce772e636b2655"
+    },
+    "languages/octopus-learning-games-en_US-mmogame-base.json": {
+      "sha256": "bebb91b346ffe99417089c1e76d456e9dd2980243a305bc9aa9eab26b65e7d1c"
+    },
+    "languages/octopus-learning-games-en_US-mmogame-quiz-aduel.json": {
+      "sha256": "bebb91b346ffe99417089c1e76d456e9dd2980243a305bc9aa9eab26b65e7d1c"
+    },
+    "languages/octopus-learning-games-en_US-mmogame-quiz-alone.json": {
+      "sha256": "bebb91b346ffe99417089c1e76d456e9dd2980243a305bc9aa9eab26b65e7d1c"
+    },
+    "languages/octopus-learning-games-en_US-mmogame-quiz-split.json": {
+      "sha256": "118159981bcf9a7bb7fe9fbfb85b9e6545f990b107b5ae317a80e4e046e87cf9"
+    },
+    "languages/octopus-learning-games-en_US-mmogame-quiz.json": {
+      "sha256": "bebb91b346ffe99417089c1e76d456e9dd2980243a305bc9aa9eab26b65e7d1c"
+    },
+    "languages/octopus-learning-games-en_US-mmogame-split.json": {
+      "sha256": "bebb91b346ffe99417089c1e76d456e9dd2980243a305bc9aa9eab26b65e7d1c"
+    },
+    "languages/octopus-learning-games-en_US-mmogame-ui.json": {
+      "sha256": "bebb91b346ffe99417089c1e76d456e9dd2980243a305bc9aa9eab26b65e7d1c"
+    },
+    "languages/octopus-learning-games-en_US.mo": {
+      "sha256": "144904c016306c895a55ca4aebf9062a0a2c7f4a5a7394183bbd23f9db7d31f4"
+    },
+    "languages/octopus-learning-games-en_US.po": {
+      "sha256": "e58284ad522d6c13268a1ed810dbe73fdd12c838e3db7ead273bd7dee4f19d22"
+    },
+    "languages/octopus-learning-games.pot": {
+      "sha256": "f06b395baadaaea4898c9953d14733d3f5f491ff95313b2e7013ad38fa786ba2"
+    },
+    "licenses/assets.txt": {
+      "sha256": "172338802b716c82cb70fec964c883d05b8eaf7f3b2f84c372ec01f253ecc0e3"
+    },
+    "octopus-learning-games.php": {
+      "sha256": "116881c3f5f0b19a5894e425cc08acd913f7280d079c39d98b90e745c7036c7a"
+    },
+    "readme.txt": {
+      "sha256": "74d863ef90ecbd87a51e3b41184d913fcad71bd1c238b8f841ad8b603aa0949f"
+    },
+    "type/anagram/anagram-shared.css": {
+      "sha256": "4a6244cff869aa0aedcd66faa12cc3e1f55447a9e6529e810a6cfa0686fec8b6"
+    },
+    "type/anagram/anagram.css": {
+      "sha256": "d6ed4e96729c4eff495b9a291a3200b492ae8128c35b925cb9d3e06e1932f231"
+    },
+    "type/anagram/classes/class-mmogame-anagram-bank.php": {
+      "sha256": "90ff903f5a2ba5aeae56d9774de7ffc6cb754016dd948753c97d4f0124a95364"
+    },
+    "type/anagram/classes/class-mmogame-anagram-rest.php": {
+      "sha256": "62beec74e6f08d30ccfab7e3e36f7469a1b0e9f54049926ee3a4f8251935dd59"
+    },
+    "type/anagram/classes/class-mmogame-anagram-rules.php": {
+      "sha256": "6a4dc4b8457af60f2d0055f2afab39d6e4a69c46f0f0c54ef68a74c4218ba06b"
+    },
+    "type/anagram/classes/class-mmogame-anagram-service.php": {
+      "sha256": "c382034137f660f28dd88c64c33229012eb234ee18af753cd76304b3806c7133"
+    },
+    "type/anagram/classes/class-mmogame-anagram-shared-engine.php": {
+      "sha256": "785914fd104a0a4a024484ac31427cec46f4dd6cdc82b7b97698a7e15cdd61f8"
+    },
+    "type/anagram/classes/class-mmogame-anagram-shared-puzzle.php": {
+      "sha256": "647ed3ddf455f09d9e3229d826c206274ee7f0c277a370f3f0337ede298805c2"
+    },
+    "type/anagram/classes/class-mmogame-anagram-shared-rest.php": {
+      "sha256": "6f814a34c1dc1267c1ca6996d0181629f4e12f8275f3d09584aff0fa8c612ae9"
+    },
+    "type/anagram/classes/class-mmogame-anagram-shared-rules.php": {
+      "sha256": "3c6c832e38e61bfe49e1b376bf41f291e89327411bffbfb5a09de0a5f2aff0aa"
+    },
+    "type/anagram/classes/class-mmogame-anagram-shared-service.php": {
+      "sha256": "b5d03631477f32cef641a02f044ed1058a3074394de55a0c642fd360114f4eea"
+    },
+    "type/anagram/classes/class-mmogame-anagram-shared-store.php": {
+      "sha256": "f1006523bbdcb3094def570dea589c08eaef3dfbce2abe4bb21158880e67bc9a"
+    },
+    "type/anagram/classes/class-mmogame-anagram-store.php": {
+      "sha256": "7044d939166daec97d497ec2f915173cafdf3a8ea2bae5b9c87fd7c0d23b4052"
+    },
+    "type/anagram/db/install-shared.php": {
+      "sha256": "67a750414a1b6779df753cab8dee66421dee42a42b55f216a86be32ea158f545"
+    },
+    "type/anagram/db/install.php": {
+      "sha256": "f2a95f199581d253a33d151fe39ac6befe95e06951e3f086d79dd4bda8148a33"
+    },
+    "type/anagram/js/mmogame-anagram-shared-language.js": {
+      "sha256": "50025f3467a4385d48ad1fd675aafc00fee478322cb147914b9761f9dff5a00c"
+    },
+    "type/anagram/js/mmogame-anagram-shared.js": {
+      "sha256": "c701c13133ee84e4e8d1581b28fcb19931cf1da3ed3c620ce3c2c15af1174322"
+    },
+    "type/anagram/js/mmogame-anagram.js": {
+      "sha256": "7664df7db68e081b3a359da8308364fda8281077993ba55f70e63397080dfd40"
+    },
+    "type/crossword/classes/class-mmogame-crossword-bank.php": {
+      "sha256": "3573a3b39a6b8f08779ed24fc69629c6a74dc0e0d06e0f4cf542a9bba8b1aa67"
+    },
+    "type/crossword/classes/class-mmogame-crossword-grid.php": {
+      "sha256": "60ae776bdc54030d2cd3682531974fef1ed3d0e1a86bdf5f64b964e37233905e"
+    },
+    "type/crossword/classes/class-mmogame-crossword-rest.php": {
+      "sha256": "45582b592229f8cf7ded555022920616d08e313c6c770d50ca7cae7c48a77566"
+    },
+    "type/crossword/classes/class-mmogame-crossword-rules.php": {
+      "sha256": "0b4b719450de4df5bf403db0b43c8ad3b7ce2c8f82e56b5b10258d9853fd300b"
+    },
+    "type/crossword/classes/class-mmogame-crossword-service.php": {
+      "sha256": "8c3ba670010f7812d4ce2be200ac66bf7be215a7142a1ae9725fd767b7fd8d6e"
+    },
+    "type/crossword/classes/class-mmogame-crossword-store.php": {
+      "sha256": "b36ad5784bcb9989fa9d740097b497ce4616ce746522b219c4ddb58c5824ec4b"
+    },
+    "type/crossword/crossword.css": {
+      "sha256": "7825cb05dcd58f99f13d0dc2052fea9c01bdcd78424e7b409cf59e6f5c64a623"
+    },
+    "type/crossword/db/install.php": {
+      "sha256": "ce88971b782ff5fcdd65bb51689fd1a73acf5b668a5b46d5b195418271719071"
+    },
+    "type/crossword/js/mmogame-crossword.js": {
+      "sha256": "646053dc3959ece4ea9b1c71ffb631d06c213797db84774fc51a8fe43af5699c"
+    },
+    "type/hangman/classes/class-mmogame-hangman-bank.php": {
+      "sha256": "f01c192f90560f7eb31e4163dfd5f49de096b300c41f7a39aedc77acba09af6a"
+    },
+    "type/hangman/classes/class-mmogame-hangman-rest.php": {
+      "sha256": "d641f5ca18a38497151cb56ef27ce178d073330f0420985c41415b91b7889ca2"
+    },
+    "type/hangman/classes/class-mmogame-hangman-rules.php": {
+      "sha256": "e873e85c6b32d5528f17cca51b89d1da851eea7df9ca002750b200b6daaa0cc2"
+    },
+    "type/hangman/classes/class-mmogame-hangman-service.php": {
+      "sha256": "c6bcccc3770ed663456b8f96db9bef018794d083b6cbea17dc8432ac0168fa3c"
+    },
+    "type/hangman/classes/class-mmogame-hangman-store.php": {
+      "sha256": "571c147673eced6bfae5c26dbb327e2074a620f98c1fd1782650502dd78dfb04"
+    },
+    "type/hangman/db/install.php": {
+      "sha256": "4a3e47672c9934d966e8eb0ae3d3d040f07d2e048ae32608f642728d72397683"
+    },
+    "type/hangman/hangman.css": {
+      "sha256": "97620536bfe433f5a91be1653112f986d6f88071288a56b13092f2d45082caac"
+    },
+    "type/hangman/js/mmogame-hangman.js": {
+      "sha256": "c26b1b0ab7dd84e5140874e6203ec17296824b3540a329063b589fbb9e7cf911"
+    },
+    "type/pwn/board.css": {
+      "sha256": "b104c1a36e904abe45b772649b712836e0fbe6ca288b9301303178cfe14fc862"
+    },
+    "type/pwn/classes/class-mmogame-pwn-engine.php": {
+      "sha256": "ec280c591ed1df39a2fe72f57f5b897bb7eda36d7deba22c614d3d4561f45619"
+    },
+    "type/pwn/classes/class-mmogame-pwn-options.php": {
+      "sha256": "e899cc17d6a045be8f8accc7f5e849ea58660866ce40e438fb01ef808ceffc4d"
+    },
+    "type/pwn/classes/class-mmogame-pwn-rest.php": {
+      "sha256": "44af3c689fc9f92860f960f38654b3b048ffb9e92ec4c88baa20a074b7a004a5"
+    },
+    "type/pwn/classes/class-mmogame-pwn-service.php": {
+      "sha256": "e3e29c374a058af08312d8ead077b0737566232bda60838d8b35df56046c20a6"
+    },
+    "type/pwn/classes/class-mmogame-pwn-store.php": {
+      "sha256": "9bd824b510d7f1edabe5045b3d395a2459c194894e8c6443fc8ba250bf4c24f2"
+    },
+    "type/pwn/db/install.php": {
+      "sha256": "05ea5e64b93f58916f9fdd8b361ca4d19d272f0280c38a9202c14d8c5cd812c2"
+    },
+    "type/pwn/js/mmogame-pwn.js": {
+      "sha256": "d197659c755c5e93f1d0187918426c02b828faf787875b340ebf914f712ccdba"
+    },
+    "type/quiz/assets/cutred.svg": {
+      "sha256": "0a678fe0d24630fd836cd78160ed7a60814619f728db7e4dcfaf64b5909ebb63"
+    },
+    "type/quiz/assets/idea.svg": {
+      "sha256": "bfd10a7900c0b20c14bc0fd44df1432da8e9f864e95b76986de3b1085ba7366f"
+    },
+    "type/quiz/assets/skip.svg": {
+      "sha256": "661d46f6ae531636b93507be452ec6777fadc580ece8c179f9a3149b08a96671"
+    },
+    "type/quiz/assets/wizard.svg": {
+      "sha256": "3ca5c0cd75d942ab6dbc43fd24c3ce2956aecab01fd9c97551a154134e257914"
+    },
+    "type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-admin.php": {
+      "sha256": "8890c620c0c8bfd7214bef1fcabf71aab9f24ee0d020ada75cc0d6187cc9377c"
+    },
+    "type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-engine.php": {
+      "sha256": "ee4197dedb2cdb2563d4caedad1970d489bf0de6b94f10d239869efe415e1326"
+    },
+    "type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-rest.php": {
+      "sha256": "88daa3a6b6ea7010d57ae0af56fc436619c653723a4e2d72b69babed3d339e76"
+    },
+    "type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-service.php": {
+      "sha256": "b5e29897d23d2a434d571cc4c4ac97753b695caaba0f5687fd10f9b2a25be917"
+    },
+    "type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-store.php": {
+      "sha256": "61a1c704c52c86fa92936fb21d16de358351d194800d5f2ed525a062b381fe41"
+    },
+    "type/quiz/classes/collaboration/mmogame_arguegraph_matching.php": {
+      "sha256": "567d51b023705e733348f0c48c549a70c4f1d7592d5110fb1beae039742d84b6"
+    },
+    "type/quiz/classes/collaboration/mmogame_arguegraph_phase2.php": {
+      "sha256": "458a48a8de2efd5bbb8bc33148c4fa2df3dac4667027f2a46aa8103cd7a36502"
+    },
+    "type/quiz/classes/collaboration/mmogame_arguegraph_practice.php": {
+      "sha256": "00585c1b734b85d50146085ab5295cc0bc01c4c74309ad67c16b0dfd63301424"
+    },
+    "type/quiz/classes/collaboration/mmogame_arguegraph_roster.php": {
+      "sha256": "d940620f48018fe1ef44f0445bbcbabe3c541114e8996d468e7cf324785d4e4f"
+    },
+    "type/quiz/classes/collaboration/mmogame_arguegraph_scoring.php": {
+      "sha256": "702f0806a9c4662fab8bf86e1813f585fee98f7ca45768f8dde12aeffa727000"
+    },
+    "type/quiz/classes/collaboration/mmogame_collaborative_bank.php": {
+      "sha256": "9d7626018decd939d234bb6979b07daa4c85e28e32def51b746388e94952a5de"
+    },
+    "type/quiz/classes/collaboration/mmogame_collaborative_question.php": {
+      "sha256": "779296a7a5afb8853a76f3dd9ef196c0421c6eb5fa8c991f85c392783078f8a6"
+    },
+    "type/quiz/classes/collaboration/mmogame_collaborative_round.php": {
+      "sha256": "f861b852a208e69d15c9fa381c0eac014ef861718c4551b671eb77af15d8ec9b"
+    },
+    "type/quiz/classes/collaboration/mmogame_selection.php": {
+      "sha256": "afab2a15530fad08649b810a2940998879fa74e22b8a0354fdd9f81e5838f5e1"
+    },
+    "type/quiz/classes/collaboration/mmogame_selection_heuristic.php": {
+      "sha256": "f0177ffeb9652b843b573c8e8a948e772620f1ac4de03e09b8de7709a6c192ae"
+    },
+    "type/quiz/classes/collaboration/mmogame_selection_irt.php": {
+      "sha256": "c3b1523632df82f36b9284776b09001509dc41e505508a27be4fc225e9659ffa"
+    },
+    "type/quiz/classes/external/class-mmogame-quiz-get-attempt.php": {
+      "sha256": "2c99d7f02fbd7c3592b9839272780a2fc15b1f5fb3f6d087c094624d8f4595b4"
+    },
+    "type/quiz/classes/external/class-mmogame-quiz-get-attempts-split.php": {
+      "sha256": "b70ac3c5ba08bfaa8fa2b35eaf7b3723c71493b5b7ad2a7916bf2ac550f47375"
+    },
+    "type/quiz/classes/external/class-mmogame-quiz-get-highscore.php": {
+      "sha256": "8016f5408f2e8293e4bac8f2b6e6b7a0255535dd7b2c48220ef150a4f4a91bb2"
+    },
+    "type/quiz/classes/external/class-mmogame-quiz-send-answers-split.php": {
+      "sha256": "e1ff01948ab087bcfcbce61d4b99985682a65da27fa80e2746db36bd1686ff43"
+    },
+    "type/quiz/classes/external/class-mmogame-quiz-set-answer.php": {
+      "sha256": "c354e3a3d512768359c8e00f0036f0c110a8073807919a6833871aa045695c36"
+    },
+    "type/quiz/classes/local/class-mmogame-quiz-aduel.php": {
+      "sha256": "74e60b10382ad191ae65492589b987214f96bf3ee14ea6a40f575c33b02beda3"
+    },
+    "type/quiz/classes/local/class-mmogame-quiz-feedback.php": {
+      "sha256": "a57b20e4e6e27cec0e6c869cc4dc05d7840f1ffc7f80a6c004acd9b4041a3e0c"
+    },
+    "type/quiz/classes/local/class-mmogame-quiz-split.php": {
+      "sha256": "4b811324489e123feab382f9780e32b4c6fc79573b41e73121fd7408880c3adc"
+    },
+    "type/quiz/db/install-collaboration.php": {
+      "sha256": "84b969e51d9e743826bdd22e24cc3aca84e323b82de5b13003bf26c91790aa3d"
+    },
+    "type/quiz/js/mmogame-quiz-collaboration-language.js": {
+      "sha256": "f33714fa78031f7a4dce2b8d01bd802955184b3d7868a52acb431eb9947b4c4f"
+    },
+    "type/quiz/js/mmogame-quiz-collaboration.js": {
+      "sha256": "86d579d1d6efd9e19bf337cee9b2af8a457c70796fad2d46b73122583176e97a"
+    },
+    "type/quiz/js/mmogametypequiz.js": {
+      "sha256": "59044d73521f4e30beb1ff6182640ee21f739b89f751adbd338a05f7384679b6"
+    },
+    "type/quiz/js/mmogametypequizaduel.js": {
+      "sha256": "e1e79f0adc0be1c3fb5c5beaa7de734a3324d185b8885360ad4ccfe7c0647d0d"
+    },
+    "type/quiz/js/mmogametypequizalone.js": {
+      "sha256": "bde929cfc0977459eb29e9c43fe4606e09837dcf8cebcc5833c325f3a86f2d96"
+    },
+    "type/quiz/js/mmogametypequizsplit.js": {
+      "sha256": "6c4c07e28c74da80f317368761d789586ba5a8b15a7ba5f6bc943d24bf880551"
+    },
+    "type/quiz/quiz-collaboration.css": {
+      "sha256": "3ab585eb70ce47421e3677e3ac87df79a640b1735a0043658369566f708c1608"
+    },
+    "type/snakes/board.css": {
+      "sha256": "29472d6349404b08707a0d5ee4feb5d3398fe53aaf23d64d22035b67ab506e4e"
+    },
+    "type/snakes/classes/class-mmogame-snakes-bank.php": {
+      "sha256": "af344e102da3b42a1d8803893e2d6ddf009b17bf3097e39959098588108a7831"
+    },
+    "type/snakes/classes/class-mmogame-snakes-board.php": {
+      "sha256": "67d34d351cb7864029ffda907da8fe27bccbffc942a39ca96ade2e3ef6756a9d"
+    },
+    "type/snakes/classes/class-mmogame-snakes-options.php": {
+      "sha256": "46540b9e7d3fb6bd6c57f4bfa3f98106331d4cc55e67ad11dd6f5add7140c3e4"
+    },
+    "type/snakes/classes/class-mmogame-snakes-rest.php": {
+      "sha256": "22db6aa9536605fb5702931707a2f9e8ea462105d3ecf3cfb5d0118bfc6184f7"
+    },
+    "type/snakes/classes/class-mmogame-snakes-round-rules.php": {
+      "sha256": "49f7514b8a28fe88c2ec47062e3c806eb3fd5e84ce469f39070b636fd331d4ca"
+    },
+    "type/snakes/classes/class-mmogame-snakes-service.php": {
+      "sha256": "276dc724a048e97aab7d590205adc6c5716054c6d5b9cfb3f0dcd3466b99ee62"
+    },
+    "type/snakes/classes/class-mmogame-snakes-store.php": {
+      "sha256": "cde52c077ea6678dbd0273a027818f08969a74d19afa6c2cc6cc328934201753"
+    },
+    "type/snakes/db/install.php": {
+      "sha256": "ba2f5bf1e2f887a3dc1b7501876d593747e770a5d2959cfe1ca22a79aaa035c6"
+    },
+    "type/snakes/js/board.js": {
+      "sha256": "c4616a3270d6a7101b45c7936605d821668baab4f955bf7dd4ef03779988fe63"
+    },
+    "type/snakes/js/mmogame-snakes.js": {
+      "sha256": "9d6c870c9b8a35dd65ec9683caef05a8e0ab5add3a056db63a6aa48b56066d7c"
+    },
+    "type/snakes/pix/fidaki.jpg": {
+      "sha256": "a86fefa7d6af0dd0e7f17f6b54bde191c7c6c03b9828f343890b6246d98ec0ae"
+    },
+    "type/snakes/pix/fidaki2.jpg": {
+      "sha256": "ca76b812a07c0d6af19a7ad0f3195fd0b8d06f1f199a14fc431ba0efe2f1be77"
+    },
+    "type/snakes/pix/fidaki3.jpg": {
+      "sha256": "c100f23c72939d132bbcc9ecd1e1473ad005e5b36d4b9ac1514a8e293af6f383"
+    },
+    "type/snakes/pix/fidaki4.jpg": {
+      "sha256": "b62fd29f015003cb589f7112408482dad62032c681bf049cbcfdfbcf529dbc05"
+    },
+    "type/syllable/board.css": {
+      "sha256": "ec3e41f75f7ca339797abb39ba98e6017800044176bb0c8797dd9c254e737915"
+    },
+    "type/syllable/classes/class-mmogame-syllable-bank.php": {
+      "sha256": "cd04f6f251e9a90c2ade242b697f65e8d0cc8922a35b9f08425e03ace8d75d47"
+    },
+    "type/syllable/classes/class-mmogame-syllable-options.php": {
+      "sha256": "bec2a13d169cc07a72afcfc95e284739d34481fa68de20ae1fe2cf10fcc52445"
+    },
+    "type/syllable/classes/class-mmogame-syllable-puzzle.php": {
+      "sha256": "ed15317c79e4f0298bc4d4baece0e1c47ead44776f3eb80d185a80024b0192f0"
+    },
+    "type/syllable/classes/class-mmogame-syllable-rest.php": {
+      "sha256": "b60301fca2204b829b1b4823e2c0f10d08ed9db59877d9312dc2acbd00a484de"
+    },
+    "type/syllable/classes/class-mmogame-syllable-round-rules.php": {
+      "sha256": "8c93908e9678e68a877cc2483596539e535871e611d79233bb786aa36d0996da"
+    },
+    "type/syllable/classes/class-mmogame-syllable-segmenter.php": {
+      "sha256": "7e04b577420e083ec5d9a7d9b2dd7ae0760462db8f3c5d1b1c39cafb57a310a9"
+    },
+    "type/syllable/classes/class-mmogame-syllable-service.php": {
+      "sha256": "ed0c4ced7b665accec80db31a20ab16e10001687004d8f16df6be23089a2930e"
+    },
+    "type/syllable/classes/class-mmogame-syllable-store.php": {
+      "sha256": "84055192577a9fe0af8a9e357528e4b2a692216e5f760fadc7ca838e0927278b"
+    },
+    "type/syllable/classes/class-mmogame-syllable-unicode.php": {
+      "sha256": "eafc1b9279fabc4316bd7947cd94d879488aba9f23e7075362f1dc78f9097aaf"
+    },
+    "type/syllable/db/install.php": {
+      "sha256": "1cf1b4534cd381e4525e215a6b1066fb8c653cc087e79994faab6f937d8708fa"
+    },
+    "type/syllable/js/mmogame-syllable.js": {
+      "sha256": "ad8ca394b3b7fca30bab96caf30dcf3ed1ef3617be51868bb3818d28795c6ec2"
+    },
+    "type/wordsearch/board.css": {
+      "sha256": "86e02fe3867bc98589126b16e7059ecd0b3e88bad0bb3767b95531f9c238b13d"
+    },
+    "type/wordsearch/classes/class-mmogame-wordsearch-bank.php": {
+      "sha256": "a79de56dd2398e211620edf87d35fd28087db67f6e4408ea165ea959f7a387bf"
+    },
+    "type/wordsearch/classes/class-mmogame-wordsearch-options.php": {
+      "sha256": "b2cdfb57fcb8f008583899115934532c81bf850fba3020ce9ca6dcd1fdd31f27"
+    },
+    "type/wordsearch/classes/class-mmogame-wordsearch-puzzle.php": {
+      "sha256": "1fdc677e80793e3971c846b016b58253a7f00efdc4159f28a3a8ac880e3d0534"
+    },
+    "type/wordsearch/classes/class-mmogame-wordsearch-rest.php": {
+      "sha256": "193ebdeb0d5636b3f3a6a9f9b24c633b4aa1aa3c3d21a8c6713ac1c84004c5aa"
+    },
+    "type/wordsearch/classes/class-mmogame-wordsearch-round-rules.php": {
+      "sha256": "8ca8c7d7daea3c8635feec9e4b7f06ad8e1f21c7f8d79631c999e5c47dc76dd7"
+    },
+    "type/wordsearch/classes/class-mmogame-wordsearch-service.php": {
+      "sha256": "fa0e425a35be3be7e07d736f91a215e1dfafba06d68462b3edf5739bb73c0222"
+    },
+    "type/wordsearch/classes/class-mmogame-wordsearch-store.php": {
+      "sha256": "37d7e94468e1f2e9460e7e6ff7ed7e114703819ca773fd6004167b74c64ca404"
+    },
+    "type/wordsearch/classes/class-mmogame-wordsearch-unicode.php": {
+      "sha256": "c381af24fb888e516a02d1fc63feca421ad335363c75ce7e9cb82381055f3e34"
+    },
+    "type/wordsearch/classes/class-mmogame-wordsearch-word-bank.php": {
+      "sha256": "1a2e366177201510b83a6c009c6171b07b21f976ca07517c0eff66e3bd1bae0a"
+    },
+    "type/wordsearch/db/install.php": {
+      "sha256": "24b555c89270d6def67eb9dfd50f190efe38670633dc33a0f9566ba744f99a6d"
+    },
+    "type/wordsearch/js/mmogame-wordsearch.js": {
+      "sha256": "c9178aa22aee76d20b38ae8f1139b26e1580e03bf891decbc092daa85ffd6c2d"
+    },
+    "uninstall.php": {
+      "sha256": "955b2cb0d1b2fe4dbdb0a51193327b896173462dcdd4341907f955b880bf3248"
+    }
+  },
+  "guards": {
+    "db/install-seed.php": "256d5b913de444811aa403cb10d39d95c366966cd30003d640665beb11769b21",
+    "css/admin-question-bank.css": "a3de79e6684dcd14e7a152291be8606f530d58b1c873cec3724a6a19387a872f",
+    "css/mmogame-wp.css": "35041b3ecfe973c448399ece131728f68ce5eb5b65bedd529769d8b1194fd3d7",
+    "admin/mmogame-admin-settings.php": "d01f45093e149ce3aeb03c90bb3c1d6170f115d470fbbd44d2e5eb4975fa2a9f",
+    "classes/local/rest/class-mmogame-external-value.php": "9965ca986780c26cce7ef9cd72d11f9cae93308eb9cd198e594b9c44f92bed5e",
+    "classes/local/rest/class-mmogame-invalid-parameter-exception.php": "a46ccae04fb6a6175917694d4a7a20693abecb1fde93f73357e76fd1d203f7fc",
+    "classes/local/rest/class-mmogame-restricted-context-exception.php": "fa3f3c20852e10e64417c30ee223e7bbcda20da1962ac61de48b5251168cda61",
+    "classes/local/rest/class-mmogame-external-function-parameters.php": "f44b8760a5ce6b532d86701e9a454186b3544066d32ca6460943ebfae9c4a53d",
+    "classes/local/rest/class-mmogame-external-single-structure.php": "18fcd92e05cc230dacf4d41f56baf97e75fe190b7f9fb5317ade1da9c293c245",
+    "classes/local/mode/class-mmogame-mode-aduel.php": "8677e4eba8bc1364ea81cd09f60a32bb6814baa921e68c5f3d22a12d7c5f0df2",
+    "classes/local/selection/class-mmogame-selection-irt.php": "f0de0f1c46051a09913d26daa86891c7a9501b97a960babb238f0dee932f465b",
+    "classes/local/selection/class-mmogame-selection.php": "7b7284541c7e53b2b221383fcacaf184a86d0e6444524b541175205b883243b2",
+    "classes/local/selection/class-mmogame-selection-heuristic.php": "bff8b815c69f4c6772b73790d40fad171654e68457d3abe66b5f65dcbc7d7cf1",
+    "classes/local/qbank/class-mmogame-qbank.php": "384103f21036ee55496c148a5b774776e96ccc4ee3b207e720c6a605077111fd",
+    "classes/local/qbank/class-mmogame-qbank-wordpress.php": "3893bff207a26cf21c256c41f68fbb64c2ec6077dafe8c809aa91be229abd5dd",
+    "classes/local/database/class-mmogame-database.php": "9e06fe92401294dcff52338f781b29180e74eb189ba37a1bc03ccc32cdbb4da6",
+    "classes/local/database/class-mmogame-database-wordpress.php": "a25d375d3bbada3aa26f866d736615b7da0716763bf290cb200e00796f0c58cc",
+    "type/quiz/db/install.php": "41198ab1a5d2d0a40e3c0541fc5d7882eb4b72ad4f699f43ca51e65a27ee9b6a",
+    "type/quiz/classes/local/class-mmogame-quiz.php": "fce6eb285ba9b7b6d43e80196bd840d18a06104beeb3501f96dd4593a5c2ef87",
+    "type/quiz/classes/local/class-mmogame-quiz-alone.php": "2aa70536958e47ae3bd593dc1441a31eac33bb580f7300fca75b92b50964ce47"
+  },
+  "source": {
+    "mod_form.php": "a8210a8ca22fec40a7ed438330bb30de9e22318bd5ad1f99dfa6e12dac03a0ed",
+    "styles.css": "a0e2d62d329684347a68a39ab6df6f63e70c018900a109da01dae9269ef13ff8",
+    "view.php": "4edd8c6f09f6be30ee1549ae85d1e8cc6362f585977aaf2bf1a4a62de2942d25",
+    "settings.php": "326d476614302fce681561b01ecb2365c8902a8c6f67d0cda60f98792acb571d",
+    "index.php": "b1337ccc6f010c81122c6d93e2eb4a72db2fd577438b8cc015e68463adea4f5d",
+    "collaboration.php": "64433f9f18a074120ed4e7b09b476e59b8471d3cddddc6ccfae7176607452edd",
+    "irt.php": "f24cf5ea4f26b41a8c6d979f50ad5a2361c9bf423085aa7ae905a1376c616f22",
+    "lib.php": "557aaa46807f482942fb1494153e0cacbecb6e24944e19acc94d340bcaebcdfd",
+    "collaboration_guid_ajax.php": "3874b76b1e5f3c0ef629f312343fb8630d8a85c531b6aa7dcf9618980ae65577",
+    "report.php": "25ed797cbb90beba848ce35cbb45427ada7a74da624197f7bc064d1ca5148b26",
+    "gate.php": "289bb10b06461e7c028e3be963dba67aeaf5f7ce1fc0ec3e6fc21d5f8036542f",
+    "db/subplugins.php": "fb9f4e833507f35c18166d82b229feabd34b1f7bd10341f561ecb42a156f6a10",
+    "db/access.php": "1d0b7fb27adde31cf21f0365b8059b9d2bf1d1a2f4f07a9822d72ed4c7f1a729",
+    "db/install.xml": "c50bb6217dc92067f61ca73ad33dec500f03192e19821aff36c8eeac82021e4e",
+    "db/install.php": "b3268de21320e61e62c18952c48e93c78070f27a18621e315bf0d2f16b0d186f",
+    "db/services.php": "4c93cbb34c406e06449ca6965c059e217fa939093e931e46eff1be8d9f012bc7",
+    "db/upgrade.php": "b55b40bbc6fdb59969db6d5c5063be2d85772ccbc28d04a9526c92b77a061aaf",
+    "report/reportlib.php": "8777f17fd5be442e64265886dac65628460d77f7d0ff106c8bb00d1c44a2ebc9",
+    "classes/event/arguegraph_results_exported.php": "c7a35eb403b672c5c5fb5d2878d27d1cd212365106d5a32c2326b14019ef54aa",
+    "classes/event/course_module_instance_list_viewed.php": "d656b2e5ba902d950403fee153b1249e80ed03103cad8827c3339abe8275b2fc",
+    "classes/event/arguegraph_session_updated.php": "d03de8b731a54b76a4c1d335e23eda813f37577e81c3734b45ef694c8a7dbf94",
+    "classes/event/course_module_played.php": "2c3a83e3a0b604fe07cce62cfa07825b3e51ac495aee6f2a15cbde368c21d655",
+    "classes/event/course_module_viewed.php": "b51c18e03beeb1c3dd41a009a9576a5babe28971a21af18c614369c3bc470a97",
+    "classes/privacy/paired_account_erasure.php": "00b1a7fbdd98370d150320055b457b48820d7567361adc9095126f980ddf10f7",
+    "classes/privacy/private_type_history.php": "4d0025c834e3011d746a55a9698c8d2bc512b116addefdb8c5fd18ce75d63aa6",
+    "classes/privacy/mmogametype_provider.php": "994937c024e82acdf635afbd1bb7293ee541d1f5aa0757f8ab9da46c2fcc9883",
+    "classes/privacy/voting_erasure.php": "107d9c04eb68a974955756ebcefa59f75f91b9640ee5e04699d2217affba2b27",
+    "classes/privacy/account_export.php": "1648a298bfd6e54f764bdcdd5d78f5fff6c00cd876950466a0f05350c584e703",
+    "classes/privacy/account_erasure.php": "b2ab0a91871fc7f3b29a9b704c5b7e66b9dd55c6e1d312720ba74972915b9785",
+    "classes/privacy/erasure_preflight.php": "9ff3c685aa70f1b366c81b714c8a67730105dcf530601f57deb9c160cde2c92d",
+    "classes/privacy/provider.php": "cd851aecd880fc4638d7f4a231c42f115a8bb8e8501826d024e86cca6a7170a7",
+    "classes/privacy/solo_derived_erasure.php": "e0df45a1528e53349ce66d58d64ecb9edc3d812ba13dc75f37601882979175c4",
+    "classes/privacy/shared_erasure_review.php": "d6c912474d9f82776faa1714cda422bce3d92458f85794a3309db4f57c1baa6a",
+    "classes/privacy/guid_erasure.php": "a5b7d83a3ead34cf9e4e6c2dad937b9a5d57d062c91f1c851571e3230712793f",
+    "classes/privacy/mmogameaccess_provider.php": "92cc8b70a542f65d0564da828c579d36c4c49a554f53faa390361cd89d2a5e54",
+    "classes/privacy/shared_history_erasure.php": "ae7d3d2833a7a05bbd015ac5251c20f5e27354d784cc759321ef4f6263ae447e",
+    "classes/local/report_provider.php": "3d6300fb0dbc2a7ca1ddc8f5536ca44c43c472ce27fcd18765d3f92dfd990507",
+    "classes/local/mode_definition.php": "021c5c7fad29dd32f637ae2fb7151a8e5ea7d7d33ac88c470df2de754b98c6a0",
+    "classes/local/type_provider.php": "d54502f6fe687d8a45775ce783647d0c0f7529b67be2f647c9f424be9a8a980d",
+    "classes/local/legacy_access.php": "738157db4b570df238d15ebcc05618b8a04d262f0bc1d2302f9b3e1bddd88bc3",
+    "classes/local/type_registry.php": "fc46d3182c65d6756c6cc71d1746e9b8f1206de9bccc98cec5ef0fc244892c75",
+    "classes/local/mmogame.php": "45f173e3be31bcf56263e4eb616659ae2d0f357c872185ea86739839db7ee1d7",
+    "classes/local/type_pair_participant_provider.php": "8f967caacaf573b4c1738c03b8e14f7250f855b55fe353a2dbcb7d1891a0cad0",
+    "classes/local/type_online_irt_erasure_provider.php": "29c4050e4ab8705e1e6b41451113ec44f05d816cadd7fa8f81cac58e4565b3e0",
+    "classes/local/type_collaboration_provider.php": "b32e69b39809721ecd39e6afd94b0bd6996a76a36e14981ff48d0a3ff292e5b4",
+    "classes/local/type_privacy_provider.php": "c1bcf673e5e02a05b61e1a1c08fb8cc40cb5c4bd7e82a35138fbee9c58924a0d",
+    "classes/local/type_erasure_provider.php": "01aed4da49ebbbf35b6bafd6eaf410875753f2a36feaf4e0c1aa8b9c6d04c3b3",
+    "classes/local/type_participant_provider.php": "3f9bf78fe612a65e629058930ab6f5a21c805c3e77097f6c00b2d93034927f03",
+    "classes/local/type_history_provider.php": "60d1919bdd9f0ce1989fd56d8d4b3b8ab721b3ff3612995a14edb89c3273e14a",
+    "classes/local/type_data_provider.php": "fa377bdcfc48f9a363a2184534a736fcdde0237f0645e20b4eaf59b02d3765e2",
+    "classes/local/type_pair_erasure_provider.php": "9c74bdf356f2644bbf67c5596ebddfb964111240bd595f001b09f7a6c7919205",
+    "classes/local/irt_provider.php": "d3ea6b8430e3980aaa7874ec7c5e72dab0bc7bc516485d750973b9cafc5166a9",
+    "classes/plugininfo/mmogametype.php": "e5b1c8d4509627cdd53289edce8c44d086189669ab87141c196a219a204ead77",
+    "classes/external/start_session.php": "1632bccda8b3e0badd80e391e4de4317fae1a400e1e14834a5805948b638a799",
+    "classes/external/start_sessions.php": "bb1932a4d2624c45fdbc7a7f89c7f6a08b8439fa6e714c3de4c5fafa671407f8",
+    "classes/external/collaboration_round.php": "8be4b67764b870eb4fa9b5dba72cfae9e171bcc627ef4214ebfb29487005bf6b",
+    "classes/local/lifecycle/activity_deletion.php": "3a87ba8df7b50803ad62f9787136c219ce81bbe2460b382ce996f44f10dac4bb",
+    "classes/local/mode/mmogame_collaborative_network.php": "9449fd4b35d88fa76ffa2c9c063aaf211ad210c938b5380a7ebd6ce1f89fa73f",
+    "classes/local/mode/mmogame_collaborative_rate.php": "13dd575280d24d3024e5d36a4f97669a18e551c05bc63df050a16f8152e47f25",
+    "classes/local/mode/mmogame_collaborative_guid.php": "393214980056061b9fa8b0a06f897dc4e83aec77ebd0e8c4594e4738950db09b",
+    "classes/local/mode/mmogame_arguegraph_roster.php": "91b8977bcdc55d8a728cba1c69fc3a9df066972dc093f5f66d1aceea55ce3355",
+    "classes/local/mode/mmogame_collaborative_strings.php": "41a172c95c8de56e0394e07b4aefc858210f9a4d77470043512d67edb9f5aca9",
+    "classes/local/mode/mmogame_collaborative_question.php": "2594843853f42e65660e9b03ef59685fd7cb1b191fa7da555a97fe4c99ac3aed",
+    "classes/local/mode/mmogame_collaborative_access.php": "7255c56922fb83644475bad30d9f4addee5f3f2153566024406cbd2e2a3ce8d4",
+    "classes/local/mode/mmogame_arguegraph_scoring.php": "83ddea8a78d7a69aa210c486dca0def6c9615b8e079ea70b40b57ab530a9e59b",
+    "classes/local/mode/mmogame_mode_alone.php": "c00678fdeca8dbbdee4064138172c220542b67fb7b68c0a8afb0d93f363891f8",
+    "classes/local/mode/mmogame_arguegraph_matching.php": "0bf56f4f54032e8e72f33011cd5525ad543b43c4efa1a0758cc7f93a32b77fe3",
+    "classes/local/mode/mmogame_collaborative_http.php": "0461fc949bc3a490f87a80ee0db491b2904e8849c32625f30ec7f73dc8e182f2",
+    "classes/local/mode/mmogame_arguegraph_results.php": "f2998cb2cc6e8abbe3d120d275585287acc4ba6f5e6e816a8bd16dc172a06182",
+    "classes/local/mode/mmogame_collaborative_profiles.php": "f24b1c5db7f4fecad154f9c8ae99b2283ebd84575e59034a50904f8cb7ae4b78",
+    "classes/local/mode/mmogame_collaborative_store.php": "18f7c38223a665e0e211568b3f382fa9753707691d6441752603a883c5134d2e",
+    "classes/local/mode/mmogame_arguegraph_csv.php": "38d32e4a168c1c52cbda3289ada0880c4ce4ae78e2f14162c018635e377e4413",
+    "classes/local/mode/mmogame_collaborative_round.php": "100bf0de36f3d974c55520ae1e2a4848a7d9d0065cd356126f5141afa1df2d5b",
+    "classes/local/mode/mmogame_collaborative_catalog.php": "d0c6b49a79dda2b3d87afd32a910d90af24e437f21235736b957c85dc6c20523",
+    "classes/local/mode/mmogame_collaborative_bank.php": "0bff36b3bdb86892b24478008848c94f959e89e2111d6a4072452869646d18bf",
+    "classes/local/mode/mmogame_mode_aduel.php": "d8626454d43f9b3461f1efa84fd91c060e7a6c2d20204369d1e840d5f3120725",
+    "classes/local/mode/mmogame_arguegraph_browser.php": "b6d7f6aae51bf3582bca37d334e48fc5e6f8274f0bbbb6d907297a904021a24c",
+    "classes/local/mode/mmogame_collaborative_throttled.php": "684c8ae4f95bb427a1db05723908147adb561ebdb49cf5208cfc9f4f909cc8c9",
+    "classes/local/mode/mmogame_arguegraph_phase2.php": "e268c67965d678d3af8e5fa566f77385e26a17f534df9ec14b0a21d95c8e5865",
+    "classes/local/mode/mmogame_arguegraph_practice.php": "c752b935c830e9dfeeb83e85198b58460d4eafa2cb7145f03a182881fcfd5f57",
+    "classes/local/mode/mmogame_arguegraph_audit.php": "c9175ddc6dc746f726b8fddf8811b66c9926790f174cbd56591885e46a36e245",
+    "classes/local/irt/mmogame_irt_1pl.php": "4e153f5e38f8e546237960bb0abc1e86ad29e888e6e88f79530b95cae6acbd1d",
+    "classes/local/irt/report_filter.php": "ab0a8d81395742ef346a3a0ce3f3c1ceed1d1b3c5b32cb4d398459dfe2f97294",
+    "classes/local/selection/mmogame_selection_heuristic.php": "986e383844b724602173328e7be43329c97c5b826054687adf1f750e1b9d8178",
+    "classes/local/selection/mmogame_selection_irt.php": "aaa1026f3fffb7392a1d32165b10beea91b1ebb1f5d9d9f606f5509a8e64c925",
+    "classes/local/selection/mmogame_selection.php": "9c1847315bc9785945a55bb3a945c589b86d2bcf9a552663444aa3333aeea6cd",
+    "classes/local/backup/arguegraph_history.php": "57c6221742fa09572d175bd8b384ce89b0eb116049cf1d27e3a846d3d76d456b",
+    "classes/local/backup/settings.php": "d12d5619be874481fcfa051cb4f60eceff025e33df6a81bbeb8ae05ca58917ab",
+    "classes/local/backup/saved_irt_backup.php": "cbf5f56db552011783c7036450c3191071bff3643e3a81ef02adf4b09e060c50",
+    "classes/local/backup/voting_backup.php": "e3b05bbcabdd8d98193d926e79927e3014c863361610cc635311728b6d0dda67",
+    "classes/local/backup/snapshot.php": "12ee8af18f7c0f5a710376b660a42403c1ac954b3653a9e19a71d4ada24461c7",
+    "classes/local/backup/history_transport.php": "c71ed9ef58968ec9a9b251867906f0d4cf4311563757b98ae9e7a7299b70a0bf",
+    "classes/local/backup/paired_backup.php": "40e7ed50e23ffe3c4a6bbf011daff8ee8044b5e055c6156d55d8bad485d045c1",
+    "classes/local/backup/participant_backup.php": "58e153bed003e40f779fc0b6b5766a6c5fa2b79cc054545ce9f180b1ce6eb5d9",
+    "classes/local/backup/participant_mapping.php": "7922ffd15814cabfa0f61d4e5cdc88b8c2ad4a335391fcf4b41bccd1e7842071",
+    "classes/local/backup/arguegraph_history_validator.php": "2ebc80a1ce40b143ba42d00bf49feec1f6c4901dddc1840015167b79e004ec21",
+    "classes/local/backup/empty_userinfo.php": "c3af3a6bba4cfb0a023a93cf787e20813131addc40453efb3f517ac6bdfb46d7",
+    "classes/local/backup/restored_history.php": "89d2130f7d3c5aa32006fee13fa59c022051f9956ac3df660bbc14be2c99844e",
+    "classes/local/qbank/mmogame_qbank_moodlequestion.php": "6c1bc5c0f5b22b958250f80621b75fc6ee401c90baa419741b8b6ec1c2963c30",
+    "classes/local/qbank/mmogame_qbank.php": "df45d4bfc53e373c7053b95d83621940a0449a5f8a8c29f96cf5f24c3014ceb9",
+    "classes/local/qbank/question_pool.php": "14b9183c60010f008c949644bf33dcc064622ff324a980f6b0a90de91a98aed8",
+    "classes/local/qbank/specific_feedback.php": "a1b0e5cc4fe89940a5a2bd98bc9a3c7b03112059d596b91b7d2988dc69fdc1d0",
+    "classes/local/qbank/question_pool_access.php": "71c3c1b013c6f350bc0702f43a4f06fc5e9e0b5e58a6bf246fecd407f23b020f",
+    "classes/local/database/mmogame_database.php": "7dc754789d8098f94b05c795b96f53786b02f55e2ab1c635a0f7d5ba9b45a49a",
+    "classes/local/database/mmogame_database_moodle.php": "c605679e334370bc8dc9549d710ab244345d55ea9266f49d6b57767b25841fa8",
+    "type/hangman/styles.css": "3070d2c1378d7601ced98d55d7b48658dcbd864dff6e620159df1f54427cb96a",
+    "type/hangman/view.php": "8e19b1f7a2f23d8cf72b729f1b66623fb8c23f582e734573a1bc08df6bfbaf21",
+    "type/hangman/lib.php": "ad33c05ef8d7a4674652879ad7fac4d79d39a678bb9ef1e3742b84531122f655",
+    "type/quiz/arguegraph.php": "d3d99b6ab6ca75e1050fc3712abfb7d980f7a2695279511813db78d45576ea52",
+    "type/quiz/arguegraph_history.php": "eb7975d1953bd57d99956a212495e18e129c95309726ede63e7e5730a756786f",
+    "type/quiz/styles.css": "2500a4c3033572afc4bf250185b6f27041573df406ce3026d992a361070f55ad",
+    "type/quiz/view.php": "761b6871c7af7d43a9439a3c75f497c44a8dbedbfa72aaef3b7db506af59d396",
+    "type/quiz/settings.php": "3663f16dad47a5ac884bda29c3d0f45323961fd56de279b517db138d5b7c43fa",
+    "type/quiz/lib.php": "d42f98a0e0485ff9ae813bca6315384ee15d04b2a4e221d621c912957abf4cb3",
+    "type/quiz/arguegraph_teacher.php": "1eb5519375488edb940336756402a74b02328590bfed4bc5756fafb5bc773433",
+    "type/quiz/arguegraph_results.php": "a73bddc3fdc005080774257bbe812ba1d1b9d057d7831b283ad54b71e08d2992",
+    "type/quiz/arguegraph_delete.php": "78acfb82b296a0a4d7c9f40b9c86267aa8ca1d3c87e7cc7d28fda16ce7ef56b0",
+    "type/anagram/styles.css": "16789ddf003f0287b782d5b2687b8b625f56e7891fc29003e47ca3d3f439021f",
+    "type/anagram/view.php": "e2d597b2ec23f250773854fda2821e84fbf8ce188393c6c876789bdf2ef814f2",
+    "type/anagram/lib.php": "b52e780433319ebb7bc99b60d8906c8ee14f8d29eedadf324fcb94dc41a31d48",
+    "type/hangman/db/install.xml": "aed42938cbd624dbd36fab5387fabd849ac9d081bab782b7e3e0415d419419ea",
+    "type/hangman/db/services.php": "912dfea6cf886346931714f13129032bba324602ecb5d35456639de427ac8511",
+    "type/hangman/classes/privacy/provider.php": "bdf01220dbf121e77c25a1d3afa536089a42f6795ea420a47398b11072a81d17",
+    "type/hangman/classes/local/mmogametype_hangman_step.php": "e41d981f2ef063a5f67c04fbde99389c4953869f7c4c003eabf6a868fb3b3b34",
+    "type/hangman/classes/local/mmogametype_hangman_aduel.php": "5684a4f2dc87398828dd217fc17906b372a782de821716eb443b020a77256528",
+    "type/hangman/classes/local/bank.php": "282934de4e817a2b06e2c8a0e1159ca5773569cd9f9e2c1f5c29d89cfeae6c14",
+    "type/hangman/classes/local/mmogametype_hangman.php": "213b3ceab2411900eb935b62259e53b0baf1979e65a36373580973b0158fdfa8",
+    "type/hangman/classes/local/participant_backup.php": "9ea5c1e5dc394e76413bd0c93209cd2442e78a416567812cf877f3835081cd3c",
+    "type/hangman/classes/local/provider.php": "3d0655db0ce5e226cea38940d2d84ff418d9a54a42bdc207909d88d06004e8f8",
+    "type/hangman/classes/local/mmogametype_hangman_alone.php": "e9632afaf53e31a69c116b491a83d5f83ca78a93fac391b4083dd81189179e16",
+    "type/hangman/classes/local/guard.php": "19fe11e2fcc4d6703f5d180e3d26d0dd8e161c19b196d0dc932eb1d174d466dc",
+    "type/hangman/classes/local/hangman_database.php": "dfe7cd93a463aefca1b8d1452fef9dd5b098a465354ca6855b1b79d2f975ac40",
+    "type/hangman/classes/local/rules.php": "ce9a211d3d585d4b651318ba8fa8a81e2c0b947ffde6686be5479b77d1077a25",
+    "type/hangman/classes/external/play.php": "82893a9cd91a450093266b7de7bc70681c5edcde23a40bfabb53fb73789d3fd2",
+    "type/hangman/amd/src/mmogametypehangmanaduel.js": "f333a0172c051350683eb2385d3f403c7e1a77f8e385516cd9e0da285b0adf77",
+    "type/hangman/amd/src/mmogametypehangmanstep.js": "bcf71bd3db8fd9d3ded2fed2b5c2816c7a84ca826b2ff0c494ab972513543a88",
+    "type/hangman/amd/src/hangman.js": "95b10c572fd4b6763c6c6124e47b0a3105ea2a478c2ce3901cbe9da2ed3e4b11",
+    "type/hangman/amd/src/mmogametypehangmanalone.js": "84806ab88e771ed0b7bd605dcbb7f8abeccfbae6c34aac6bb586cbb636ac1a51",
+    "type/hangman/lang/en/mmogametype_hangman.php": "91e890b617e23e3c0c91f9106055846b5bdc74d10a3105432202047c8efae8b4",
+    "type/hangman/lang/el/mmogametype_hangman.php": "99525a6213488652889f8befac6bfbd373156474a81e33d68b080e9c8c2f7898",
+    "type/quiz/db/access.php": "b413b550d73e1c46d19b54bdb54c61dd6ed8842b5d6e99a0e421ce362de09eae",
+    "type/quiz/db/install.xml": "8bc2c7a23356c10da19c07e64f67180fb674f4d9c0b64f26892c5b4ed28f63f0",
+    "type/quiz/db/services.php": "9c4d4798bdce6a7ced78c199f04759606a811a406cef4ea15cbcb61eedce2bcb",
+    "type/quiz/db/upgrade.php": "04ace82f02c0c262292de50d3d839309e659cab550288bc7b768be1c651153a4",
+    "type/quiz/classes/privacy/provider.php": "c01e764ed116908488f14c0f2b97dbbcf5f6d8af5ecb8438da5bd73065eb9ddb",
+    "type/quiz/classes/local/legacy_teacher.php": "3adb127d2b0f35b23b74f0029ccbf8054d6d245a1cb0bfe8c344d8af6ef1d41f",
+    "type/quiz/classes/local/mmogametype_quiz_split_admin.php": "9c23d7fdd78493ac046608268fa43fdb6f50a75e3a2821f38ab28407353365ac",
+    "type/quiz/classes/local/participant_backup.php": "aa05c45a1e6e030568943147721dc1a5f3f8af089203bb4d9f343e516b8b1dde",
+    "type/quiz/classes/local/provider.php": "934fc1a594529158faeba0f532ba2aa74d0ed7b7a8c8c5fd6125c533472b4d28",
+    "type/quiz/classes/local/mmogametype_quiz.php": "8f10c4bfe04b82dd2ddaa60ab69559d9077353cf8a3f3f5f62d3ab1db42f5154",
+    "type/quiz/classes/local/mmogametype_quiz_split.php": "47f53077d212cefa396adbbbe1bb69cc43dc5f1df1f58f5a1cb70bb3684f0069",
+    "type/quiz/classes/local/mmogametype_quiz_aduel_admin.php": "9b1d35dad07349771ddba13f821a61ad14614f7e7fa9d49ad4c16d1d42d10183",
+    "type/quiz/classes/local/mmogametype_quiz_aduel.php": "7a544890f03741a9d642d8d38ac1d93f49420a348b852ec41c2dbf64f8765b7a",
+    "type/quiz/classes/local/mmogametype_quiz_alone.php": "74e69ce47a7dd9633c9477e2cbceff8245a8fec23fe5e27d58b04979c580df8f",
+    "type/quiz/classes/local/mmogametype_quiz_alone_admin.php": "e28f8b235fa9c5fe91615e8e281b34f9debd89d0ff90c9d47f4dbf0b0d1c28bd",
+    "type/quiz/classes/output/mmogame_arguegraph_report.php": "758513c074535b56c070f0528889a24ccec127b5211b5e5b3fc54e22742ac7b5",
+    "type/quiz/classes/external/get_attempt.php": "e121dc6e5ceb3ba47d1479f3d04c21936a4273b08e986efe84734225ec5af315",
+    "type/quiz/classes/external/set_answer.php": "73731d0b0c22d89c8b33c21bb4b4873e2070becfff6b22fd2d58b290461f246e",
+    "type/quiz/classes/external/get_highscore.php": "aba8239edbe89335b93764d861a6ce861a15d0f40a7693df22df9aecfdf43e31",
+    "type/quiz/classes/external/get_attempts_split.php": "92884d2cb654791a5590ec536d5ecf24fd44e918a48b6996e3fd177445f7859a",
+    "type/quiz/classes/external/send_answers_split.php": "5c25c76a2472cccc5f554a783663db74c734fb518cd90dbcbfcd30616a6540b1",
+    "type/quiz/classes/output/overview/overview_controller.php": "860034664dffac5a6eaf108b8ca3584e3ebb63894f6ba3206bcb891bf24b51f4",
+    "type/quiz/classes/output/overview/overview_renderable.php": "ebb2bcb6f8e56f711c4d7d1abb718b3d62757b6c4e4c168d214e539a361e0e3e",
+    "type/quiz/classes/output/overview/overview_renderer.php": "45ae453be359588134cc16b4e9ebe61cf6c4ac41ff28f6a31e2d1be03f2e98be",
+    "type/quiz/amd/src/mmogametypequiz.js": "318c19e4891968a390746c00dbe5d99e7fa76c1cef0d73ee0cf245327689454a",
+    "type/quiz/amd/src/mmogametypequizsplit.js": "2e1b1ca0f904bfaaa1a95bd240e744f8f75d264a7aa22b69846dc9ed9c2b4fc8",
+    "type/quiz/amd/src/mmogametypequizalone.js": "b6e722240a91562f1fadf916899a041cc4f79da26a8c7e8726e9e963103d5165",
+    "type/quiz/amd/src/mmogametypequizaduel.js": "49d3c78359dd3d3b751a9492341dfaea65f4be04bdebb60ec074ec880d3be10d",
+    "type/quiz/amd/src/arguegraph_phase1.js": "a7d682423f2317489094176c0480b551cd17851add615ffa52b0dba1b39c415c",
+    "type/quiz/backup/moodle2/restore_mmogametype_quiz_subplugin.class.php": "db119d834f5b3314f83ee2eb69703b12830f686ce45cf8497a46ac1146b84314",
+    "type/quiz/backup/moodle2/backup_mmogametype_quiz_subplugin.class.php": "0cc01df3a94866a12511faa69f18d0b9f22532a880581f30942ef0ff56b2aeb1",
+    "type/quiz/lang/en/mmogametype_quiz.php": "8b0166c1525a63063404d60bb9eb594a2100b03d48c907beb8bfcf38664d8031",
+    "type/quiz/lang/el/mmogametype_quiz.php": "c669656151d5618fb885706419349df13b1a951927b0880b413cfdff7af47f72",
+    "type/anagram/db/install.xml": "50cf2b31fa4af8a06e4c5f90b631113792ddc5a7e8c7dcc362caa04de0332e91",
+    "type/anagram/db/services.php": "0c9a419e75239d50cc4c7b84079c2a3243376a2b8f290c34ae00fb263477792f",
+    "type/anagram/db/upgrade.php": "e88d7ad6b48d5697703dd9ce6c79ea687dc70cd1959305773eaa25acca32ac3f",
+    "type/anagram/classes/privacy/provider.php": "5aab30b91bcad26abe57c190ac41f71ddb1d6f2ff3eff6471a8df1214742937b",
+    "type/anagram/classes/local/legacy_teacher.php": "8b53f8ee3bbc706949b1f067dff310eb8354cd232f8de3e12d7bc7968472ca6e",
+    "type/anagram/classes/local/mmogametype_anagram_split_admin.php": "540a43a63b0129f91f339ea64efe2f995d6b3e686ad012e06abed072e75ac4c5",
+    "type/anagram/classes/local/mmogametype_anagram_splitrace.php": "1786820df3703b2831dd038c588ffc0b06b64bfe55577a70066e7a6e29c58cb8",
+    "type/anagram/classes/local/irt_reader.php": "582423de65ad193e0ddc9f121b2a8eaa093158a72dfc41dd3a1c0d1708f8ab6a",
+    "type/anagram/classes/local/station.php": "9b1b7907b17682c731d3294e88d337dc9b5bf565c4f5eb8fa50a01bd411fa198",
+    "type/anagram/classes/local/legacy_attempts.php": "587f0137cd04f36c52e51feec78449fabafc9a41ba9a1befa633f5335647c577",
+    "type/anagram/classes/local/mmogametype_anagram_splitcoop.php": "f6931db3d94e5c5c4be5e3e1246a9caf419adc34626aa87e4b9c2bdc1146549e",
+    "type/anagram/classes/local/mmogametype_anagram_unanimity.php": "a475d6742d540266b494ff2dc2cebe54b3a868d00d6d54bf4e905a9b580bfc3f",
+    "type/anagram/classes/local/mmogametype_anagram_majority.php": "89d181a860a751d4d61830b8232d615b0d0a68a4a47b59ebf99fc5c9eaca2fd3",
+    "type/anagram/classes/local/mmogametype_anagram_alone.php": "58a9afc93d89efc3bb8ce41aa776150c08fa98ba55bb80fee5057bbf369b0696",
+    "type/anagram/classes/local/shared_word.php": "b1066c82d86e35b885e943413f6f001b3743a72c956af168388c04d16914e913",
+    "type/anagram/classes/local/voting_word.php": "209fd186397e5e79745f756e33c729e04b5c17f2e17d5e0845a23829603c0c84",
+    "type/anagram/classes/local/mmogametype_anagram_aduel.php": "396d5d01aef0001efa7940faf94db43359f1a2a0147b9b32b344e5ae8582f89b",
+    "type/anagram/classes/local/mmogametype_anagram_split.php": "342203bda7f332e07e5dda05370238032a9ae0a15971f94ee3678e443af42c77",
+    "type/anagram/classes/local/participant_backup.php": "f7dd2e27893bea9de22d86b79ff2fefcc5ace8f7ca1f2212589e3318243c8419",
+    "type/anagram/classes/local/mmogametype_anagram_splitrelay.php": "42c6fb61f256420c43145e4ab57a4818e184d2860b6e92b1346e1b6fe159897f",
+    "type/anagram/classes/local/mmogametype_anagram.php": "090ef2fa7e06809ab62d55d9b78b55772967326c7afe97224f3de956e08dcde3",
+    "type/anagram/classes/local/provider.php": "17ab02c88ce43cca24c496038e63a05c648cf3d853823140f8b8b5ed0f5669ce",
+    "type/anagram/classes/local/dealt_word.php": "9b991e405a016fb3f2ef53a62a2e9b44cf6e5129cafc3f736a4814e504ff2a0b",
+    "type/anagram/classes/local/puzzle.php": "a8b482b98ee2d472564736cef459ee03fad3cfad9d8906fe8ca604079d1252a0",
+    "type/anagram/classes/local/mmogametype_anagram_splitteamrace.php": "7fea907d0e354ad547b4029a993f40be190e8e27f1fc461fae09d0a879a68bdd",
+    "type/anagram/classes/local/team_word.php": "ce877f4c1a30ac2c01ec15adbfa3b32f66d805803f57c0addee746a72c777971",
+    "type/anagram/classes/external/get_attempt.php": "b90bb9f6498a1f059c69071e63b367abf7df788c03215bc74c4529c6b24a74d7",
+    "type/anagram/classes/external/set_answer.php": "c76ee2213b1a9d30fac9f490eb3b4368998d72e08fff78b83089acd50c29e2a6",
+    "type/anagram/classes/external/get_attempts_split.php": "fb6e0cda61cea10e3f8274420f0a9ba64159592f14bc60f25c55005d089a5610",
+    "type/anagram/classes/external/send_answers_split.php": "d218e2ac2db2d03cb5630d22fd80bdf1ddb991df2207b0c740db5fe5d047ad6e",
+    "type/anagram/classes/external/send_moves_coop.php": "68bff0eb2b6c6e506d625d8a3faf6b579f097bfcd9aa21862032c28fe7ed21ed",
+    "type/anagram/amd/src/mmogametypeanagramunanimity.js": "b4e5de9dd2505d635846c3b4ba466a56491ece1f1eca72e421129476a44a390e",
+    "type/anagram/amd/src/votingword.js": "a9ff95fcd7b8093730d2f522fb59441e91dd8feebf4b1a8bfe3cc203e99b3ca0",
+    "type/anagram/amd/src/mmogametypeanagramalone.js": "edf279c2ae0be36bb91f29237021eb048ec3c46eab30657c8062680a377bb828",
+    "type/anagram/amd/src/anagram.js": "a826794d0a1c0fa20f5c97c66a73f02ace8576f85d7303033e2f32eb54142cd4",
+    "type/anagram/amd/src/sharedword.js": "a39b59d36041e27f89e57bbb70dda20987ccc19766f8889645584c304514683f",
+    "type/anagram/amd/src/mmogametypeanagramsplitrace.js": "c6682a0ca681670bcdc8ba0e85f8d652cbd0881b75b38424dd163e42b153a6fe",
+    "type/anagram/amd/src/mmogametypeanagramsplitrelay.js": "c5c18d20a6f483da0357a239896cbacff0c539bf0aeffa5528875647e92a9d90",
+    "type/anagram/amd/src/mmogametypeanagramsplitcoop.js": "a674b325449a3c7378ae5e4a9ead5accd5a27e16d05d3550b19dad32fe567964",
+    "type/anagram/amd/src/mmogametypeanagrammajority.js": "047ee679e83cb753325cbad18d57c1f12906b6a69a36c08d27789e3937c9efb1",
+    "type/anagram/amd/src/mmogametypeanagramsplit.js": "a99ca3d16df2c79e324efbcd590836c89ad6ad5daf384602cc83f73c57a76534",
+    "type/anagram/amd/src/mmogametypeanagramsplitteamrace.js": "7e8939e82819629119645fd75dd7702b1d2ef5de4392d45c420d0465b4a5e199",
+    "type/anagram/amd/src/mmogametypeanagramaduel.js": "6ff30a9e1afa7da3769c2a93cd7c20fefe8de1525f86d634ff939cd91fc51652",
+    "type/anagram/lang/en/mmogametype_anagram.php": "6a16e75e4a3fe975d73d92d416f3cf0f371ff3fa318d8cd62d524051adaccce3",
+    "type/anagram/lang/el/mmogametype_anagram.php": "ee7ffedde6c3e784095f5c8c64b0ba4038e6c79c7bcf14c377aa4ee0695eaad8",
+    "amd/src/mmogamesplit.js": "7bc2034fe26e6a6bce10e66b726121a43908e97d692d4769325d7b9ba40dc5de",
+    "amd/src/mmogameui.js": "91f79d2fabd4202699f4aa40ccabbd1fa49aa5ffabdc8f9da2c2ee32a3c64354",
+    "amd/src/collaboration_dev.js": "f45a2cf2811fd72c8d9dc33f32bf96a9d509817b933aa293a7609812642267df",
+    "amd/src/mmogame.js": "8c23587bc0f3fd41526d020a5f69ea747940a0a7f565502c8cedffbd5b91b959",
+    "amd/src/collaboration_ui.js": "12ea927cb447aab87571b250ec6a05b04e3eda87742c256a504168bca81371ab",
+    "lang/en/mmogame.php": "42468b4c89cf190ebafea964bcb8ef783f0acc91397301b97f402201a50d7a31",
+    "lang/el/mmogame.php": "fd0df614607a2ca2b65835f6b82574c6464b41df11006eb504b7c4b5681338d2",
+    "type/crossword/styles.css": "53b048d14e8ce67aaf14dbe5fc7b09cd15da7e2be74fc43decd19214bdfc66a9",
+    "type/crossword/view.php": "20c59d62bad4dcfb8775cd61025d8298f826b21878ef442e27fed36caaed3b36",
+    "type/crossword/db/install.xml": "d95fb6e488bced178936e905e5cb7817dc0714b5b67b4292a014c827ed23b1fd",
+    "type/crossword/db/services.php": "fdedeb29629e5099cc71702b0c452ca783c5b8e804bb3d62ff1f808ae4c189b3",
+    "type/crossword/db/upgrade.php": "efb29aa9f6c796c87cc8c6151a8fca919ac18de637f7f3b3eb6fcd4ff9cb214a",
+    "type/crossword/classes/privacy/provider.php": "9fb5ae943753df433cd52b1fc8d8f3ee03262b7066358985efd87214150b8909",
+    "type/crossword/classes/local/mmogametype_crossword_split.php": "2b1f35d1ecaf6f5f6417501f167bfce69ecfeebdd8f956a4ebb207307fc1fc5a",
+    "type/crossword/classes/local/word_bank.php": "8271b13bb8e3cb9a5e2371672d2eeb28682ef581f6cd6d129fbb5595f2391868",
+    "type/crossword/classes/local/participant_backup.php": "ef69a62ab23781aa9a888becc7d3288d4a3e121ccba334fbf8ef54c51d5e2c2e",
+    "type/crossword/classes/local/provider.php": "59d32720bc73af4b83e438d430b5902d67fe90c4954752ece4959bbcd35626e1",
+    "type/crossword/classes/local/grid.php": "79ec020e1094ce05afd18753b0e7bc1333850c6f9ac0b325abcb6096e0314468",
+    "type/crossword/classes/local/teacher.php": "5588c378fe56845d08bc12210245a2c31c8c961d856b7258336f7bcd80466fff",
+    "type/crossword/classes/external/station.php": "308ad6fa4a432bdb6ccb7cc91bc20c6f4b246fc2efc3a02a0fa4e496366003d1",
+    "type/crossword/classes/external/get_attempts_split.php": "33c4de94f0066d52dc67bab0494645008d57f408c3cc14dfa10212b4debf2779",
+    "type/crossword/classes/external/send_answers_split.php": "7b40c0c91bc280c6e22289e00903e170d1ab3e06d9f59e3143172e76021ac3f8",
+    "type/crossword/amd/src/mmogametypecrosswordsplitrace.js": "df5849b015b49613ecb3f4364e0cd1226d3795a3e94294ebba1339b142dfa30a",
+    "type/crossword/amd/src/mmogametypecrosswordaduel.js": "50e00efb0114a38c46b33d6e74b77cdde6a823f3acdba48cfb13317c8cf40232",
+    "type/crossword/amd/src/mmogametypecrosswordalone.js": "d93a36ccc579ae4e0a9fbf794a7abaebfb990361e65c7d2c7e056ce0abcbbf67",
+    "type/crossword/amd/src/mmogametypecrosswordsplit.js": "c1ee40d3ba643b6a4a6742e9e71dccb9cb79956c72abba1649b4d7cf45c517f2",
+    "type/crossword/amd/src/mmogametypecrosswordcooperative.js": "d8ff9a93adf485308279748a70780c34720f2d51a42b1c7c85f0a08661c60d3b",
+    "type/crossword/lang/en/mmogametype_crossword.php": "5ca1eae41f65657b3de277b6d0765bbddfde384e75e537dd2566cf954b412abf",
+    "type/crossword/lang/el/mmogametype_crossword.php": "041d6ede2ca1b652dc95c22dc05dba9a70c15e76235d370737991caeab9d542a",
+    "type/pwn/view.php": "94eb93fb668af34e586455e13c4bedcfc508096ce4bb195eefdb467bdec348a9",
+    "type/pwn/board.css": "10d89df7c5fe4a616bc3a3462fe0b5ca41cd22a3b448af5f7f00963fc32db06f",
+    "type/pwn/db/install.xml": "022da455e6e880c55ba05bba92d05f7c2a0b975884e1b98ac407b834b05bacb9",
+    "type/pwn/db/services.php": "c98313a2fb2d35c71654a7d0c101eb0420cf826ab6f0aecb920aea4f293a9039",
+    "type/pwn/db/upgrade.php": "104224e825dacdbefda55fac93bd24eb8fbc6cb80521f6c301ceb8f2b2b58812",
+    "type/pwn/classes/privacy/provider.php": "cfb248796d6535da9b9d508d04ff418b5215087ff17b7bd6791ce9ce6f256a7e",
+    "type/pwn/classes/local/engine.php": "e328559ac4df2d46ec917e55ed64de627c3dbf2c9048d417e8c42659621b3f94",
+    "type/pwn/classes/local/participant_backup.php": "f3d2831b18b9e1e1fc24b8eeac2645546a35389d8b864ce80264ea65ec4f0e5b",
+    "type/pwn/classes/local/duel.php": "07faf0896f12a35455ee28616245c1e8423923fa0f302ab33e8ae396cb760946",
+    "type/pwn/classes/local/provider.php": "bfa3dacdfcc9747175043cc826654dd240126f1301fcffdff8ac56bb54748bec",
+    "type/pwn/classes/local/teacher.php": "1f1ef6be0103b28d27204d0521aea09646109c7218fa8a4ca3ac9d850646645a",
+    "type/pwn/classes/local/mmogametype_pwn.php": "c57832441de4528887438aa67faa7a8953fb2f14a582d3f58bf563ba7a844e22",
+    "type/pwn/classes/local/strings.php": "c5a9256282fa0e4e756c7ab2ef0e30b8f438d0086377b3d504433b8ffb78e9ba",
+    "type/pwn/classes/external/play.php": "68d73f7c1b3cba52bfb20cdc862b89ea6313f3b497952017877f63712c1251f9",
+    "type/pwn/amd/src/mmogametypepwnsplitcoop.js": "6f7b5d64cd85304fdd9205907d7ee0f220aa1d2d3a159110c7a1309f95e1a82f",
+    "type/pwn/amd/src/mmogametypepwnmajority.js": "e29e7c563a12ca7f60a4fb9b9dffe8e5ea2d56b2f15a08fa95cad4219b535dfe",
+    "type/pwn/amd/src/mmogametypepwnclasschallenge.js": "41c681edc8cb89eafe5eed8d22634593044ebbd0ad00a637edab308caf902ea5",
+    "type/pwn/amd/src/mmogametypepwncooperative.js": "db717b4d7510d9d8e3422238de04e0ca65b7facefa363deca4dcfe9ddf298179",
+    "type/pwn/amd/src/mmogametypepwnstep.js": "92c9ec94512406de1e7f6497ba97bfd507611ff7e9db511627edf283c92d9533",
+    "type/pwn/amd/src/mmogametypepwnsplitteamrace.js": "bf05d06b786ac389971b737017539b720139061a0ad3718e8c7933448b1ff7ac",
+    "type/pwn/amd/src/mmogametypepwnpuzzle.js": "bfd0775e5259aac40baf4680bf6590286cc6b86d412f110d57102229acf42c74",
+    "type/pwn/amd/src/mmogametypepwnmarathon.js": "8fb3853e1e5b2a1ac8f0b913195d045159bacc2bf20a8c1307186d804ee13347",
+    "type/pwn/amd/src/settings.js": "4b5ec24ec75e4d65ed3622f4e0c4f49d14d6f7cb20626610040301097cb1bde5",
+    "type/pwn/amd/src/mmogametypepwnaduel.js": "9030a0a592145450e14aedb6c976a2986e1f84aafb446f75a413ecf894803be5",
+    "type/pwn/amd/src/mmogametypepwnsplitsurvival.js": "10bb0eb90139ef0212637cf5e6b0ae30eb266c26de98d31256ebc835ec794c92",
+    "type/pwn/amd/src/mmogametypepwnalone.js": "39bdef4d6413cc58502f2387601c4398079de6c6dbed156fbaa47e18116f151f",
+    "type/pwn/amd/src/mmogametypepwnsplitrace.js": "bb70d97a8fde5e17122285555b6650366e6857e2b3ce55a1db6dd58f2bc9c6d9",
+    "type/pwn/amd/src/mmogametypepwnsprint.js": "9c76931741dade24770bf83a1de29b14707a19c374a6e4f56ac9c957a6b8c65b",
+    "type/pwn/amd/src/mmogametypepwnsplitrelay.js": "90aeadc0fa77cf743255f442f33d01205af97893b75f5764b13fba7fc6cf23f4",
+    "type/pwn/amd/src/mmogametypepwnsplit.js": "6ef93df5ce372680f88ef59cfb72b189cff13fe886250c471116c95f92121384",
+    "type/pwn/amd/src/mmogametypepwnunanimity.js": "5e08347021bde03bd4ae6c0f8acc6570a6ec2564c0fde58e2d472165ea022213",
+    "type/pwn/lang/en/mmogametype_pwn.php": "d71e5eded1964e1064af3043c7dfd3fbcb57cdb5ced0bd05105fc144fda86771",
+    "type/pwn/lang/el/mmogametype_pwn.php": "d189d016cd44fe092e9f3dce85b900c0581cf27b9f14b8666be1f911fb1d67d9",
+    "type/snakes/view.php": "c00a8d44780db900ff80453ad82ed22fd63735df0a6608c17713c35249086ab4",
+    "type/snakes/board.css": "e62800be24eb85be3fda9560140989b8f3439c8820d2593e380dc72f015d1deb",
+    "type/snakes/db/install.xml": "34ad2fc05b23c54f5ae75fc13758e5f270594b1f093c98a6ef9c1f4c6607facf",
+    "type/snakes/db/services.php": "75773aa4beeb4065e14848e3225cb0b0ac94ba81edf070cf59d6bc59cb5c2fd4",
+    "type/snakes/db/upgrade.php": "03b8a50233e6065db1282fcbedbdd82f150e8d09bdf6478c1c41d50963850756",
+    "type/snakes/pix/fidaki.jpg": "a86fefa7d6af0dd0e7f17f6b54bde191c7c6c03b9828f343890b6246d98ec0ae",
+    "type/snakes/pix/fidaki3.jpg": "c100f23c72939d132bbcc9ecd1e1473ad005e5b36d4b9ac1514a8e293af6f383",
+    "type/snakes/pix/fidaki4.jpg": "b62fd29f015003cb589f7112408482dad62032c681bf049cbcfdfbcf529dbc05",
+    "type/snakes/pix/fidaki2.jpg": "ca76b812a07c0d6af19a7ad0f3195fd0b8d06f1f199a14fc431ba0efe2f1be77",
+    "type/snakes/offline/player.js": "0b3c5d7336ffd26a1de8034048f8496ef66922257e4f170468084bd5e4099508",
+    "type/snakes/classes/privacy/provider.php": "8a91fb01d5017c8132481ee95318b1affa8f8d5c9e4932b395c47546f64a5225",
+    "type/snakes/classes/local/round_rules.php": "8e077f4ab16eec44c0328a40903966be2e3a2a035df6ce5dd5fc7066b92686fe",
+    "type/snakes/classes/local/question_bank.php": "f9010cd4ed68c55bf59aaee4f958e77d35726264b8b430fc572f04fd0a52a03a",
+    "type/snakes/classes/local/offline.php": "b01cea1c8105f58bc890bc77f70401c7a88f038aa42053c26e66c1c8f00b6a66",
+    "type/snakes/classes/local/mmogametype_snakes_split.php": "292b54280b4318ab93adb4d76f6e91c66135dfec862b4397154f6afeba40d5bb",
+    "type/snakes/classes/local/board.php": "6e8ca7a9d33b560fc989705807e7df1aa84edee2be3dd9a2c80fb4d972c158f5",
+    "type/snakes/classes/local/participant_backup.php": "a0fa8b3ede96d17738911016c9f45cdb9c734dc4dd2ca6efd8601aad602e7b6a",
+    "type/snakes/classes/local/duel.php": "e76128f10ddcd107d233d0d23f9d7f82db1bc3536ca3321fd2a53efc60da5e38",
+    "type/snakes/classes/local/provider.php": "fd7612270cfaab51ade3123c768a775564e31d88e284e2be35e4c6adab893cf4",
+    "type/snakes/classes/local/teacher.php": "c8d57a3fd47c6514d082b94c64f5fd36a0106ebdf212dfb57a69e631122057f5",
+    "type/snakes/classes/local/glossary.php": "ed8fbb8ad7bb16c58dd9c03eca5d56c95ab74f0a11bb7d0f91aec22bb9f9e69a",
+    "type/snakes/classes/external/play.php": "54e88805544ce5b057b00470183dee4ed6d493eac66af53959e800a997437c1a",
+    "type/snakes/amd/src/mmogametypesnakessplitrelay.js": "ae59dd4941e111c03f1f9ac3142dc191d9b51ee5f11bd16d5cb90f77b4c4841f",
+    "type/snakes/amd/src/board.js": "b34071319550f608b335fc5549f055fcbb7ea3a413cdadd7c5bfe4c7047bbc71",
+    "type/snakes/amd/src/mmogametypesnakessplitteamrace.js": "241de976b826c7a71ba56568d0a9870aaec18a942e2c777c8572ff7d42b6af6a",
+    "type/snakes/amd/src/mmogametypesnakessplitrace.js": "bb1c3161b1b52fe32f846272bd094668d170b560fdde6f7f8315f42cf896a347",
+    "type/snakes/amd/src/mmogametypesnakesaduel.js": "c0f7680bd2de7665742531026b9afb1bb0fe296202751b3a633dd935df356467",
+    "type/snakes/amd/src/mmogametypesnakessplit.js": "9066e28d3c541a7a37539e0549301cda612468de9539c6535c573d01c6dc2716",
+    "type/snakes/amd/src/mmogametypesnakescooperative.js": "0d5591712e51027e8af75e8b234f6ebdeb09e6cae1562d95114dce3748602b8d",
+    "type/snakes/amd/src/mmogametypesnakesalone.js": "0ce9f38ebe5e791a7662a5e318cef3eeb833bd4a149d36cf942a622a8720129a",
+    "type/snakes/lang/en/mmogametype_snakes.php": "2f0849c6ac1cd43edeaea644aa1f802b985589b878e044bd7d279aeb12ad6468",
+    "type/snakes/lang/el/mmogametype_snakes.php": "a5b23fea6b60e7b2721f37a916c07b4878dde8bd9ab94215ef1433ef2f5a392f",
+    "type/syllable/view.php": "599432da27c8ab6544166dbe1ecd698d10c8ae2a753ca0f809bf94f311b7060c",
+    "type/syllable/board.css": "7a52147bd70488823efa58be4b97ad80be4283002e3af113adbbbc9a4938bd38",
+    "type/syllable/db/install.xml": "152775556c54506422241c295c4c6588469b087faf4ae063a8273f570b2c9be4",
+    "type/syllable/db/services.php": "aec79fc816c896742dd25dc4048169bb47ecb499d46fbacfa02336f04969daa9",
+    "type/syllable/db/upgrade.php": "7e3e4e7e30237e29ccc43fa3102f27834f8f3b50b197c13c7048850e58fe29be",
+    "type/syllable/classes/privacy/provider.php": "c6ef89799f655b1fe549fa6438d617beb614e6b5faf17be23ff72a77461ff7b5",
+    "type/syllable/classes/local/round_rules.php": "26139b5301326eabd949d2ce8f765cd29245e99317fb72ed09b11b157802b756",
+    "type/syllable/classes/local/segmenter.php": "2976dd86d07278b9b7071df0bd001c05cc5d0c78a33fdc7107854f6e3a94fa8c",
+    "type/syllable/classes/local/word_bank.php": "f8a752a6a506f2ea7b07c432ab7a04efa24b22522d9d78bc84e9604857a6ec67",
+    "type/syllable/classes/local/participant_backup.php": "fce75451a165b8ac30a9e302ebb50b5a0b70bcc201b5f692e6c60c627fd742e2",
+    "type/syllable/classes/local/mmogametype_syllable_split.php": "0b0321cb16535da398e0c64690e1536743983cd225e20a30397b3266cae84a20",
+    "type/syllable/classes/local/duel.php": "6121881d034c98686a096a3dbc82b941967093e6d4abf437035fa8bc7d616fe9",
+    "type/syllable/classes/local/provider.php": "2efbf05efd0ac5c44b6c252128ef26f106f4c64c603883299d4aca198448dcff",
+    "type/syllable/classes/local/puzzle.php": "f22b9292b1ba200e5b0b3f901c5daf2a26a9a8f8bef796b48623a7cbee3e8991",
+    "type/syllable/classes/local/teacher.php": "5ab6525e644254904a6c1112cceb7332e792b61578e06c130503b9c184518df2",
+    "type/syllable/classes/external/play.php": "a7a9f6923a3b4dd4e733cf4fdace56bfad81b30828dde64a76608b11fea20393",
+    "type/syllable/amd/src/mmogametypesyllablealone.js": "091bddc3b857db1c825618c807b546150718ffc8fec8f9402e5447c51824241d",
+    "type/syllable/amd/src/mmogametypesyllablesplitteamrace.js": "9445adf53e6380307ee100c1abeb60b987e3ebabb6d39b2c9d36d78a4f025e58",
+    "type/syllable/amd/src/mmogametypesyllablesplitrelay.js": "872eb3e41187e5257ce7972d9a2957b3efc2f8010f3e0f7cd50e340a90c209ad",
+    "type/syllable/amd/src/mmogametypesyllablesplit.js": "920cd60687ace385a293a250dad7a37e3d85db4ac397250f44611b144d96b420",
+    "type/syllable/amd/src/mmogametypesyllablecooperative.js": "2fc0d0141df053cba6971d6b8c97c247c3294fbf6ff7960a09f65838095a9334",
+    "type/syllable/amd/src/mmogametypesyllableaduel.js": "36cf5d97b04c63f1eb1b1c4c1d43681b8708ba74641d9b1133436be0a2b076d6",
+    "type/syllable/amd/src/mmogametypesyllablesplitrace.js": "331cdc0906f18feff1390adf13677c91991cb35dca2ee069bc2dba6dae4815dd",
+    "type/syllable/lang/en/mmogametype_syllable.php": "7f2ebc1726aa66e40a580c920dbaa1d1e2f8effdcc718551bed0fa5ed813e932",
+    "type/syllable/lang/el/mmogametype_syllable.php": "92f73984fe126aa7d1794815fbbdd4c796602d8609ad8c97a7782dab8667c922",
+    "type/wordsearch/view.php": "3dd30e701b122c58df3098b400059a10cf0bae3739530c35777a4b094510d829",
+    "type/wordsearch/board.css": "24637b031e598b0bdd68bcd581023caca9af2110547f1c857fff52f1e3abb3d3",
+    "type/wordsearch/db/install.xml": "942be6952c83c4bc7692d3a51815249e4d421cc361362c3929bb3b2886c51fc6",
+    "type/wordsearch/db/services.php": "38aa64ebf1b3997a2c7110b997fd7887f93dd7716c02ca08fd35be182a7883be",
+    "type/wordsearch/db/upgrade.php": "fe7c6f6675878045f185a8584df8c1ab0ee1f3e7d1a8d2cad35131b2d4de26f6",
+    "type/wordsearch/classes/privacy/provider.php": "eee09a5645610f22ec541f2c7fca62dce6fa389ae6921b38d41875098526e3e0",
+    "type/wordsearch/classes/local/round_rules.php": "d55ade06bc0283951cac5d38e8335ccbda233e72834cc7aed76c1bc3d31dc23e",
+    "type/wordsearch/classes/local/word_bank.php": "848c5ec0804ebba699f49f94b2f1853c559fea659c44fc0542055bb87cdb2e63",
+    "type/wordsearch/classes/local/participant_backup.php": "61714fc5b3f3871d4dbd750c15f56ed5c8665bea6e3a04a3ad1748ab4d4b7404",
+    "type/wordsearch/classes/local/duel.php": "6169650c7b058c3eb060eebee68d1b7c6c83ef6e737b994e42ceb0fa6c897313",
+    "type/wordsearch/classes/local/provider.php": "9418d9b5d6da37bf0e15ea28c6f3e78e39902f61348fec486a6d2f83bb89587b",
+    "type/wordsearch/classes/local/mmogametype_wordsearch_split.php": "ed28231b1e11a48d44cb00d30c69f400dc9a230abd5cacefb6ec040169f75222",
+    "type/wordsearch/classes/local/puzzle.php": "971e40e57d968a9290e2f0551e76f7d1e61db8ac6d526979678cc8d085d5501c",
+    "type/wordsearch/classes/local/teacher.php": "8da916d61a27cd1ca16f16f911b397a2f863c57d90b281e24c21bb1ded4bce2b",
+    "type/wordsearch/classes/external/play.php": "0652e90954258490762893c7f6e3057b1928c4641a36ce2c1a55bbbf78494cf5",
+    "type/wordsearch/amd/src/mmogametypewordsearchsplitrelay.js": "4fdac2eda70eaa68982fdbd8c9f2eee8abe4abe1072f5ea7d24a062dcaf2218a",
+    "type/wordsearch/amd/src/mmogametypewordsearchalone.js": "13c93b6f11f74efcec447234826da02c8bfbe530297aa3cc825a524a9eea5b49",
+    "type/wordsearch/amd/src/mmogametypewordsearchsplitrace.js": "e327d1eb695e23fa225d5a990fadef04d6d0e1cd5b474af41f9d8a674c94a140",
+    "type/wordsearch/amd/src/mmogametypewordsearchaduel.js": "57e760182b931c1cce430620da5e69f719d19b4ae176609d8b7c86d4f24fafba",
+    "type/wordsearch/amd/src/mmogametypewordsearchsplitteamrace.js": "35d5b71184aa7bf4830a612bbae6bb6a0400020ee3fdca831e9ed43270cf3ef5",
+    "type/wordsearch/amd/src/mmogametypewordsearchcooperative.js": "eb814208cbd98c626fd66b7eb237e04311085c31fc92be349d137d87162d0a63",
+    "type/wordsearch/amd/src/mmogametypewordsearchsplit.js": "74e82906bbfe6385f289491662b6f294bcd67470bfa3a5959d6fc614b99fd85d",
+    "type/wordsearch/lang/en/mmogametype_wordsearch.php": "6f356c912b1930e82eaf015547b133ab3376d253b660b20c222b2a7a88c60070",
+    "type/wordsearch/lang/el/mmogametype_wordsearch.php": "446ee17a260b1cba6bf45dc37b617ba48df29cc1b284793815edcf73db3de428"
+  },
+  "assets": {
+    "assets/home.svg": "316ec7c860c19b0fbf4630ec354e869f0ebb36df62cb577d104b2d4441835276",
+    "assets/save.svg": "200228d5d6fdef7ff22e50d849bf4b9ab89ec6e2cd04ddabe7d1dc5a31b5c674",
+    "assets/help.svg": "d7daa818cf6ce58b59db8027cea04583b8a2071d0d34c664c4aaee918bf8d5e4",
+    "assets/highscore.svg": "d770a5fa9f4247e58702252cdf77538b7855a02a3b44695e83a30e76056ce379",
+    "assets/start.svg": "3ba8623facc5e249dbeff9d5b467f8eca797bc07ba171d467350b6f7b153cb28",
+    "assets/refresh.svg": "e621b70e5592ff3e8a2ff281dbe8b6f2d8d8f2a28c3ec35136367c490d18aa30",
+    "assets/sound-on.svg": "a00cece134dba49654ad166eca7c98c4c150918c4eca1d5e0e08ab5beb75b5dc",
+    "assets/next.svg": "94ced37b1afe9a1ffcb1ec89c9b57c2340ee285ae87351dc9ef28d26b2cf0722",
+    "assets/yes1.mp3": "92a28c7e04ae2076379cecc7fc087f89101796cdf3ffe268bd8b6898fcd6a765",
+    "assets/sound-off.svg": "dbb30864c92dfa3f13f6711165031ff5fd0e079a6ae4d9961d1d72d6655ba66a",
+    "assets/no1.mp3": "f8fe407a467738c301a96b1678fca7976b797ca49a80784541a1e822cbf9afc5",
+    "assets/submit.svg": "f4fc40047a62cc716d89bbd80532bd0cf3ce1d3f153a6358eecf40f579c3c892",
+    "type/quiz/assets/cutred.svg": "8836211f4e0083195fd3e5249a415457141c97ec981bd011374815fe702d7bdd",
+    "type/quiz/assets/skip.svg": "324484b8edba111dde1353f0a10561b2bee93f34fb5a5d0fd8dc7804c436962b",
+    "type/quiz/assets/wizard.svg": "b55f0f88f1363ab80e6ad42dae4bb992c01ec7c16ec43eb9f2804378b916d155",
+    "type/quiz/assets/idea.svg": "8b37f8c727e568fbf31bf249305771ca20eb6d1938947acc40be17730a065f3d",
+    "type/quiz/assets/aduel/example2.png": "6bf9e0a9cb14fad8c8406d861c361287c8cde4f64d49749a03914ecaffc94e70",
+    "type/quiz/assets/aduel/example1.png": "ff3cab9e3f6350a9ba3ca46213ea6dfea74d8c6db4f173f39a103cadaa991007",
+    "assets/avatars/animals/pferd.svg": "5c96a19b781790d5a53f88210524c5e907dfcce454c8aef01a84a107d5030be8",
+    "assets/avatars/animals/dog.svg": "4ff582f05526f551234e6070d18bbb547904190f549af1b2bf16e48432b5b6f3",
+    "assets/avatars/animals/hippocampus.svg": "a77e2fc9e3ab0e7d018f87c49ae4323577b3c69eca4504ade0c1074d71bdd40f",
+    "assets/avatars/animals/jellyfish.svg": "6a6b168329b8650bc2f6e094c49985113b8c29f663eee1be4ce9eecf4a04521b",
+    "assets/avatars/animals/chicken.svg": "de47f07b297a195a262676b533da2e469d615e420713fc571426e82068643e36",
+    "assets/avatars/animals/octopus.svg": "2c29019581713a86c7fe949746f8b3fa982cee660442c09d0e478d5d3afc953a",
+    "assets/avatars/animals/rondine.svg": "283b280debab2090e9b0dbcdb8ea5cabec68642fb63b497b8b5a823201d5189a",
+    "assets/avatars/animals/cock.svg": "eb3a4948563a885d9490de36c474e9ccf77b5ff0fffb70a560f3bb8220407483",
+    "assets/avatars/animals/fish.svg": "0aec9b772389c96a840122b14d7fbe69e988a62ded6b0a5740d784a1ba03adbf",
+    "assets/avatars/animals/shark.svg": "5ec667c7e83449e4d7442cffb76aa2e2e20f0742487b83b8b6349a04a8f9a072",
+    "assets/avatars/animals/bull.svg": "f97094f9c0c5a8a30862ee70b1551e735e11ebec22802212d3e05411a5f184e9",
+    "assets/avatars/animals/squirrel.svg": "7024ed4fc61a4363ac78c93d6edc8e3c51a1ef396330e51a8325368e13447bb5",
+    "assets/avatars/animals/dinosaur.svg": "044c194539c73707174d063900f40f0fa56c550659d033014027fa950e03c909",
+    "assets/avatars/animals/turtle.svg": "16d0c8fb73b99ce4aa21e4fb6f4545687a8521669ebfb8524ab03264986bf66e",
+    "assets/avatars/animals/ladybug.svg": "b46ece3c1acb3a708e2a9c8beb763719d2bba8384b714b9f4c65584f7cc59afe",
+    "assets/avatars/animals/butterfly.svg": "29e06a55c6bc93e696aab93199b12d9fd136d0c0f3a8ecd38edd1457b532e9f4",
+    "assets/avatars/animals/huhn.svg": "fd078a6e689093a7128bfbbec1549c3be2d9814ff881601607931f9f8efd5018",
+    "assets/avatars/animals/duck.svg": "8ad4cbdcc57f67b633423a43d6d6ae56939e414e8d49d05cf26481b005fa08b8",
+    "assets/avatars/animals/pig.svg": "b51e22418ecdf4b954e3bc226149b3626aec5132879083020334110c592e0384",
+    "assets/avatars/animals/tux.svg": "4f39696a26c95ece7078085c51125dbb03bb085fa9b685538e2589cf6d4a3dea",
+    "assets/avatars/animals/lion.svg": "8170e5e899bf7b0f268fafae3db3e2f0dde75ffea94036d35bc40dafdfe0b3bf",
+    "assets/avatars/animals/bear.svg": "a6c88ba35820b7d760b52e5383dd9a91361ccc266c56a87022fbbd93e40105ec",
+    "assets/avatars/animals/owl.svg": "9c5c43e548ca319b901b57d1c0348fe72286d9faf3689faee60ea160d7d53146",
+    "assets/avatars/animals/froggy.svg": "185cc8346f6887cf4c23186d935b84239c876763649a8ab00175f41a42e5ae32",
+    "assets/avatars/animals/tigrer.svg": "3882a6d5a61bcd0c5e37abdbaff006ab995aa86811ba8b2f6767e0526db23bd3",
+    "assets/avatars/animals/camel.svg": "1c9cd158b177fb8c9b56bcd96a97efa6475bfde7b882ecf56f97e38471c35b45",
+    "assets/avatars/people/strengthen.svg": "82c13ff4fcb75a14704024950febdc138b30186542abe5ab98db67dfb69a9a43",
+    "assets/avatars/people/firefight.svg": "8281e5fc6d6937c45030f03a8e0c00566c591ee85bafd2e0de8d71b41a2362c6",
+    "assets/avatars/people/woman_police_officer.svg": "2ec5afb9dfef78236ce76fbf01c86e676f9f7a1b3cea32369c9f8681ea9c4013",
+    "assets/avatars/people/fussballspieler.svg": "db7f888cddcd80f19b8b9db8ad570e5ac23531b26c59e9445889438f67563a3c",
+    "assets/avatars/people/santa.svg": "e0f37653684aec7acdbb58bc7034ae18562cc8532603e08d00797d335401df04",
+    "assets/avatars/people/teacher.svg": "a31b31b24d1596a791b0d860199624fb6fc7f8c6fe288ade43de7703d03bf561",
+    "assets/avatars/people/interviewer.svg": "65e3760f06ccc5539bde4031930be6d3b5b1e0e7169ecfa681175dc3f3870d37",
+    "assets/avatars/people/mechanic.svg": "457d163bde36a001c4116b7dc443ca865f3de00fdfe59424920e42bd981b28d5",
+    "assets/avatars/people/ontarget.svg": "60d103139031a6cf0b0d90b687184cc57336553b31376c159ced723f71693e49",
+    "assets/avatars/people/graduated.svg": "d3cbffd3ae2327ba0fcdf20f9f1d05390e86564532ff30915bdebeebf71dec28",
+    "assets/avatars/people/smiling_face_of_a_child.svg": "e2d5201372333b8fb14789b2d78d48eca0806ea247276e559c642f772307fa10",
+    "assets/avatars/people/doctor.svg": "322b8d03678b309c8eddaab2e5370a435d7ebdb431c84acbf2f3000ca1503138",
+    "assets/avatars/cartoon/nurse_with_giant_syringe.svg": "0fb53f5ebfd7ac8e5c5c7fda938047bd17df7a24e093b83be52b0a1de847a491",
+    "assets/avatars/cartoon/child11.svg": "9b8bf71ec66dc845aead7d1772dfee6525e4a478d8c878eeafc65589af3b22dc",
+    "assets/avatars/cartoon/lotusroothead.svg": "2bd69effdc98ca9c4ea90a8a5725a3d47e04c2770622a1b46d6c6a7ee731e548",
+    "assets/avatars/cartoon/funny_cheerleader_v2.svg": "1696a9122efa8f7ebe605fea3071df4ec22a8b11da84787bf7734db79338ed9d",
+    "assets/avatars/cartoon/child10.svg": "fb928f48d5df1b5d98ccd19d6dafd50200dcb198ddb8d7f903af2975d16d8f9f",
+    "assets/avatars/cartoon/angel.svg": "531efbafdec523db98be13776c62d8ecde8372f07a3998d4ec5c7dd7078d6f60",
+    "assets/avatars/cartoon/gahag.svg": "edb2161510d721570fd86895645fbb20530c1af5ab733791c667183db21a1858",
+    "assets/avatars/cartoon/perplexed_female.svg": "74f05875d72f5869e54a1e690b8a9bdce44212073d96e17e83371c35c99aecee",
+    "assets/avatars/cartoon/child12.svg": "1eacbc550482a4791d93119b919dc2c8882463b102068b6bbed4b3fd0e523d3d",
+    "assets/avatars/cartoon/nurse-avatar-3.svg": "3e415caa23f0599e42abee7d829e9077367dce43e94f213442ab6661332faf0d",
+    "assets/avatars/cartoon/mermaid.svg": "459e68dff5902759c52c1c611ed26f019aacd84cb35976c94bd2ca71e1f46aed",
+    "assets/avatars/cartoon/robot.svg": "e27ce0404165058a7c5a0fce10d862f7358f13a54e3ef92eda3ef44404e0bfe5",
+    "assets/avatars/cartoon/thinking-caveman.svg": "967595c9f1d5d7343f2c1aee931cd179e74bc4d593f3235a6a45383c45c162f9",
+    "assets/avatars/cartoon/queen-nicubunu.svg": "7af06a5fef5c49e7978d484c8ed6537e1c9a61d2f0d718cb570cb30869946c90",
+    "assets/avatars/cartoon/happy_pencil.svg": "e1fac4d54aed0cc13c8a329b33683af9830c330cdea93ecdd72de8b8ec928412",
+    "assets/avatars/cartoon/fx13_bike2.svg": "e2c3636de77944c5532930898c68bd8408ceb2b41c09e411943403621697fa48",
+    "assets/avatars/cartoon/snowman.svg": "839d9ddc5364cfe5d153433af509e763ddc9fad4769339a64ee3d9734413fcd2",
+    "assets/avatars/cartoon/candy-colors.svg": "ff4c8d0d5c35c4e68ab7565847ffded04915e1e121522900b8eabaaac7448ec8",
+    "assets/avatars/cartoon/parrot4.svg": "bb39685a63be339441b04139aba239c07b8dbd0a55eac169344549f7ac2a01cc",
+    "assets/avatars/cartoon/krowa.svg": "cf0c25bda52e8332c943ff52bc9fdcbd726c20e715102ebf9df45c076a6341c8",
+    "assets/avatars/cartoon/dancer.svg": "88324034ec1d0577c2fdf07d246af7c37e451d751e7ff004380086d3f5163bf3",
+    "assets/avatars/cartoon/cartoon_butterfly_01.svg": "0edeca4ada649f59f37477feeeb7719e95c0ff054e069c9a805f503e59abe95d",
+    "assets/avatars/cartoon/girl_driving_car.svg": "f0139442ecdfd13c37e7eff921c377caee7b63cb52ee1a9c560483a688d0db5c",
+    "assets/avatars/cartoon/architetto_fitness.svg": "068d88e8670b3809c1a6ac3b838d5da3e79e4571bfae511562051ca371ef8cbe",
+    "assets/avatars/cartoon/fairy-crescent-color-low-poly-pattern.svg": "21092892cee0107d6d710b16a9b98a4efae494c1aeeb6dc812950280c474beb8",
+    "assets/avatars/cartoon/flower.svg": "a08331c2f8f21731922c8acfe7182177c90157f2f072d2e93e64a630f1ac28e6",
+    "assets/avatars/cartoon/clown.svg": "a3525fb895938e016c87bf47e5125cc5d8712eddb069ae15792cc060ee54c856",
+    "assets/avatars/cartoon/unicorn-happy-horse.svg": "d022af123221a6fb709dd6c5fad95042d3398ddcc81757fe1451c7c0dd2ac89c",
+    "assets/avatars/cartoon/sphinx.svg": "b414abad5c47302d66abc0f60e6c435f481790ef810f2d687d71fda8f7b22dff"
+  },
+  "tests": {
+    "tests/admin-history.test.php": "4a44d743083bc77cdf5043a9851f4c265cc6cdb20a659ea69729f45536cf3961",
+    "tests/anagram-demo.gift": "0c8e3f565df661698d6a2cbbbb01bb276b708fd00db5f07929c50ab3a1d35630",
+    "tests/anagram-shared-migration.test.php": "f2c8b976de882ae88ccb567ac128de58700f942290e243e1e6a129caa4afdb16",
+    "tests/anagram-shared-ui.test.cjs": "8b58e0cf20014ff9d7ec2dfe94aabc50b9370a9cfa5367faffae9992e86ff71a",
+    "tests/anagram-shared.test.php": "2cdebffcc992d9daf34c827d5068d344a1fd2bb9c00097d5a11957b2d23e4f41",
+    "tests/anagram-ui.test.cjs": "07bae7420ea23aed73071b291d896b8790d970045cbc46e71fc387a4bddc2720",
+    "tests/anagram.test.php": "120f1f7e8df80a49d2b08177d2d575ea5e38eb224ee0562e25113d33890c3a1c",
+    "tests/crossword-demo.gift": "987111c8d47f07093e0dc3454cc16de8ee0907aebf3dbca9469bd0a15b0ab2b5",
+    "tests/crossword-migration.test.php": "e868e671cca5e8e4165d3014812da531d0f3ca3285f88698082a3dbd53505926",
+    "tests/crossword-ui.test.cjs": "411e322b7b2566a98c2d87a18e996c69de93473e76883b82cdcc95938ccc176c",
+    "tests/crossword.test.php": "6889d8050e09caac0b03b0213a020f2ced4423b04b1540847d941729d359ac37",
+    "tests/event-analytics.test.php": "136d469614436b4fbbfdefd4c83621f86af95fc7340236a16d23c9a78d554335",
+    "tests/feedback.test.php": "c52a627df8497690517138ad48d0a93b17499ce27cfd6e66a89d9e9baba01469",
+    "tests/generated-frontend.test.cjs": "22e0dfac9ccb5724a0d2a42b7327cff1c5a632f17349ef8258086527b9a20b8f",
+    "tests/gift-roundtrip.test.php": "9fff7b2c2d0de8dfa6cd37bfe6b202be24ba993098896ab41c32c2ff6d245330",
+    "tests/hangman-demo.gift": "9d1c1cce1b68a5ca4bfe0c2185ae59a419c0e645912fd9dc5596c595cf879d62",
+    "tests/hangman-migration.test.php": "284ce2f31bb712803ead7b16cf2d84b3906f302aca27df5eede5ae6e0a567cd9",
+    "tests/hangman-modes-ui.test.cjs": "d3c3e4d6fc73997e99a6ecd9e685591bc210d8e442233bcd757bab4ca54289fc",
+    "tests/hangman-modes.test.php": "4db88f9bc8199b752d0f0cc1ab25d681f9684de16c850188951a67a6fd23716d",
+    "tests/hangman-ui.test.cjs": "e4debe173a6f230c31e7e73e22e212e845be93a2d118f3fc294ae74beedea803",
+    "tests/hangman.test.php": "d6e7dd2bd344312593aadc48f2bdc8bc996375fd18b8aaef713f6eddf8be05ce",
+    "tests/language-layout.test.cjs": "d6f752cfd738636b96aaa3fcbbb5c701d4d9a10cb7536eb39f0143a1a2d0ee8a",
+    "tests/learning-analytics.test.php": "2866b522c5a32608209cc6891e3be9ee30c2d9ea5acf250ecf0aeb13745897da",
+    "tests/learning-dashboard.test.php": "94fb87d19d7bc6ce0991e8d416112f210b2b65d8770ea35c39e8451f00ad4501",
+    "tests/learning-event-capture.php": "77d41fe5079198592308816f65d78b4a4eb273da8eacbcecaf2f19c4ee2ffd99",
+    "tests/learning-events.test.php": "095c33e7d9159b2f811a83d5b6603154e4a5cc330f95b5108175e20e5702b735",
+    "tests/list-compat.test.php": "094563be206430b9e0ff3b6b9f90cd649e992d0d853cc3a018ebf968253f0c93",
+    "tests/mode-matrix.json": "ac32c5a795b79c72dc70e251f97b722d258f59018fce4988bf9c8b3b2522007c",
+    "tests/mode-registry.test.cjs": "72941ed4f1925be158c21676ec15cba261703f7107617cef0ddc2e87dd5b1440",
+    "tests/pwn-migration.test.php": "234048a93e08ab4412dd6bab42f3f2ad3974eec5a1ace8431c6d23ef1952edaf",
+    "tests/pwn-ui.test.cjs": "8450557bfc32177a93e8ee4e5772da005ca5df17f45f5b849e118c8a4256a0cb",
+    "tests/pwn.test.php": "37144f03d632509d95c2a83827480b8e88c15180b720ac50a48063146b8f4a53",
+    "tests/question-editor.test.php": "e55a316fa2c89d99087f2e2194ba6ce874b6eebe9641e68dae82d6dc37c74019",
+    "tests/question-list.test.php": "09eab4dab489be4b3c557d883516c2c37da7d95294cce17d450bfe25d928b8a6",
+    "tests/quiz-collaboration-migration.test.php": "48dcc2849ab00ba1b70331f66b6a536d2861b034b80208c8ad60729309bb056f",
+    "tests/quiz-collaboration-ui.test.cjs": "6b37c238e93a45e0aa68ca5f472a885c4906e8c8be67bd900e057bca1b7f8655",
+    "tests/quiz-collaboration.test.php": "ca8dd3007d9163e294ef988239032c108a1988e6764bb53c6ecddd27357e0506",
+    "tests/quiz-permission.test.php": "8a56c5ec7b49890dab588437d0efa7232b1f604f4e5873e9d056978dac5dac46",
+    "tests/quizsplit.test.cjs": "3a086fb2cea5cca7485c62e08405b3cd24112333ceaa2286ab18dfffd22db43a",
+    "tests/research-reports.test.php": "96309d8bfe82f31921feb50740c18a55eec9472c959ffe4cdd3c323c3265eb41",
+    "tests/shared-assets.test.cjs": "4b66f91bb3e35cae9c0a4a42e3ca3177fa4b10abdb0175eb5724002df28c063c",
+    "tests/snakes-demo-el.gift": "e4f6dd118c1832cd691854ee9b0e892e6e136050a7ab0ec4281fc3cfb4649c84",
+    "tests/snakes-demo-en.gift": "542f3f670e916ab9eaff2c9a29146aee68999a7ee9e3cffbf442e3ce5c2970f2",
+    "tests/snakes-migration.test.php": "266e2adb847bf75e70ffa155a8d843d062f7127f935956ec7c3d4ee1666b894a",
+    "tests/snakes-ui.test.cjs": "3221031cad1a2e8dd9d0c64a32d4a8fe4249ed3ae6e81fcd7e5fb10b1d657127",
+    "tests/snakes.test.php": "9ddfa007ae3f6abd8c16e686a037d2af182019f690f0923aac90297e8e28d339",
+    "tests/syllable-demo-el.gift": "67d87ce23b8e38d56dbbb36289ffc8fe9ad37dc6b06d9aa8ee8d94fb396979b2",
+    "tests/syllable-demo-en.gift": "856bf1ef53d13ebbbafe2bd3b8a591a049e3cb4337431784cc533bea701e9586",
+    "tests/syllable-migration.test.php": "42599387d53ae81508c5381b2f0a6b7bf52ad74c78a88fb0466eb31be71bbdcf",
+    "tests/syllable-ui.test.cjs": "62926e725ec61ade53bfacc553678116cd5166a26841f22404ef764b6e78e41f",
+    "tests/syllable.test.php": "fb7399965d4601a255f7d18c272ae601fc00a8c697473f8105d9fc0805ab9d4a",
+    "tests/wordsearch-demo-el.gift": "223b3f36303e50a508334b634c95edf0846c741caa7d2d71b696dd9713029424",
+    "tests/wordsearch-migration.test.php": "a5923539b8858241f04a4535c3762d21134792ea838918fc8e3d186cd87a50eb",
+    "tests/wordsearch-ui.test.cjs": "659c4897b36ad522a9200407d8506f17e04e65e2717c9c749be29fb64c87d159",
+    "tests/wordsearch.test.php": "40dd988a38ba84421a2186b1bd7f4012b8b33c72bcdd04487ce4b4d2b2d6b669",
+    "tests/wp-platform-stubs.php": "f7844fe8b9e54280f905dc2246222c539adcc0b27e11cb35e01181e3d4924584"
+  },
+  "ownership_layout": 4
+}

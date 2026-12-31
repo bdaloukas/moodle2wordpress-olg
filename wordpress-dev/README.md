@@ -1,0 +1,35 @@
+# WordPress development files
+
+This directory contains two current, intentionally separate groups.
+
+| Folder | Purpose |
+| --- | --- |
+| `native/` | 48 reviewed native WordPress files collected from the final development updates incorporated into OLG 1.10.5. Plugin-relative paths; no generated/shared paths. |
+| `tests/` | Native PHPUnit integration tests and guarded release runner, excluded from distributable plugin ZIPs. |
+
+The native snapshot replaces the earlier overlapping release-specific
+folders. Its files match the current arranged reference, including native
+translation inputs and frontend paths. It is a **selective native snapshot**,
+not a complete installable plugin. The canonical clean-build templates are
+in `../ports/files/`.
+
+## Use the native snapshot
+
+The published 1.10.5 reference already contains these reviewed corrections.
+If you are working with a different development tree, examine a diff and
+merge any necessary native changes individually. Do not blindly overwrite
+local native edits, translations, release metadata or a newer plugin.
+Stop active games and back up the plugin and database before changing it.
+No ordinary Python sync installs these files automatically.
+
+For a missing or outdated list-key compatibility helper or caller, compare
+the relevant paths in `native/` with the development plugin. Resolve the
+dependency in the WordPress-owned code, then run `main.py --apply`.
+The original PHP compatibility floor is 8.1 and the WordPress floor is 6.2.
+
+## Install native tests
+
+Use [tests/wordpress/README.md](tests/wordpress/README.md) to configure the
+separate test environment and explicitly install the development tests.
+Do not install them on a public production site. The native source code,
+test files and their license notices are preserved.

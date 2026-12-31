@@ -1,0 +1,25 @@
+.olg-cw-panels { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; max-width:1100px; margin:auto; }
+.olg-cw-panels.multi { grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); }
+.olg-cw-panel,.olg-cw-shared { border:1px solid #cad6db; border-radius:12px; background:#fff; color:#172d39; padding:1rem; text-align:left; }
+.olg-cw-shared { max-width:650px; margin:0 auto 1rem; }
+.olg-cw-panel h3 { margin:0 0 .45rem; color:#173d49; }
+.olg-cw-panel input,.olg-cw-panel select { width:100%; margin:.5rem 0; padding:.4rem; }
+.olg-cw-board { max-width:560px; margin:.6rem auto; }
+.olg-cw-cells { display:grid; gap:2px; padding:4px; background:#263c49; border-radius:6px; }
+.olg-cw-cells .olg-cw-cell,.olg-cw-blank { min-width:0; min-height:0; aspect-ratio:1; position:relative; }
+.olg-cw-cells .olg-cw-cell { display:grid; place-items:center; font-size:clamp(.65rem,2.1vw,1.3rem); color:#172d39; background:#f7fafb; padding:0; border:0; border-radius:2px; font-weight:700; line-height:1; cursor:pointer; }
+.olg-cw-cells .olg-cw-cell.active { background:#d6eafa; outline:1px solid #2e72ad; }
+.olg-cw-cells .olg-cw-cell.locked { background:#d6f1dc; color:#1e5536; }
+.olg-cw-cells .olg-cw-cell small { position:absolute; top:2px; left:2px; font-size:clamp(.43rem,1vw,.66rem); line-height:1; font-weight:500; }
+.olg-cw-rack,.olg-cw-controls { display:flex; flex-wrap:wrap; gap:.3rem; margin:.55rem 0; }
+.olg-cw-control,.olg-cw-letter,.olg-cw-clue { border:1px solid #aebcc4; color:#193b4a; background:#f4f8fa; border-radius:6px; padding:.45rem .65rem; cursor:pointer; font:inherit; }
+.olg-cw-control { background:#e4edf3; font-weight:600; }
+.olg-cw-letter { min-width:2.1em; }
+.olg-cw-clue-list { display:flex; flex-direction:column; gap:.25rem; margin:.35rem 0; }
+.olg-cw-clue { text-align:left; font-size:.86em; }
+.olg-cw-clue.active { background:#d5eafa; border-color:#2873ad; }
+.olg-cw-word { font-weight:600; }
+.olg-cw-score,.olg-cw-status { margin:.4rem 0; font-size:.9em; }
+.olg-cw-help { text-align:center; font-size:.9em; }
+.olg-cw-panel button:disabled { opacity:.63; cursor:default; }
+.olg-cw-panel button:focus-visible,.olg-cw-shared button:focus-visible { outline:3px solid #1b7ab8; outline-offset:2px; }

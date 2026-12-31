@@ -1,0 +1,34 @@
+.mmogame-wrapper[data-type="anagram"] .mmogame-overlay { background:#e9f2f2;overflow:auto; }
+.mmogame-wrapper[data-type="anagram"] .mmogame-root { height:auto;min-height:100%;padding:48px 12px 24px;box-sizing:border-box; }
+.mmogame-wrapper[data-type="anagram"] .mmogame-close { position:absolute;top:8px;right:12px;z-index:1;background:#fff;color:#18494e;border:1px solid #6d8c8e;padding:8px 14px;cursor:pointer; }
+.olg-anagram-grid { display:grid;grid-template-columns:minmax(0,1fr);gap:14px; }
+.olg-anagram-grid.multi { grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); }
+.olg-anagram-seat { min-width:0; }
+.olg-anagram-panel { box-sizing:border-box;max-width:860px;margin:0 auto;padding:clamp(12px,2vw,24px);background:white;color:#18494e;border:1px solid #c9dedf;border-radius:12px;font-family:system-ui,sans-serif;text-align:center; }
+.olg-anagram-grid.multi .olg-anagram-panel { height:100%; }
+.olg-anagram-panel h2 { font-size:clamp(22px,3vw,30px);margin:0 0 14px;color:#18494e; }
+.olg-anagram-bar { display:flex;flex-wrap:wrap;gap:6px; }
+.olg-anagram-stat { flex:1;min-width:80px;background:#edf5f5;padding:8px 5px;border-radius:6px;font-size:14px; }
+.olg-anagram-clue { font-size:clamp(18px,2vw,24px);font-weight:600;overflow-wrap:anywhere;margin:20px 0 10px; }
+.olg-anagram-hint { background:#f7f5e8;padding:8px;border-radius:6px;overflow-wrap:anywhere; }
+.olg-anagram-chosen,.olg-anagram-rack { display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:14px 0; }
+.olg-anagram-chosen { background:#eef5f5;padding:12px;border-radius:8px;min-height:54px; }
+.olg-anagram-tile,.olg-anagram-empty { box-sizing:border-box;min-width:46px;min-height:46px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;font:700 23px system-ui,sans-serif;position:relative; }
+.olg-anagram-tile { background:#fff;border:2px solid #397f83;color:#18494e;cursor:pointer;box-shadow:0 2px 0 #c4d9d9; }
+.olg-anagram-tile.chosen { background:#28676d;color:white;border:2px solid #28676d;box-shadow:none; }
+.olg-anagram-empty { border:1px dashed #9db8b9;color:#9db8b9; }
+.olg-anagram-digit { font:10px system-ui,sans-serif;position:absolute;bottom:1px;right:3px; }
+.olg-anagram-controls { display:flex;flex-wrap:wrap;gap:8px;justify-content:center; }
+.olg-anagram-button,.olg-anagram-secondary { min-height:44px;padding:8px 15px;border-radius:6px;font:600 16px system-ui,sans-serif;cursor:pointer; }
+.olg-anagram-button { background:#28676d;color:white;border:1px solid #28676d; }
+.olg-anagram-secondary { background:white;color:#18494e;border:1px solid #397f83; }
+.olg-anagram-panel button:disabled { opacity:.45;cursor:default; }
+.olg-anagram-panel button:focus-visible,.olg-anagram-panel input:focus-visible,.olg-anagram-panel select:focus-visible { outline:3px solid #ad6900;outline-offset:2px; }
+.olg-anagram-gate { display:grid;gap:15px;max-width:320px;margin:18px auto; }
+.olg-anagram-gate input,.olg-anagram-gate select { display:block;width:100%;box-sizing:border-box;min-height:44px;margin-top:8px;padding:7px;border:1px solid #729596;background:white;color:#18494e; }
+.olg-anagram-help { text-align:center;font-size:14px;color:#18494e; }
+.olg-anagram-result { margin:20px 0 8px;font-size:18px;font-weight:600; }
+.olg-anagram-result p { font-size:16px;font-weight:400;margin:8px 0;overflow-wrap:anywhere; }
+.olg-anagram-retry { font-weight:600;color:#915500; }
+.olg-anagram-status { margin-top:12px; }
+.olg-anagram-status button { display:block;margin:10px auto; }

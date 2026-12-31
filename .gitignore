@@ -1,0 +1,35 @@
+# Private installation settings and credentials.
+config.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+svn-config/
+.svn/
+# Python / editor caches.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# Local synchronization reports, SVN working copies, backups and releases.
+moodle2wordpress-olg-review/
+wordpress-svn-release/
+/sync-*/
+/release-*/
+backup/
+backups/
+/reports/
+dist/
+*.log
+*.zip
+# This public immutable baseline is required for reproducibility.
+!baseline/octopus-learning-games.1.0.3.zip

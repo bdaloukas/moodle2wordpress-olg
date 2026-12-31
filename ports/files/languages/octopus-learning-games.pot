@@ -1,0 +1,2031 @@
+# Copyright (C) 2026 Vasileios Daloukas
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Octopus Learning Games 1.0.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/octopus-learning-games\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-07-07T21:36:07+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: octopus-learning-games\n"
+
+#. Plugin Name of the plugin
+#: octopus-learning-games.php
+#: admin/class-mmogame-admin-question-bank.php:54
+#: admin/class-mmogame-admin-question-bank.php:55
+#: admin/class-mmogame-admin-question-bank.php:65
+#: admin/class-mmogame-admin-question-bank.php:66
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:29
+#: admin/mmogame-admin-settings.php:22
+msgid "Octopus Learning Games"
+msgstr ""
+
+#. Description of the plugin
+#: octopus-learning-games.php
+msgid "Educational multiplayer quiz games for WordPress."
+msgstr ""
+
+#. Author of the plugin
+#: octopus-learning-games.php
+msgid "Vasileios Daloukas"
+msgstr ""
+
+#: admin/class-mmogame-admin-question-bank.php:74
+#: admin/class-mmogame-admin-question-bank.php:75
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:135
+msgid "Questions"
+msgstr ""
+
+#: admin/class-mmogame-admin-question-bank.php:83
+#: admin/class-mmogame-admin-question-bank.php:84
+msgid "Categories"
+msgstr ""
+
+#: admin/class-mmogame-admin-question-bank.php:92
+#: admin/class-mmogame-admin-question-bank.php:93
+#: admin/mmogame-admin-grades.php:70
+msgid "Grades"
+msgstr ""
+
+#: admin/class-mmogame-gift-exporter.php:45
+#: admin/class-mmogame-gift-exporter.php:46
+#: admin/class-mmogame-gift-exporter.php:66
+msgid "Export Questions"
+msgstr ""
+
+#: admin/class-mmogame-gift-exporter.php:60
+#: admin/class-mmogame-gift-importer.php:149
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:415
+msgid "You are not allowed to access this page."
+msgstr ""
+
+#: admin/class-mmogame-gift-exporter.php:69
+msgid "Export questions from the selected question category and all of its subcategories in GIFT format."
+msgstr ""
+
+#: admin/class-mmogame-gift-exporter.php:74
+msgid "No question categories were found."
+msgstr ""
+
+#: admin/class-mmogame-gift-exporter.php:83
+msgid "Question category"
+msgstr ""
+
+#: admin/class-mmogame-gift-exporter.php:87
+#: admin/class-mmogame-gift-importer.php:303
+msgid "Select category"
+msgstr ""
+
+#: admin/class-mmogame-gift-exporter.php:95
+msgid "The export will include the selected category and all of its subcategories."
+msgstr ""
+
+#: admin/class-mmogame-gift-exporter.php:100
+msgid "Export GIFT File"
+msgstr ""
+
+#: admin/class-mmogame-gift-exporter.php:118
+msgid "You are not allowed to export questions."
+msgstr ""
+
+#: admin/class-mmogame-gift-exporter.php:126
+msgid "Invalid question category."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:39
+msgid "Import GIFT"
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:40
+#: admin/class-mmogame-gift-importer.php:324
+msgid "Import"
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:125
+msgid "Please select an import category."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:135
+msgid "The selected import category does not exist."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:166
+msgid "No file was uploaded."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:194
+#: admin/class-mmogame-gift-importer.php:201
+msgid "Unable to read the file."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:208
+#: admin/class-mmogame-gift-importer.php:217
+#: admin/class-mmogame-gift-importer.php:338
+msgid "The file is empty or too large."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:223
+msgid "The import could not be completed. Please check the file and try again."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:228
+msgid "Octopus Learning Games GIFT Importer"
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:229
+msgid "Uploads a GIFT file and imports categories, questions, and answers into the plugin custom tables."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:235
+msgid "Import completed."
+msgstr ""
+
+#. translators: %d: number of categories created during import.
+#: admin/class-mmogame-gift-importer.php:242
+#, php-format
+msgid "Categories created: %d"
+msgstr ""
+
+#. translators: %d: number of questions imported during import.
+#: admin/class-mmogame-gift-importer.php:253
+#, php-format
+msgid "Questions imported: %d"
+msgstr ""
+
+#. translators: %d: number of answers imported during import.
+#: admin/class-mmogame-gift-importer.php:264
+#, php-format
+msgid "Answers imported: %d"
+msgstr ""
+
+#. translators: %d: number of duplicate questions skipped during import.
+#: admin/class-mmogame-gift-importer.php:275
+#, php-format
+msgid "Questions skipped as duplicates: %d"
+msgstr ""
+
+#. translators: %d: total number of questions parsed from the uploaded GIFT file.
+#: admin/class-mmogame-gift-importer.php:286
+#, php-format
+msgid "Parsed questions total: %d"
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:300
+msgid "Import under category"
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:310
+msgid "All categories found in the GIFT file will be imported as children of this category."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:312
+msgid "No question categories were found. Create a category before importing."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:317
+msgid "GIFT file"
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:320
+msgid "Select the exported GIFT file or another compatible text file."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:344
+msgid "The uploaded file contains disallowed content."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:348
+msgid "The uploaded file does not appear to be a valid GIFT file."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:366
+msgid "No questions were found in the GIFT file."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:369
+msgid "The file contains too many questions."
+msgstr ""
+
+#. translators: %s: database error message.
+#: admin/class-mmogame-gift-importer.php:402
+#, php-format
+msgid "Can't import question: %s"
+msgstr ""
+
+#. translators: %s: database error message.
+#: admin/class-mmogame-gift-importer.php:421
+#, php-format
+msgid "Can't import answer: %s"
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:506
+msgid "An incomplete question block was found in the GIFT file."
+msgstr ""
+
+#. translators: %s: beginning of the invalid question block.
+#: admin/class-mmogame-gift-importer.php:553
+#, php-format
+msgid "Invalid question block: %s"
+msgstr ""
+
+#. translators: %s: question name.
+#: admin/class-mmogame-gift-importer.php:570
+#, php-format
+msgid "Question \"%s\" has no answers."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:691
+msgid "Can't create category."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:65
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:343
+msgid "Invalid QBank params category."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:76
+msgid "Failed to update Octopus Learning Games entry: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:78
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:345
+msgid "Octopus Learning Games entry updated."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:85
+msgid "Failed to insert Octopus Learning Games entry: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:87
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:347
+msgid "Octopus Learning Games entry added."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:102
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:129
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:190
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:348
+msgid "Invalid Octopus Learning Games entry."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:108
+msgid "Failed to delete Octopus Learning Games entry: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:110
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:350
+msgid "Octopus Learning Games entry deleted."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:150
+msgid "Failed to update Octopus Learning Games status: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:163
+msgid "Failed to insert Octopus Learning Games status: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:172
+msgid "Octopus Learning Games status updated."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:206
+msgid "Failed to create new Octopus Learning Games state: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:229
+msgid "Failed to create missing Octopus Learning Games state: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:241
+msgid "Failed to update numgame: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:249
+msgid "Octopus Learning Games numgame updated."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:286
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:351
+msgid "The category name is required."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:289
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:352
+msgid "A category cannot be its own parent."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:292
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:353
+msgid "Invalid parent category."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:309
+msgid "Failed to update category: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:311
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:355
+msgid "Category updated."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:323
+msgid "Failed to insert category: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:325
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:357
+msgid "Category added."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:340
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:358
+msgid "Invalid category."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:343
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:359
+msgid "Category has child categories. Delete or move them first."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:346
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:360
+msgid "Category contains questions. Delete or move them first."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:362
+msgid "Failed to delete category: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:364
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:362
+msgid "Category deleted."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:385
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:363
+msgid "The question name is required."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:388
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:364
+msgid "A category is required."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:391
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:365
+msgid "Invalid question type."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:394
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:366
+msgid "Question text is required."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:398
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:367
+msgid "At least one answer is required."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:408
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:368
+msgid "A multichoice question needs at least one correct answer with fraction > 0."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:436
+msgid "Failed to update question: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:439
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:370
+msgid "Question updated."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:456
+msgid "Failed to insert question: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:460
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:372
+msgid "Question added."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:475
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:373
+msgid "Invalid question."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:483
+msgid "Failed to delete answers: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:493
+msgid "Failed to delete question: "
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:495
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:376
+msgid "Question deleted."
+msgstr ""
+
+#. translators: %s: database error message.
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:590
+#, php-format
+msgid "Failed to delete old answers: %s"
+msgstr ""
+
+#. translators: %s: database error message.
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:610
+#, php-format
+msgid "Failed to insert answer: %s"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:201
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:96
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:145
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:166
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:213
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:250
+msgid "Edit"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:202
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:146
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:167
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:214
+msgid "Delete this category?"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:206
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:101
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:150
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:171
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:218
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:255
+msgid "Delete"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:344
+msgid "Failed to update Octopus Learning Games entry."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:346
+msgid "Failed to insert Octopus Learning Games entry."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:349
+msgid "Failed to delete Octopus Learning Games entry."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:354
+msgid "Failed to update category."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:356
+msgid "Failed to insert category."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:361
+msgid "Failed to delete category."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:369
+msgid "Failed to update question."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:371
+msgid "Failed to insert question."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:374
+msgid "Failed to delete answers."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:375
+msgid "Failed to delete question."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:377
+msgid "Failed to delete old answers."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:378
+msgid "Failed to insert answer."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:379
+msgid "A database error occurred. Please try again or check the WordPress debug log."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-base-controller.php:380
+msgid "The requested operation failed."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:33
+msgid "Existing Octopus Learning Games entries"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:37
+msgid "Edit Octopus Learning Games entry"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:37
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:156
+msgid "Add Octopus Learning Games entry"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:44
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:204
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:280
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:32
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:135
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:239
+msgid "Name"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:56
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:34
+msgid "QBank"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:65
+msgid "QBank params"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:69
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:297
+msgid "— Select category —"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:75
+msgid "Subcategories"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:79
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:140
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:150
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:93
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:94
+msgid "Yes"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:80
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:141
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:151
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:93
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:94
+msgid "No"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:85
+msgid "Num game"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:97
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:36
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:239
+msgid "Type"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:106
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:37
+msgid "Mode"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:117
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:39
+msgid "Selection"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:127
+msgid "Kind user"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:136
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:41
+msgid "Enabled"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:146
+msgid "Strip tags"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:156
+msgid "Update Octopus Learning Games entry"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:158
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:229
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:379
+msgid "Cancel"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:193
+msgid "Octopus Learning Games Categories"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:197
+msgid "Edit category"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:197
+msgid "Add category"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:218
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:135
+msgid "Parent"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:221
+msgid "— No parent —"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:227
+msgid "Update Category"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:227
+msgid "Add Category"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:234
+msgid "Existing categories"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:237
+msgid "Root category"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:239
+msgid "— Show all categories —"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:242
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:391
+msgid "Filter"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:244
+msgid "Reset"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:269
+msgid "Octopus Learning Games Questions"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:273
+msgid "Edit question"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:273
+msgid "Add question"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:294
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:239
+msgid "Category"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:303
+msgid "Question type"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:313
+msgid "Question text"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:325
+msgid "General feedback"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:336
+msgid "Answers"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:337
+msgid "For multichoice, enter one or more correct answers with fraction 1. For incorrect answers, enter 0."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:338
+msgid "For shortanswer, enter the accepted correct answers with fraction 1."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:342
+msgid "Answer text"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:343
+msgid "Fraction"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:377
+msgid "Update Question"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:377
+msgid "Add Question"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:384
+msgid "Existing questions"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:388
+msgid "— All categories —"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:24
+msgid "No Octopus Learning Games entries found."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:31
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:239
+msgid "ID"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:33
+msgid "numgame"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:35
+msgid "QBank Params"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:38
+msgid "Kind User"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:40
+msgid "Status"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:42
+msgid "Strip Tags"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:43
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:135
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:239
+msgid "Actions"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:68
+msgid "New"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:70
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:90
+msgid "Update"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:87
+msgid "Wait to Start"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:88
+msgid "Playing"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:97
+msgid "Delete this Octopus Learning Games entry?"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:120
+msgid "No categories found."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:235
+msgid "No questions found."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:239
+msgid "Modified"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:251
+msgid "Delete this question?"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:21
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:34
+msgid "Security check failed"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:77
+msgid "Game"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:79
+msgid "Select game"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:92
+msgid "Numgame"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:94
+msgid "Select numgame"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:107
+msgid "Show grades"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:113
+msgid "No numgame values found for this game."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:118
+msgid "No grades found."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:120
+msgid "Grades list"
+msgstr ""
+
+#: admin/mmogame-admin-settings.php:21
+#: admin/mmogame-admin-settings.php:104
+msgid "Octopus Learning Games Settings"
+msgstr ""
+
+#: admin/mmogame-admin-settings.php:46
+msgid "Uninstall"
+msgstr ""
+
+#: admin/mmogame-admin-settings.php:52
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: admin/mmogame-admin-settings.php:85
+msgid "Permanently delete all Octopus Learning Games tables and options when the plugin is uninstalled."
+msgstr ""
+
+#: admin/mmogame-admin-settings.php:88
+msgid "Keep this disabled unless you really want to remove all game data during uninstall. This cannot be undone."
+msgstr ""
+
+#: classes/local/class-mmogame.php:509
+msgid "Invalid game type or mode."
+msgstr ""
+
+#. translators: 1: PHP class name, 2: game type.
+#: classes/local/class-mmogame.php:523
+#, php-format
+msgid "Class %1$s does not exist for game type: %2$s."
+msgstr ""
+
+#: classes/local/class-mmogame.php:532
+msgid "Invalid game class."
+msgstr ""
+
+#: classes/local/class-mmogame.php:888
+msgid "Class selection does not exist"
+msgstr ""
+
+#: db/install-seed.php:246
+msgid "[octopus-learning-games] avatars dir not found: "
+msgstr ""
+
+#: db/install-seed.php:415
+msgid "Octopus Learning Games Demo"
+msgstr ""
+
+#: octopus-learning-games.php:312
+msgid "Game not found."
+msgstr ""
+
+#: octopus-learning-games.php:341
+msgid "Close"
+msgstr ""
+
+#: octopus-learning-games.php:365
+msgid "Invalid REST nonce."
+msgstr ""
+
+#: octopus-learning-games.php:393
+msgid "Forbidden method."
+msgstr ""
+
+#: octopus-learning-games.php:413
+#: octopus-learning-games.php:439
+#: octopus-learning-games.php:452
+msgid "Invalid game session key."
+msgstr ""
+
+#: octopus-learning-games.php:421
+#: octopus-learning-games.php:474
+msgid "The game session key does not belong to this game."
+msgstr ""
+
+#: octopus-learning-games.php:466
+msgid "All game session keys must belong to the same game."
+msgstr ""
+
+#: octopus-learning-games.php:490
+msgid "Missing game session."
+msgstr ""
+
+#: octopus-learning-games.php:504
+#: octopus-learning-games.php:556
+#: octopus-learning-games.php:566
+#: octopus-learning-games.php:574
+msgid "Invalid game session."
+msgstr ""
+
+#: octopus-learning-games.php:645
+msgid "Unknown method."
+msgstr ""
+
+#: octopus-learning-games.php:735
+msgid "Invalid or expired session."
+msgstr ""
+
+#: octopus-learning-games.php:770
+msgid "Install Demo Data"
+msgstr ""
+
+#: octopus-learning-games.php:809
+msgid "You are not allowed to install demo data."
+msgstr ""
+
+#: js/mmogamesplit.js:437
+#: type/quiz/js/mmogametypequiz.js:338
+#: type/quiz/js/mmogametypequizaduel.js:116
+#: type/quiz/js/mmogametypequizaduel.js:734
+#: type/quiz/js/mmogametypequizaduel.js:750
+#: type/quiz/js/mmogametypequizalone.js:56
+msgid "js_ranking_order"
+msgstr ""
+
+#: js/mmogamesplit.js:460
+#: type/quiz/js/mmogametypequiz.js:360
+#: type/quiz/js/mmogametypequizaduel.js:115
+#: type/quiz/js/mmogametypequizaduel.js:736
+#: type/quiz/js/mmogametypequizaduel.js:752
+#: type/quiz/js/mmogametypequizalone.js:55
+msgid "js_grade"
+msgstr ""
+
+#: js/mmogameui.js:119
+msgid "js_sound"
+msgstr ""
+
+#: js/mmogameui.js:222
+#: js/mmogameui.js:339
+#: type/quiz/js/mmogametypequizaduel.js:755
+msgid "js_name"
+msgstr ""
+
+#: js/mmogameui.js:223
+msgid "js_code"
+msgstr ""
+
+#: js/mmogameui.js:224
+#: js/mmogameui.js:257
+msgid "js_palette"
+msgstr ""
+
+#: js/mmogameui.js:272
+msgid "js_avatars"
+msgstr ""
+
+#: js/mmogameui.js:987
+#: type/quiz/js/mmogametypequizsplit.js:289
+#: type/quiz/js/mmogametypequizsplit.js:1380
+#: type/quiz/js/mmogametypequizsplit.js:1594
+#: type/quiz/js/mmogametypequizsplit.js:1617
+#: type/quiz/js/mmogametypequizsplit.js:1640
+msgid "js_help"
+msgstr ""
+
+#: type/quiz/js/mmogametypequiz.js:316
+#: type/quiz/js/mmogametypequizsplit.js:1336
+msgid "js_add_grade"
+msgstr ""
+
+#: type/quiz/js/mmogametypequiz.js:384
+msgid "js_percent"
+msgstr ""
+
+#: type/quiz/js/mmogametypequiz.js:622
+#: type/quiz/js/mmogametypequizsplit.js:1431
+msgid "js_next_question"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:141
+msgid "js_percent_opponent"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:142
+msgid "js_position_opponent"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:222
+msgid "js_help_5050"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:254
+msgid "js_help_skip"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:284
+msgid "js_wizard"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:338
+#: type/quiz/js/mmogametypequizalone.js:192
+#: type/quiz/js/mmogametypequizsplit.js:168
+#: type/quiz/js/mmogametypequizsplit.js:1233
+msgid "js_wait_to_start"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:445
+#: type/quiz/js/mmogametypequizaduel.js:951
+msgid "js_aduel_wait_opponent"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:560
+#: type/quiz/js/mmogametypequizaduel.js:575
+#: type/quiz/js/mmogametypequizalone.js:337
+msgid "js_correct_answer"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:560
+#: type/quiz/js/mmogametypequizaduel.js:575
+#: type/quiz/js/mmogametypequizalone.js:337
+msgid "js_wrong_answer"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:787
+msgid "js_aduel_help"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:793
+msgid "js_aduel_cut"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:797
+msgid "js_aduel_skip"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:803
+msgid "js_aduel_wizard"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:807
+msgid "js_aduel_example1"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:813
+#: type/quiz/js/mmogametypequizalone.js:265
+#: type/quiz/js/mmogametypequizsplit.js:1825
+msgid "js_aduel_example2"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:843
+#: type/quiz/js/mmogametypequizaduel.js:851
+msgid "js_question_time"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizaduel.js:893
+#: type/quiz/js/mmogametypequizalone.js:112
+msgid "js_game_over"
+msgstr ""
+
+#: type/quiz/js/mmogametypequizalone.js:261
+#: type/quiz/js/mmogametypequizsplit.js:1821
+msgid "js_alone_help"
+msgstr ""
+
+msgid "Hangman database upgrade failed. Check database permissions."
+msgstr ""
+
+msgid "Invalid game type."
+msgstr ""
+
+msgid "Please select a question category."
+msgstr ""
+
+msgid "Create a separate game to change the game type."
+msgstr ""
+
+msgid "Disable this Hangman game instead of deleting its saved history."
+msgstr ""
+
+msgid "Hangman Alone uses short-answer questions, one player, and less-practised words first. IRT and quiz feedback do not apply."
+msgstr ""
+
+msgid "Hangman modes database upgrade required."
+msgstr ""
+
+msgid "Create a separate Hangman game to change its mode."
+msgstr ""
+
+msgid "Use the Hangman Step controls."
+msgstr ""
+
+msgid "No eligible short-answer questions."
+msgstr ""
+
+msgid "Unable to change the Hangman round. Refresh and retry."
+msgstr ""
+
+msgid "Hangman round updated."
+msgstr ""
+
+msgid "Unavailable"
+msgstr ""
+
+msgid "Start round"
+msgstr ""
+
+msgid "Reveal word"
+msgstr ""
+
+msgid "Next round"
+msgstr ""
+
+msgid "Round"
+msgstr ""
+
+msgid "Revealed"
+msgstr ""
+
+msgid "Guessing"
+msgstr ""
+
+msgid "Unable to load Hangman round."
+msgstr ""
+
+msgid "Hangman uses short-answer questions. ADuel requires at least four distinct words. Step is controlled by the teacher. IRT and quiz feedback do not apply."
+msgstr ""
+
+msgid "Hangman multiplayer database upgrade is incomplete. Alone remains available."
+msgstr ""
+
+msgid "Anagram database upgrade incomplete. Existing games remain available."
+msgstr ""
+
+msgid "Create a separate Anagram game to change its mode."
+msgstr ""
+
+msgid "Disable this Anagram game instead of deleting its saved history."
+msgstr ""
+
+msgid "Anagram uses full-credit short-answer questions. Alone and Split allow retries. ADuel uses rounds of up to four words. Only heuristic selection is available."
+msgstr ""
+
+msgid "Anagram mode is not available in this version."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:270
+#, php-format
+msgid "%1$s recorded input rows; %2$s result rows."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:216
+#, php-format
+msgid "%d recorded events (aggregated)"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:217
+#, php-format
+msgid "%d source attempts (aggregated)"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:218
+#, php-format
+msgid "%d source records (expanded)"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:218
+#, php-format
+msgid "%d stored records"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:114
+msgid "Accepted inputs"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:280
+msgid "Additional learning event recording (site-wide):"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:49
+msgid "Ambiguous order"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:173
+msgid "Anagram attempts"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:190
+msgid "Anagram race submissions"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:174
+msgid "Anagram rounds"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:176
+msgid "Anagram shared seats"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:175
+msgid "Anagram shared words"
+msgstr ""
+
+#: admin/mmogame-admin-learning-dashboard.php:26
+msgid "Analysis view"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:303
+msgid "Analytics pages"
+msgstr ""
+
+#: admin/mmogame-admin-learning-dashboard.php:50
+msgid "Analytics unavailable right now. The game may be busy or the selected session may have changed. Reload and retry."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:10
+msgid "Attempt overview"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:12
+msgid "Attempts by player"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:16
+msgid "Attempts by player and question"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:14
+msgid "Attempts by question"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:82
+msgid "Avatar"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:198
+msgid "Change (pp)"
+msgstr ""
+
+#: admin/mmogame-admin-learning-dashboard.php:22
+msgid "Choose a view to calculate metrics from this session’s stored records. Use the existing research CSV exports for the full data. Large reports are best loaded after play ends."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:68
+msgid "Collaborative Quiz report and CSV"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:195
+msgid "Comparable repeated pairs"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:172
+msgid "Comparable repetition"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:178
+msgid "Conflicting timestamp groups"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:61
+msgid "Context"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:141
+#: admin/includes/class-mmogame-learning-dashboard-view.php:39
+msgid "Correct"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:220
+#: admin/includes/class-mmogame-learning-dashboard-view.php:47
+msgid "Correct → correct"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:220
+#: admin/includes/class-mmogame-learning-dashboard-view.php:46
+msgid "Correct → wrong"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:262
+msgid "Could not export this dataset. Refresh and retry."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:154
+msgid "Could not export this session. Refresh and retry."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:302
+msgid "Could not save event recording setting."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:178
+msgid "Crossword participants"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:177
+msgid "Crossword rounds"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:187
+msgid "Crossword words"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:53
+msgid "Current"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:45
+msgid "Current session:"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:278
+msgid "Current session: counts may change as play continues."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:211
+msgid "Dataset"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:288
+msgid "Disable additional recording"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:281
+#: admin/mmogame-admin-grades.php:46
+msgid "Disabled"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:288
+msgid "Enable additional recording"
+msgstr ""
+
+#: admin/mmogame-admin-learning-dashboard.php:43
+msgid "Event counts describe observed accepted actions only. Shared contexts and WordSearch finds have no individual transition rates; PWN proposals are not scored responses. Recording may have been off."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:11
+msgid "Event overview"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:205
+msgid "Event reports use recorded accepted actions only. Shared contexts and unlinked moves are not individual item transitions. Recording may have been off for part of this session; the audit reports observed counts and denominators, not recording coverage."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:13
+msgid "Events by player"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:17
+msgid "Events by player and question"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:15
+msgid "Events by question"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:173
+msgid "Ever lost"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:223
+msgid "Ever lost (count)"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:173
+msgid "Ever recovered"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:221
+msgid "Ever recovered (n/N)"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:77
+msgid "Export grades CSV"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:222
+msgid "Export research CSV"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:256
+msgid "Export this view (full CSV)"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:200
+msgid "Exports use internal player IDs, not account names. Data from a current session may be incomplete. Each file describes stored records, not necessarily completed attempts."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:222
+msgid "Final maintenance (n/N)"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:221
+msgid "Final recovery (n/N)"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:306
+msgid "First"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:196
+msgid "First accuracy (n/N)"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:197
+msgid "First accuracy, repeated (n/N)"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:171
+msgid "First scored"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:51
+msgid "Found targets only"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:83
+msgid "Grade"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:81
+msgid "Grade ID"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:48
+msgid "Grade records"
+msgstr ""
+
+#: admin/class-mmogame-admin-question-bank.php:98
+#: admin/class-mmogame-admin-question-bank.php:99
+#: admin/mmogame-admin-grades.php:17
+msgid "Grades and history"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:171
+msgid "Hangman attempts"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:172
+msgid "Hangman series"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:53
+msgid "History"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:120
+msgid "Incomplete"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:78
+msgid "Individual"
+msgstr ""
+
+#: admin/mmogame-admin-learning-dashboard.php:39
+msgid "Invalid analytics view or page. Choose a view again."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:124
+msgid "Invalid game or session."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:234
+msgid "Invalid game, session or dataset."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:298
+msgid "Invalid recording setting or database schema."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:311
+msgid "Last"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:196
+msgid "Last accuracy (n/N)"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:197
+msgid "Last accuracy, repeated (n/N)"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:171
+msgid "Last scored"
+msgstr ""
+
+#: admin/mmogame-admin-learning-dashboard.php:12
+msgid "Learning analytics"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:276
+msgid "Learning event recording unavailable until the database upgrade succeeds."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:202
+msgid "Learning reports describe repeated individual answers within this session (Quiz, Hangman and individual Anagram). Skip, timeout, incomplete and ambiguous records are reported separately; they are not retention-test results."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:195
+msgid "Linked pairs"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:138
+msgid "Linked rows"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:83
+msgid "Mastered"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:310
+msgid "Next"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:82
+msgid "Nickname"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:119
+msgid "No answer"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:79
+msgid "No common grade records for this session. Some collaborative modes have separate reports."
+msgstr ""
+
+#: admin/mmogame-admin-learning-dashboard.php:14
+msgid "No individual attempt or event analytics for this session. Some collaborative Quiz modes have separate reports."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:281
+msgid "No observed rows for this view. A zero count does not establish that no game activity occurred."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:282
+msgid "No rows on this page. Return to the first page."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:52
+msgid "No scored response"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:172
+msgid "Observed pattern"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:295
+msgid "Observed practice outcomes"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:48
+msgid "One scored response"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:118
+msgid "Open"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:143
+msgid "Other recorded outcomes"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:180
+msgid "PWN participants"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:179
+msgid "PWN rounds"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:318
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:299
+msgid "Percentages show the numerator/denominator where defined. A dash means not applicable or not known, never zero. First and last refer to observed practice, not retention assessments."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:64
+#: admin/mmogame-admin-grades.php:81
+msgid "Player ID"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:307
+msgid "Previous"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:67
+msgid "Question ID"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:169
+msgid "Question statistics"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:170
+msgid "Quiz attempts"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:294
+msgid "Recorded activity"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:176
+msgid "Recorded intervening reveal"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:168
+msgid "Recorded learning events"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:282
+msgid "Records future accepted actions in the supported games using internal player IDs. No historic backfill or raw answers. Enable only when appropriate for your classroom data collection. Disabling does not erase existing events."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:226
+msgid "Recoveries with recorded intervening reveal (count)"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:297
+msgid "Recovery and maintenance"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:198
+msgid "Research data (CSV)"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:116
+msgid "Resolved proposals"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:113
+msgid "Reveals"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:116
+msgid "Revotes"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:141
+msgid "Scored"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:142
+msgid "Scored accuracy (n/N)"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:47
+msgid "Session"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:57
+#, php-format
+msgid "Session %d"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:79
+msgid "Shared"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:50
+msgid "Shared context"
+msgstr ""
+
+#: admin/mmogame-admin-learning-dashboard.php:32
+msgid "Show analytics"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:29
+msgid "Show history"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:273
+#, php-format
+msgid "Showing %1$s–%2$s."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:115
+#: admin/includes/class-mmogame-learning-dashboard-view.php:118
+msgid "Skips"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:182
+msgid "Snakes participants"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:181
+msgid "Snakes rounds"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:59
+msgid "Source"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:60
+msgid "Stored record counts"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:135
+msgid "Stored rows"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:184
+msgid "Syllable participants"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:183
+msgid "Syllable rounds"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:188
+msgid "Syllable targets"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:41
+msgid "That session does not belong to this game."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:257
+msgid "The export includes all result rows, not just this page."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:119
+msgid "Timeouts"
+msgstr ""
+
+#: admin/mmogame-admin-learning-dashboard.php:55
+msgid "Unable to compute analytics. Check that the database upgrade completed and reload."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:111
+msgid "Unable to read game history. Check the database upgrade and retry."
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:113
+msgid "Unlinked misses"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:136
+msgid "Unlinked rows"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:120
+msgid "Unscored"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:114
+msgid "Unscored submissions"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:115
+msgid "Waiting proposals"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:186
+msgid "WordSearch participants"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:185
+msgid "WordSearch rounds"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:189
+msgid "WordSearch targets"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:142
+#: admin/includes/class-mmogame-learning-dashboard-view.php:39
+msgid "Wrong"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:219
+#: admin/includes/class-mmogame-learning-dashboard-view.php:45
+msgid "Wrong → correct"
+msgstr ""
+
+#: admin/includes/class-mmogame-learning-dashboard-view.php:219
+#: admin/includes/class-mmogame-learning-dashboard-view.php:44
+msgid "Wrong → wrong"
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:293
+msgid "You do not have permission to change event recording."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:119
+msgid "You do not have permission to export grades."
+msgstr ""
+
+#: admin/mmogame-admin-grades.php:228
+msgid "You do not have permission to export research data."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:605
+msgid "All question types"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:612
+msgid "Clear question filters"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:455
+msgid "Invalid question filters. Choose filters again."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-list.php:69
+msgid "Multiple choice"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:281
+msgid "Question list pages"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:592
+msgid "Search questions by name, text or ID"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-list.php:70
+msgid "Short answer"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-tables-controller.php:275
+#, php-format
+msgid "Showing %1$s–%2$s of %3$s matching questions."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:461
+msgid "Unable to load this question list. Refresh and retry."
+msgstr ""
+
+#: admin/class-mmogame-gift-importer.php:364
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:26
+#: admin/includes/class-mmogame-admin-question-bank-actions-controller.php:563
+msgid "Octopus Learning Games database upgrade failed. Check the database permissions."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:330
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:544
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php:573
+msgid "Answer-specific feedback"
+msgstr ""
+
+msgid "Check question quality on this page"
+msgstr ""
+
+msgid "Unable to check question quality. Refresh and retry."
+msgstr ""
+
+msgid "Checked %1$s questions on this page; %2$s have warnings; %3$s have missing feedback."
+msgstr ""
+
+msgid "These checks are advisory. Review flagged questions before changing them; no data is modified."
+msgstr ""
+
+msgid "Non-empty answers: %1$s/%2$s; full credit: %3$s."
+msgstr ""
+
+msgid "No issues detected by this check."
+msgstr ""
+
+msgid "Quality check"
+msgstr ""
+
+msgid "Missing question name."
+msgstr ""
+
+msgid "Missing stored question text."
+msgstr ""
+
+msgid "Question category is missing."
+msgstr ""
+
+msgid "Unsupported question type."
+msgstr ""
+
+msgid "No non-empty answers."
+msgstr ""
+
+msgid "One or more stored answers are empty."
+msgstr ""
+
+msgid "Answer fraction outside the range -1 to 1."
+msgstr ""
+
+msgid "No answer with positive credit."
+msgstr ""
+
+msgid "Positive credit exists, but no answer has fraction 1."
+msgstr ""
+
+msgid "Fewer than two non-empty multiple-choice options."
+msgstr ""
+
+msgid "All non-empty multiple-choice options have positive credit."
+msgstr ""
+
+msgid "No general feedback."
+msgstr ""
+
+msgid "Some non-empty answers lack specific feedback."
+msgstr ""
+
+msgid "Answer fractions must be numbers between -1 and 1."
+msgstr ""
+
+msgid "Incomplete or invalid question form. Reload and retry."
+msgstr ""
+
+msgid "Question editing requires InnoDB question-bank tables."
+msgstr ""
+
+msgid "Question operation failed. Check the database before retrying."
+msgstr ""
+
+msgid "Select an existing question category."
+msgstr ""
+
+msgid "The question changed since this form was opened. Reload before editing."
+msgstr ""
+
+msgid "The question name is required and must be at most 255 characters."
+msgstr ""
+
+msgid "This question has stored attempt, statistics or event references. Save as a new question instead."
+msgstr ""
+
+msgid "No question changes to save."
+msgstr ""
+
+msgid "Question saved as a new question; the original was not changed."
+msgstr ""
+
+msgid "Save as new question"
+msgstr ""
+
+msgid "Stop games before editing questions. To change a question with saved attempts or statistics, save it as a new question."
+msgstr ""
+
+msgid "This question has too many answers for the manual editor."
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Target sum"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Tiles per column"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Fall time (milliseconds)"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Turn limit (0 = automatic)"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Target points"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Number sequence"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Preview next tile"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Two players per gamepad"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Players per screen"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Board columns (0 = automatic)"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Fixed sequence"
+msgstr ""
+
+#: admin/includes/class-mmogame-admin-question-bank-pages-controller.php
+msgid "Random sequence"
+msgstr ""

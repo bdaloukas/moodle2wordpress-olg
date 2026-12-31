@@ -1,0 +1,24 @@
+.olg-anagram-shared {max-width:1280px;margin:0 auto;padding:0 12px 24px;color:#18494e;font:16px/1.45 system-ui,sans-serif}
+.olg-as-header {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.olg-as-header h2 {margin:0;color:#18494e;font-size:clamp(22px,3vw,32px)}
+.olg-as-content {background:#fff;border:1px solid #c9dedf;border-radius:12px;padding:clamp(12px,2vw,24px);text-align:center}
+.olg-as-grid,.olg-as-teams {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
+.olg-as-teams {grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.olg-as-card,.olg-as-team {border:1px solid #c9dedf;border-radius:10px;padding:12px;min-width:0;background:#f8fbfb}
+.olg-as-card {border-top:5px solid var(--seat,#17736b)}
+.olg-as-card h3,.olg-as-team h3 {font-size:18px;margin:0 0 8px;color:#18494e}
+.olg-as-rack,.olg-as-chips,.olg-as-choices,.olg-as-avatars {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin:10px 0}
+.olg-as-chips {min-height:54px;background:#e8f1f1;border-radius:8px;padding:8px;overflow-wrap:anywhere}
+.olg-as-avatars img {width:40px;height:40px;object-fit:contain}
+.olg-as-choices [aria-pressed=true],.olg-as-avatars [aria-pressed=true] {outline:3px solid #28676d;background:#d6e9e9}
+.olg-as-scores {display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:12px}
+.olg-as-scores span {background:#edf5f5;border-radius:6px;padding:8px 12px}
+.olg-as-clue {font-size:clamp(20px,2.4vw,27px);font-weight:600;overflow-wrap:anywhere}
+.olg-as-word,.olg-as-help,.olg-as-hint,.olg-as-status {margin:10px 0;overflow-wrap:anywhere}
+.olg-as-status {color:#35535b}
+.olg-as-result {padding:20px;background:#d9ece7;font-weight:700;font-size:clamp(20px,3vw,30px);overflow-wrap:anywhere;border-radius:8px}
+.olg-as-cursor {outline:3px solid #ad6900}
+.olg-anagram-shared button:disabled {opacity:.45;cursor:default}
+.olg-anagram-shared button:focus-visible {outline:3px solid #ad6900;outline-offset:2px}
+
+.olg-as-player-title{display:flex;align-items:center;gap:.45rem}.olg-as-player-title img{width:2rem;height:2rem;object-fit:contain}

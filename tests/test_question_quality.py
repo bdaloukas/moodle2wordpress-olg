@@ -16,10 +16,10 @@ QUALITY = ADMIN + "class-mmogame-admin-question-quality.php"
 class QualityTests(unittest.TestCase):
     def setUp(self):
         self.root = PORTS / "files"
-        self.code = (self.root / QUALITY).read_text()
-        self.list = (self.root / (ADMIN + "class-mmogame-admin-question-list.php")).read_text()
-        self.pages = (self.root / (ADMIN + "class-mmogame-admin-question-bank-pages-controller.php")).read_text()
-        self.tables = (self.root / (ADMIN + "class-mmogame-admin-question-bank-tables-controller.php")).read_text()
+        self.code = (self.root / QUALITY).read_text(encoding="utf-8")
+        self.list = (self.root / (ADMIN + "class-mmogame-admin-question-list.php")).read_text(encoding="utf-8")
+        self.pages = (self.root / (ADMIN + "class-mmogame-admin-question-bank-pages-controller.php")).read_text(encoding="utf-8")
+        self.tables = (self.root / (ADMIN + "class-mmogame-admin-question-bank-tables-controller.php")).read_text(encoding="utf-8")
 
     def test_only_opt_in_page_ids_and_no_writes(self):
         self.assertIn("'question_audit' => 0", self.list)
@@ -68,8 +68,8 @@ class QualityTests(unittest.TestCase):
             self.pages[self.pages.index('name="question_audit"'):],
             self.tables.split("protected function render_question_quality_summary",1)[1])
             for m in TRANSLATION_CALL.finditer(source))
-        po = singular_po((self.root / "languages/octopus-learning-games-el.po").read_text())
-        pot = singular_po((self.root / "languages/octopus-learning-games.pot").read_text())
+        po = singular_po((self.root / "languages/octopus-learning-games-el.po").read_text(encoding="utf-8"))
+        pot = singular_po((self.root / "languages/octopus-learning-games.pot").read_text(encoding="utf-8"))
         with (self.root / "languages/octopus-learning-games-el.mo").open("rb") as f:
             mo = gettext.GNUTranslations(f)
         for key in keys:
@@ -78,7 +78,7 @@ class QualityTests(unittest.TestCase):
                 self.assertRegex(po[key], r"[Α-Ωα-ωάέήίόύώ]")
                 self.assertEqual(mo.gettext(key), po[key])
                 self.assertCountEqual(PLACEHOLDER.findall(key), PLACEHOLDER.findall(po[key]))
-        catalog = json.loads((PORTS / "catalog.json").read_text())
+        catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog["files"][QUALITY]["sha256"], sha((self.root / QUALITY).read_bytes()))
         self.assertFalse(official_has(QUALITY))
         self.assertEqual(catalog["wordpress_version"], "1.10.5")

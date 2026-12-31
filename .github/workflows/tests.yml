@@ -23,5 +23,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install local SVN test tools (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          if ! command -v svn >/dev/null || ! command -v svnadmin >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends subversion
+          fi
+          svn --version --quiet
+          svnadmin --version --quiet
+      - name: Install local SVN test tools (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (!(Get-Command svn -ErrorAction SilentlyContinue) -or
+              !(Get-Command svnadmin -ErrorAction SilentlyContinue)) {
+            choco install sliksvn --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $env:Path += ";" + [Environment]::GetEnvironmentVariable("Path", "Machine")
+            $env:Path += ";" + [Environment]::GetEnvironmentVariable("Path", "User")
+          }
+          $svn = Get-Command svn -ErrorAction Stop
+          $svnadmin = Get-Command svnadmin -ErrorAction Stop
+          Split-Path $svn.Source | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Split-Path $svnadmin.Source | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          svn --version --quiet
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          svnadmin --version --quiet
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run converter regression tests
+        env:
+          # Exercise the actual locale on Windows rather than masking
+          # accidental implicit text-file encodings with UTF-8 mode.
+          PYTHONUTF8: '0'
         run: python -m unittest discover -s tests -v

@@ -11,12 +11,12 @@ from olg.bridge_common import sha
 class EventAnalyticsTests(unittest.TestCase):
     def setUp(self):
         self.root = PORTS / "files"
-        self.analytics = (self.root / "admin/includes/class-mmogame-admin-event-analytics.php").read_text()
-        self.report = (self.root / "admin/includes/class-mmogame-admin-research-reports.php").read_text()
-        self.page = (self.root / "admin/mmogame-admin-grades.php").read_text()
+        self.analytics = (self.root / "admin/includes/class-mmogame-admin-event-analytics.php").read_text(encoding="utf-8")
+        self.report = (self.root / "admin/includes/class-mmogame-admin-research-reports.php").read_text(encoding="utf-8")
+        self.page = (self.root / "admin/mmogame-admin-grades.php").read_text(encoding="utf-8")
 
     def test_scoped_projection_and_index(self):
-        schema = (self.root / "db/install-learning-events.php").read_text()
+        schema = (self.root / "db/install-learning-events.php").read_text(encoding="utf-8")
         columns = re.search(r"SELECT ([a-z0-9_,]+)'", self.analytics)[1].split(",")
         self.assertEqual(set(columns), {
             "id", "source_type", "mode", "scopekind", "auserid", "queryid",
@@ -56,12 +56,12 @@ class EventAnalyticsTests(unittest.TestCase):
         self.assertLess(handler.index("research_csv"), handler.index("header("))
 
     def test_version_and_catalog(self):
-        catalog = json.loads((PORTS / "catalog.json").read_text())
+        catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog["wordpress_version"], "1.10.5")
         self.assertEqual(catalog["tests"]["tests/event-analytics.test.php"],
                          sha((PORTS / "tests/event-analytics.test.php").read_bytes()))
         filename="admin/includes/class-mmogame-admin-event-analytics.php"
         self.assertIn(filename,catalog["files"])
         self.assertFalse(official_has(filename))
-        bootstrap=(self.root/"octopus-learning-games.php").read_text()
+        bootstrap=(self.root/"octopus-learning-games.php").read_text(encoding="utf-8")
         self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );",bootstrap)

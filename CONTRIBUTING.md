@@ -16,7 +16,8 @@ developed in their respective projects.
 - Exercise changes on a separate development installation. Native
   WordPress tests require an explicitly configured disposable database.
 - Do not use SVN publication in CI, contributor tests or pull requests.
-  Changes to publishing need local or mocked SVN tests and explicit review.
+  Changes to publishing need local or mocked SVN/Git tests and explicit review.
+  Do not publish the converter to GitHub from CI or a regression test.
 - Do not commit `config.json`, secrets, working copies, backups or reports
   from real installations.
 

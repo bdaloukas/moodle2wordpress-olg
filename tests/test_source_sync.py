@@ -101,9 +101,9 @@ class TestFileTransaction(unittest.TestCase):
         self.assertEqual({p:r["status"] for p,r in changes.items()},
                          {self.rel:"modified","new.log":"added","removed.txt":"removed"})
         self.assertTrue(all(r["phase"]=="after runtime checks" for r in changes.values()))
-        raw=json.loads((sync.run/"sync-plan.json").read_text())
+        raw=json.loads((sync.run/"sync-plan.json").read_text(encoding="utf-8"))
         self.assertEqual(raw["input_changes"][0]["after"],sha(b"external log"))
-        self.assertIn("added new.log",(sync.run/"REPORT.md").read_text())
+        self.assertIn("added new.log",(sync.run/"REPORT.md").read_text(encoding="utf-8"))
         with self.assertRaises(RuntimeError):
             sync.apply()
         self.assertEqual((self.target/self.rel).read_bytes(),b"live edit")

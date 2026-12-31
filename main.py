@@ -16,11 +16,13 @@ from olg.bridge_common import snapshot, safe_path
 from olg.build_package import build_package, package_workspace
 from olg.release_audit import audit_package
 from olg.svn_release import run_release
+from olg.github_release import run_github, github_status
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = PROJECT_ROOT / "config.json"
 OPTION_NAMES = ("source", "target", "output", "php", "node")
 SVN_OPTION_NAMES = ("svn", "svn_username", "svn_work_dir")
+GITHUB_OPTION_NAMES = ("git", "gh", "github_repo", "github_branch", "github_work_dir")
 
 
 def parse_arguments(argv=None):
@@ -43,6 +45,12 @@ def parse_arguments(argv=None):
     action.add_argument("--wp-tests", action="store_true", help="Run the installed native WordPress release gate (Windows; explicit disposable DB opt-in required)")
     action.add_argument("--svn-preview", nargs="?", const="", metavar="ZIP", help="Preview SVN release; omit ZIP to create a checked package from the workspace")
     action.add_argument("--publish", nargs="?", const="", metavar="ZIP", help="Publish via SVN after preview and exact interactive confirmation; omit ZIP to package workspace")
+    action.add_argument("--github-preview", nargs="?", const="", metavar="ZIP",
+                        help="Preview publishing the complete converter snapshot to GitHub; omit ZIP to use this project")
+    action.add_argument("--github-publish", nargs="?", const="", metavar="ZIP",
+                        help="Test and publish the reviewed converter snapshot after interactive confirmation")
+    action.add_argument("--github-status", action="store_true",
+                        help="Inspect GitHub Actions for the configured branch's exact current commit")
     action.add_argument("--verify-package", type=Path, metavar="ZIP", help="Audit a distributable ZIP without configuration or installation")
     action.add_argument(
         "--restore", type=Path, metavar="BACKUP",
@@ -54,15 +62,23 @@ def parse_arguments(argv=None):
     )
     for name in OPTION_NAMES:
         parser.add_argument("--" + name)
-    for name in SVN_OPTION_NAMES:
+    for name in SVN_OPTION_NAMES + GITHUB_OPTION_NAMES:
         parser.add_argument("--" + name.replace("_", "-"))
-    return parser.parse_args(argv)
+    parser.add_argument("--github-message", help="Commit message for a GitHub preview/publication")
+    parser.add_argument("--github-plan", metavar="SHA256",
+                        help="Require a previously reviewed GitHub plan digest before publishing")
+    args = parser.parse_args(argv)
+    if args.github_message is not None and args.github_preview is None and args.github_publish is None:
+        parser.error("--github-message requires --github-preview or --github-publish")
+    if args.github_plan is not None and args.github_publish is None:
+        parser.error("--github-plan requires --github-publish")
+    return args
 
 
 def load_config(args):
     """Merge defaults, JSON configuration and explicit command-line overrides."""
     config = DEFAULTS.copy()
-    config.update(dict.fromkeys(SVN_OPTION_NAMES))
+    config.update(dict.fromkeys(SVN_OPTION_NAMES + GITHUB_OPTION_NAMES))
     config_path = args.config if args.config is not None else CONFIG_PATH
     if args.config is not None or config_path.exists():
         value = json.loads(config_path.read_text(encoding="utf-8-sig"))
@@ -72,14 +88,15 @@ def load_config(args):
         if unknown:
             raise ValueError(f"Unknown config keys: {sorted(unknown)}")
         config.update(value)
-    for name in OPTION_NAMES + SVN_OPTION_NAMES:
+    for name in OPTION_NAMES + SVN_OPTION_NAMES + GITHUB_OPTION_NAMES:
         value = getattr(args, name)
         if value is not None:
             config[name] = value
     explicit_zip = bool(args.svn_preview or args.publish)
-    required = () if explicit_zip else (("source", "output") if args.build else
+    github_action = args.github_preview is not None or args.github_publish is not None or args.github_status
+    required = () if explicit_zip or github_action else (("source", "output") if args.build else
         (("target",) if args.inventory or args.ownership is not None or args.wp_tests else ("source", "target", "output")))
-    for name in SVN_OPTION_NAMES:
+    for name in SVN_OPTION_NAMES + GITHUB_OPTION_NAMES:
         if config[name] is not None and (not isinstance(config[name], str) or not config[name].strip()):
             raise ValueError(f"Configuration option {name!r} must be a nonempty string or null.")
     for name in required:
@@ -124,7 +141,20 @@ def main(argv=None):
     if args.publish is not None and not (sys.stdin.isatty() and sys.stdout.isatty() and sys.stderr.isatty()):
         print("BLOCKED: --publish requires an interactive terminal.", file=sys.stderr)
         return 2
+    if args.github_publish is not None and not (sys.stdin.isatty() and sys.stdout.isatty() and sys.stderr.isatty()):
+        print("BLOCKED: --github-publish requires an interactive terminal.", file=sys.stderr)
+        return 2
     config = load_config(args)
+    if args.github_status:
+        return github_status(source_root=PROJECT_ROOT, git_executable=config.get("git"),
+                             gh_executable=config.get("gh"), repo=config.get("github_repo"),
+                             branch=config.get("github_branch"))
+    if args.github_preview is not None or args.github_publish is not None:
+        requested = args.github_publish if args.github_publish is not None else args.github_preview
+        return run_github(Path(requested) if requested else None, publish=args.github_publish is not None,
+                          source_root=PROJECT_ROOT, git_executable=config.get("git"), repo=config.get("github_repo"),
+                          branch=config.get("github_branch"), work_dir=config.get("github_work_dir"),
+                          message=args.github_message, expected_plan=args.github_plan)
     if args.wp_tests:
         return run_native_tests(config)
     if args.svn_preview is not None or args.publish is not None:

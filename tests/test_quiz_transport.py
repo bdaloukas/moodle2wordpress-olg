@@ -9,10 +9,10 @@ from olg.ownership import kind
 
 class QuizTransportTests(unittest.TestCase):
     def setUp(self):
-        self.catalog = json.loads((PORTS / "catalog.json").read_text())
+        self.catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
         self.root = PORTS / "files"
-        self.bootstrap = (self.root / "octopus-learning-games.php").read_text()
-        self.permission = (self.root / "classes/local/rest/quiz-permission.php").read_text()
+        self.bootstrap = (self.root / "octopus-learning-games.php").read_text(encoding="utf-8")
+        self.permission = (self.root / "classes/local/rest/quiz-permission.php").read_text(encoding="utf-8")
 
     def test_dispatch_and_permission_methods_match(self):
         cases = re.findall(r"case '(mmogame_[a-z_]+)'\s*:", self.bootstrap)

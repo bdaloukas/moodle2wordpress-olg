@@ -6,5 +6,10 @@
   "node": "node",
   "svn": null,
   "svn_username": null,
-  "svn_work_dir": null
+  "svn_work_dir": null,
+  "git": "git",
+  "gh": "gh",
+  "github_repo": "bdaloukas/moodle2wordpress-olg",
+  "github_branch": "main",
+  "github_work_dir": null
 }

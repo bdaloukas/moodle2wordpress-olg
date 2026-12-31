@@ -14,12 +14,12 @@ ADMIN = "admin/includes/"
 class EditorTests(unittest.TestCase):
     def setUp(self):
         self.root = PORTS / "files"
-        self.form = (self.root / (ADMIN + "class-mmogame-admin-question-editor.php")).read_text()
-        self.store = (self.root / (ADMIN + "class-mmogame-admin-question-editor-store.php")).read_text()
-        self.pages = (self.root / (ADMIN + "class-mmogame-admin-question-bank-pages-controller.php")).read_text().split("public function render_questions_page()",1)[1]
-        self.actions = (self.root / (ADMIN + "class-mmogame-admin-question-bank-actions-controller.php")).read_text().split("public function save_question_from_request()",1)[1]
-        self.base = (self.root / (ADMIN + "class-mmogame-admin-question-bank-base-controller.php")).read_text()
-        self.tables = (self.root / (ADMIN + "class-mmogame-admin-question-bank-tables-controller.php")).read_text()
+        self.form = (self.root / (ADMIN + "class-mmogame-admin-question-editor.php")).read_text(encoding="utf-8")
+        self.store = (self.root / (ADMIN + "class-mmogame-admin-question-editor-store.php")).read_text(encoding="utf-8")
+        self.pages = (self.root / (ADMIN + "class-mmogame-admin-question-bank-pages-controller.php")).read_text(encoding="utf-8").split("public function render_questions_page()",1)[1]
+        self.actions = (self.root / (ADMIN + "class-mmogame-admin-question-bank-actions-controller.php")).read_text(encoding="utf-8").split("public function save_question_from_request()",1)[1]
+        self.base = (self.root / (ADMIN + "class-mmogame-admin-question-bank-base-controller.php")).read_text(encoding="utf-8")
+        self.tables = (self.root / (ADMIN + "class-mmogame-admin-question-bank-tables-controller.php")).read_text(encoding="utf-8")
 
     def test_strict_form_and_full_snapshot(self):
         self.assertIn("! is_string( $input[$key] )", self.form)
@@ -71,8 +71,8 @@ class EditorTests(unittest.TestCase):
 
     def test_greek_and_staged_contract(self):
         keys = set(m[1] for code in (self.form,self.pages,self.actions) for m in TRANSLATION_CALL.finditer(code))
-        po = singular_po((self.root / "languages/octopus-learning-games-el.po").read_text())
-        pot = singular_po((self.root / "languages/octopus-learning-games.pot").read_text())
+        po = singular_po((self.root / "languages/octopus-learning-games-el.po").read_text(encoding="utf-8"))
+        pot = singular_po((self.root / "languages/octopus-learning-games.pot").read_text(encoding="utf-8"))
         with (self.root / "languages/octopus-learning-games-el.mo").open("rb") as f:
             mo = gettext.GNUTranslations(f)
         for key in keys:
@@ -80,7 +80,7 @@ class EditorTests(unittest.TestCase):
                 self.assertIn(key,pot)
                 self.assertRegex(po[key],r"[Α-Ωα-ωάέήίόύώ]")
                 self.assertEqual(mo.gettext(key),po[key])
-        catalog = json.loads((PORTS / "catalog.json").read_text())
+        catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog["wordpress_version"],"1.10.5")
         for suffix in ("editor.php","editor-store.php"):
             rel=ADMIN + "class-mmogame-admin-question-" + suffix
@@ -88,4 +88,4 @@ class EditorTests(unittest.TestCase):
             self.assertFalse(official_has(rel))
         rel="tests/question-editor.test.php"
         self.assertEqual(catalog["tests"][rel],sha((PORTS/rel).read_bytes()))
-        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );",(self.root/"octopus-learning-games.php").read_text())
+        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );",(self.root/"octopus-learning-games.php").read_text(encoding="utf-8"))

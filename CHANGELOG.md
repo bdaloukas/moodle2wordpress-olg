@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.44.6 — 2026-12-31
+
+Add the maintainer-only GitHub source publication and Actions status commands
+to the single CLI. Support a full converter ZIP or local source snapshot,
+strict path and credential checks, an exact Git blob/tree plan, tested
+fast-forward commit, digest-bound preview and interactive confirmation,
+concurrent-remote-change checks and no ambiguous push retry. GitHub Actions
+status verifies the current commit and both operating-system jobs. No changes
+to the WordPress plugin reference, database schema or SVN publication code.
+
+## 3.44.5 — 2026-12-31
+
+Windows regression portability: explicit UTF-8 for test fixtures, canonical
+installation paths for state and pending recovery markers, and consistent
+paths in interruption/rollback simulations. The ZIP audit fixture now retains
+malformed paths on both operating systems. CI provisions the local SVN test
+tools. The WordPress reference, database schema, adapters and release publisher
+are unchanged.
+
 ## 3.44.4 — 2026-12-31
 
 Repository cleanup: current documentation in `docs/` and one native

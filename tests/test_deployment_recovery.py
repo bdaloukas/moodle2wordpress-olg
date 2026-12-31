@@ -3,6 +3,7 @@
 The PHP/Node gate alone is mocked for these transaction-specific cases. Separate
 runtime tests use the actual packaged Node suites; no live WordPress is touched.
 """
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -25,7 +26,8 @@ class DeploymentTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        base = Path(tmp.name)
+        self.raw_base = Path(tmp.name)
+        base = self.raw_base.resolve()
         self.src, self.target, self.output, self.ports = (
             base / x for x in ("moodle", "wordpress", "output", "ports")
         )
@@ -67,7 +69,7 @@ assert not sync.blockers,sync.blockers
 real=deployment.atomic_write
 def crash_after(path,data,**kwargs):
     real(path,data,**kwargs)
-    if when=='file' and path==Path(target)/'shared/assets/new/sub.svg':
+    if when=='file' and path==Path(target).resolve()/'shared/assets/new/sub.svg':
         os._exit(73)
 if when=='commit':
     with patch.object(deployment,'_clear_pending',lambda *args:os._exit(73)):
@@ -80,6 +82,23 @@ else:
         backup = pending_backup(self.target)
         self.assertIsNotNone(backup)
         return backup
+
+    def test_target_aliases_share_state_and_recovery(self):
+        # Windows TemporaryDirectory may expose an 8.3 spelling. Also test
+        # an explicit syntactic alias on every host, even if 8.3 is disabled.
+        aliases = (self.raw_base / "wordpress",
+                   self.target / ".." / self.target.name)
+        backup = self.crash_apply("commit")
+        for alias in aliases:
+            with self.subTest(alias=alias):
+                self.assertEqual(alias.resolve(), self.target)
+                self.assertEqual(state_path_for(alias, self.output), self.state)
+                self.assertEqual(deployment.pending_path(alias), deployment.pending_path(self.target))
+                self.assertEqual(deployment.work_path(alias), deployment.work_path(self.target))
+                self.assertEqual(pending_backup(alias), backup)
+        restore(backup)
+        self.assertEqual(snapshot(self.target), self.original)
+        self.assertIsNone(pending_backup(self.target))
 
     def test_interprocess_lock(self):
         with target_lock(self.target):
@@ -124,7 +143,7 @@ with patch.object(Sync,'run_checks',lambda *args:None):
 assert not sync.blockers,sync.blockers
 real=os.replace
 def crash(source,dest):
-    if Path(dest)==Path(target)/'shared/assets/new/sub.svg':
+    if Path(dest)==Path(target).resolve()/'shared/assets/new/sub.svg':
         assert Path(source).parent != Path(dest).parent
         assert Path(source).is_file()
         os._exit(73)
@@ -235,10 +254,10 @@ with patch.object(deployment,'_clear_pending',lambda *args:os._exit(73)):
 
     def test_legacy_completed_backup_restored(self):
         backup = self.checked().apply()
-        m = json.loads((backup / "manifest.json").read_text())
+        m = json.loads((backup / "manifest.json").read_text(encoding="utf-8"))
         m["schema"] = deployment.LEGACY_SCHEMA
         m.pop("tree_before");m.pop("status")
-        (backup / "manifest.json").write_text(json.dumps(m))
+        (backup / "manifest.json").write_text(json.dumps(m), encoding="utf-8")
         restore(backup)
         self.assertEqual(snapshot(self.target),self.original)
 
@@ -285,27 +304,37 @@ with patch.object(deployment,'_clear_pending',lambda *args:os._exit(73)):
 
     def test_unregistered_test_blocks_before_execution(self):
         (self.ports / "tests").mkdir()
-        (self.ports / "tests" / "unknown.test.cjs").write_text("throw Error('must never execute')")
+        (self.ports / "tests" / "unknown.test.cjs").write_text("throw Error('must never execute')", encoding="utf-8")
         sync = self.sync().check()
         self.assertTrue(any("Unregistered executable tests" in b for b in sync.blockers))
 
     def test_unreviewed_moodle_type_blocks_application(self):
         folder = self.src / "type" / "future"
         folder.mkdir()
-        (folder / "version.php").write_text("<?php")
+        (folder / "version.php").write_text("<?php", encoding="utf-8")
         sync = self.sync()
         self.assertIn("Unreviewed Moodle game type: future",sync.blockers)
 
+    def test_relative_pending_target_rejected(self):
+        marker = deployment.pending_path(self.target)
+        deployment.write_json(marker, {
+            "schema": deployment.SCHEMA, "target": ".", "backup": str(self.output),
+        })
+        with contextlib.chdir(self.target):
+            with self.assertRaisesRegex(RuntimeError, "Unrecognized deployment marker"):
+                pending_backup(self.target)
+        self.assertTrue(marker.exists())
+
     def test_invalid_state_rejected(self):
         self.output.mkdir()
-        self.state.write_text('{"target":"wrong","managed":[]}')
+        self.state.write_text('{"target":"wrong","managed":[]}', encoding="utf-8")
         with self.assertRaisesRegex(ValueError,"Invalid sync state"):
             self.sync()
 
 
 class RegistryTest(unittest.TestCase):
     def test_mode_matrix_matches_registry(self):
-        matrix = json.loads((ROOT / "ports/tests/mode-matrix.json").read_text())
+        matrix = json.loads((ROOT / "ports/tests/mode-matrix.json").read_text(encoding="utf-8"))
         self.assertEqual(matrix, SUPPORTED)
         self.assertEqual(sum(map(len,matrix.values())),61)
         self.assertEqual(len(PORTS_REGISTRY),7)

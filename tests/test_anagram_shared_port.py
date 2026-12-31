@@ -11,7 +11,7 @@ class TestAnagramSharedPort(unittest.TestCase):
         for rel,data in generate(self.source).items():
             self.assertEqual(data,(PORTS/'files'/rel).read_bytes(),rel)
     def test_fingerprints(self):
-        catalog=json.loads((PORTS/'catalog.json').read_text())
+        catalog=json.loads((PORTS/'catalog.json').read_text(encoding="utf-8"))
         for rel in SOURCES:
             self.assertEqual(canonical(rel,self.source(rel)),catalog['source'][rel],rel)
     def test_modes(self):

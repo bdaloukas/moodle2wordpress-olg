@@ -21,7 +21,7 @@ class CliReleaseTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name)
         self.config=self.root/'config.json'
-        self.config.write_text(json.dumps({'svn':'svn.exe','svn_username':'author','svn_work_dir':str(self.root/'reports')}))
+        self.config.write_text(json.dumps({'svn':'svn.exe','svn_username':'author','svn_work_dir':str(self.root/'reports')}), encoding="utf-8")
         self.output=contextlib.ExitStack()
         self.addCleanup(self.output.close)
         self.output.enter_context(contextlib.redirect_stdout(io.StringIO()))
@@ -34,7 +34,7 @@ class CliReleaseTests(unittest.TestCase):
             build.assert_not_called()
 
     def test_automatic_package_preview_and_blockers(self):
-        self.config.write_text(json.dumps(dict(source='moodle', target='wp', output='review')))
+        self.config.write_text(json.dumps(dict(source='moodle', target='wp', output='review')), encoding="utf-8")
         with patch.object(main,'run_release',return_value=0) as run, patch.object(main,'package_workspace',return_value={'blockers':[],'package':'generated.zip'}):
             self.assertEqual(main.main(['--config',str(self.config),'--svn-preview']),0)
             self.assertEqual(run.call_args.args,(Path('generated.zip'),))
@@ -101,19 +101,19 @@ class SvnReleaseTests(unittest.TestCase):
         wc=run_dir/'svn-working-copy'
         (wc/'trunk').mkdir(parents=True)
         (wc/'tags'/'1.0.3').mkdir(parents=True)
-        (wc/'trunk'/'readme.txt').write_text('Stable tag: 1.0.3\n')
-        (wc/'trunk'/svn.MAIN).write_text('Version: 1.0.3\n')
+        (wc/'trunk'/'readme.txt').write_text('Stable tag: 1.0.3\n', encoding="utf-8")
+        (wc/'trunk'/svn.MAIN).write_text('Version: 1.0.3\n', encoding="utf-8")
         return wc,'10'
     def fake_stage(self,client,wc,package,old,new,version):
         shutil.rmtree(wc/'trunk')
         shutil.copytree(package,wc/'trunk')
         shutil.copytree(package,wc/'tags'/version)
     def state(self):
-        return next(self.work.glob('release-*/PUBLICATION-STATUS.txt')).read_text()
+        return next(self.work.glob('release-*/PUBLICATION-STATUS.txt')).read_text(encoding="utf-8")
     def test_audit_and_preview_never_commit(self):
         self.assertEqual(svn.run_release(self.path,work_dir=self.work),0)
         self.assertIn('PREVIEW completed',self.state())
-        audit=json.loads(next(self.work.glob('release-*/PACKAGE-AUDIT.json')).read_text())
+        audit=json.loads(next(self.work.glob('release-*/PACKAGE-AUDIT.json')).read_text(encoding="utf-8"))
         self.assertEqual(audit['blockers'],[])
         self.assertEqual(audit['sha256'],svn.sha256(self.path))
         self.client.run.assert_not_called()

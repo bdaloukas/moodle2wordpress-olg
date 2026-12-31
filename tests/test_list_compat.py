@@ -53,7 +53,7 @@ class ListCompatibilityTests(unittest.TestCase):
                     data=(ref/rel).read_bytes()
                     write(source,rel,data)
                     c["source"][rel]=canonical(rel,data)
-                (ports/"catalog.json").write_text(json.dumps(c))
+                (ports/"catalog.json").write_text(json.dumps(c), encoding="utf-8")
                 expected={}
                 for raw in generated:
                     rel="generated/"+raw

@@ -42,7 +42,7 @@ class PublicationMigrationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        base = Path(self.temp.name)
+        base = Path(self.temp.name).resolve()
         self.source, self.target, self.output, self.ports = [base / p for p in ("moodle", "wp", "out", "ports")]
         ref = PORTS / "source-snakes"
         generated = SNAKES.generate(lambda rel: (ref / rel).read_bytes())
@@ -52,7 +52,7 @@ class PublicationMigrationTests(unittest.TestCase):
             data = (ref / rel).read_bytes()
             write(self.source, rel, data)
             c["source"][rel] = canonical(rel, data)
-        (self.ports / "catalog.json").write_text(json.dumps(c))
+        (self.ports / "catalog.json").write_text(json.dumps(c), encoding="utf-8")
         legacy, _ = arrange({**templates(), **generated}, outputs, {}, set(), publication=False)
         for rel in snapshot(self.target).keys() - legacy.keys():
             (self.target / rel).unlink()
@@ -95,7 +95,7 @@ class PublicationMigrationTests(unittest.TestCase):
         state_path = state_path_for(self.target, self.output)
         old_state = {"target": str(self.target.resolve()), "layout": 4, "assets": {},
                      "managed": {rel: h for rel, h in snapshot(self.target).items() if kind(rel) != "wordpress"}}
-        state_path.write_text(json.dumps(old_state))
+        state_path.write_text(json.dumps(old_state), encoding="utf-8")
         s = self.checked()
         self.assertFalse(s.blockers, s.blockers)
         s.apply()

@@ -10,7 +10,7 @@ It maintains the WordPress port from reviewed Moodle inputs while preserving
 WordPress-specific development. It also builds and audits release ZIPs and
 supports controlled publication to the official WordPress.org SVN repository.
 
-Converter version **3.44.4** · WordPress reference **1.10.5** · layout **4**.
+Converter version **3.44.6** · WordPress reference **1.10.5** · layout **4**.
 
 This is not a universal Moodle-to-WordPress converter, a site migration tool,
 or a replacement for either plugin. New game modes, schema changes and
@@ -45,7 +45,9 @@ See [maintenance guide](docs/MAINTENANCE.md) for details.
   development plugin directory for normal synchronization.
 - The current WordPress plugin uses layout 4 (reference 1.10.5). The
   minimum declared runtime versions are WordPress 6.2 and PHP 8.1.
-- SVN CLI for release previews and maintainer publication.
+- SVN CLI for WordPress release previews and maintainer publication.
+- Git CLI for publishing this converter source repository; GitHub CLI (`gh`)
+  is optional for GitHub Actions status and native HTTPS authentication.
 - WordPress-develop, Composer, PHPUnit and a dedicated disposable database
   for the optional native WordPress release suite (Windows runner).
 
@@ -71,7 +73,12 @@ JSON paths. Example (replace these illustrative paths):
   "node": "node",
   "svn": null,
   "svn_username": null,
-  "svn_work_dir": null
+  "svn_work_dir": null,
+  "git": "git",
+  "gh": "gh",
+  "github_repo": "bdaloukas/moodle2wordpress-olg",
+  "github_branch": "main",
+  "github_work_dir": null
 }
 ```
 
@@ -121,7 +128,69 @@ All operations use `main.py`. Without an action, it performs a dry run.
 | `--wp-tests` | Run the guarded native WordPress release suites (Windows) |
 | `--svn-preview [ZIP]` | Build or inspect a package and prepare an SVN release plan without remote writes |
 | `--publish [ZIP]` | Publish an explicitly approved OLG release via SVN |
+| `--github-preview [ZIP]` | Compare complete converter source snapshot against the GitHub branch; no remote writes or tests run |
+| `--github-publish [ZIP]` | Test, review and publish one fast-forward converter commit after exact confirmation |
+| `--github-status` | Read the exact branch HEAD's converter Actions workflow and both OS jobs |
 | `--version` / `--help` | Show version and command options |
+
+## Publish the converter source on GitHub
+
+This is separate from releasing the WordPress plugin. The default destination
+is `bdaloukas/moodle2wordpress-olg`, branch `main`; it can be changed explicitly
+with `github_repo` and `github_branch` in the local config or command arguments.
+The remote repository and branch must already exist and accept your account's push.
+
+Install Git for Windows (or an equivalent Git CLI), configure your Git author
+identity, and authenticate using its credential manager. Alternatively, with
+GitHub CLI installed:
+
+```bat
+gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git --hostname github.com
+```
+
+No password or token is passed to the Python tool. The HTTPS URL is fixed to
+the selected GitHub repository; URL redirections to other destinations are
+rejected. Branch protection and review rules on GitHub are not bypassed.
+
+From the extracted new converter folder:
+
+```bat
+py -3.12 main.py --github-preview
+py -3.12 main.py --github-publish --github-message "Update converter to 3.44.6"
+py -3.12 main.py --github-status
+```
+
+Or publish a **complete converter source ZIP**, not an incremental patch or
+WordPress plugin ZIP:
+
+```bat
+py -3.12 main.py --github-preview "C:/Downloads/moodle2wordpress-olg_3.44.6.zip" --github-message "Update converter to 3.44.6"
+py -3.12 main.py --github-publish "C:/Downloads/moodle2wordpress-olg_3.44.6.zip" --github-message "Update converter to 3.44.6"
+```
+
+Review all additions, changes and deletions in `GITHUB-PLAN.txt`. To require
+the identical earlier preview, copy its full plan SHA-256 into
+`--github-plan SHA256` on the publish command (same ZIP and message).
+Absent tracked files in a complete snapshot are explicit deletions. A ZIP
+alone cannot prove it was built from the latest GitHub commit: review the plan
+carefully. If publishing from an actual local Git checkout, its HEAD must match
+the remote branch. The tool does not update that local checkout after pushing.
+
+Publishing tests the trusted private snapshot, verifies its bytes, creates
+one commit with the remote base as parent, requires the exact printed approval,
+checks the base again, pushes without force, and verifies the remote commit ID.
+Use only your own reviewed source; tests execute Python locally. Private files,
+unexpected ZIP members and obvious credential patterns are blocked, but this
+is not a general secret scanner. Local reports are written under
+`~/moodle2wordpress-olg-github-release/` unless `github_work_dir` is set.
+An ambiguous push is never retried automatically: check the repository first.
+`--github-status` requires `gh` and reports success only for a successful
+converter workflow at the current branch HEAD with both OS jobs successful;
+no run or running/incomplete coverage is not success.
+
+See [GitHub publishing guide](docs/GITHUB-PUBLISH.md) for the full safeguards
+and return codes.
 
 ## Tests and publication
 
@@ -130,6 +199,12 @@ Run the converter's local regression tests:
 ```bat
 py -3.12 -m unittest discover -s tests -v
 ```
+
+GitHub Actions runs the converter suite on Ubuntu and Windows; it installs
+both `svn` and `svnadmin` for the isolated local SVN repository test. No
+remote repository credentials are required by the regression suite. Two
+case-distinct filesystem cases intentionally skip on Windows. See
+[validation status](docs/VALIDATION.md) for what has actually been run.
 
 The optional integration tests use actual WordPress APIs and tables.
 Install the native test files from `wordpress-dev/tests/` into the

@@ -83,7 +83,7 @@ def audit_package(path: Path) -> dict:
                 for entry in info:
                     name = entry.filename
                     if entry.orig_filename != name or not name.startswith(PREFIX):
-                        blockers.append(f"Unexpected ZIP root or malformed path: {name!r}")
+                        blockers.append(f"Unexpected ZIP root or malformed path: {entry.orig_filename!r}")
                         continue
                     rel = name[len(PREFIX):]
                     if not rel and entry.is_dir():

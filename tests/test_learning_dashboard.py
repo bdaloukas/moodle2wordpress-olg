@@ -11,11 +11,11 @@ from olg.bridge_common import sha
 class LearningDashboardTests(unittest.TestCase):
     def setUp(self):
         self.root=PORTS/"files"
-        self.model=(self.root/"admin/includes/class-mmogame-admin-learning-dashboard.php").read_text()
-        self.view=(self.root/"admin/includes/class-mmogame-learning-dashboard-view.php").read_text()
-        self.route=(self.root/"admin/mmogame-admin-learning-dashboard.php").read_text()
-        self.attempts=(self.root/"admin/includes/class-mmogame-admin-learning-analytics.php").read_text()
-        self.events=(self.root/"admin/includes/class-mmogame-admin-event-analytics.php").read_text()
+        self.model=(self.root/"admin/includes/class-mmogame-admin-learning-dashboard.php").read_text(encoding="utf-8")
+        self.view=(self.root/"admin/includes/class-mmogame-learning-dashboard-view.php").read_text(encoding="utf-8")
+        self.route=(self.root/"admin/mmogame-admin-learning-dashboard.php").read_text(encoding="utf-8")
+        self.attempts=(self.root/"admin/includes/class-mmogame-admin-learning-analytics.php").read_text(encoding="utf-8")
+        self.events=(self.root/"admin/includes/class-mmogame-admin-event-analytics.php").read_text(encoding="utf-8")
 
     def test_same_producers_as_csv(self):
         self.assertIn("$this->learning_table($game,$period,$dataset,$counts,self::analytics_csv_sink($stream))",self.attempts)
@@ -47,17 +47,17 @@ class LearningDashboardTests(unittest.TestCase):
         self.assertIn("scope=\"col\"",self.view)
         self.assertIn("'mmogameid'=>$gameid,'numgame'=>$period",self.view)
         self.assertIn("'olg_analytics'=>$view",self.view)
-        page=(self.root/"admin/mmogame-admin-grades.php").read_text()
+        page=(self.root/"admin/mmogame-admin-grades.php").read_text(encoding="utf-8")
         self.assertIn("mmogame_render_learning_dashboard( $game, $period, $counts )",page)
         self.assertLess(page.index("current_user_can"),page.index("mmogame_render_learning_dashboard("))
-        css=(self.root/"css/admin-learning-dashboard.css").read_text()
+        css=(self.root/"css/admin-learning-dashboard.css").read_text(encoding="utf-8")
         self.assertIn("overflow-x: auto",css)
 
     def test_standalone_wordpress_view_helpers(self):
         # The PHP view test runs outside WordPress. Every directly called
         # WordPress presentation helper must have a stub; pagination needs
         # esc_attr__ even though the single-page rendering path does not.
-        test=(PORTS/"tests/learning-dashboard.test.php").read_text()
+        test=(PORTS/"tests/learning-dashboard.test.php").read_text(encoding="utf-8")
         calls=set(re.findall(r"(?<![\w:>])((?:esc_\w+|wp_nonce_field|wp_unslash|admin_url|add_query_arg|number_format_i18n|selected|current_user_can|__))\s*\(",self.view+"\n"+self.route))
         stubs=set(re.findall(r"\bfunction\s+(\w+)\s*\(",test))
         self.assertIn("esc_attr__",calls)
@@ -66,7 +66,7 @@ class LearningDashboardTests(unittest.TestCase):
         self.assertIn("escaped translated pagination label",test)
 
     def test_catalogue_and_version(self):
-        catalog=json.loads((PORTS/"catalog.json").read_text())
+        catalog=json.loads((PORTS/"catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog["wordpress_version"],"1.10.5")
         for rel in [
             "admin/includes/class-mmogame-admin-learning-dashboard.php",
@@ -78,4 +78,4 @@ class LearningDashboardTests(unittest.TestCase):
             self.assertFalse(official_has(rel))
         self.assertEqual(catalog["tests"]["tests/learning-dashboard.test.php"],
                          sha((PORTS/"tests/learning-dashboard.test.php").read_bytes()))
-        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );",(self.root/"octopus-learning-games.php").read_text())
+        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );",(self.root/"octopus-learning-games.php").read_text(encoding="utf-8"))

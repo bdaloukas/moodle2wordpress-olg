@@ -25,8 +25,8 @@ class ReportLocalizationTests(unittest.TestCase):
     def setUp(self):
         self.root = PORTS / "files"
         self.languages = self.root / "languages"
-        self.catalog = json.loads((PORTS / "catalog.json").read_text())
-        self.report_code = [(self.root / rel).read_text() for rel in REPORT_FILES]
+        self.catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
+        self.report_code = [(self.root / rel).read_text(encoding="utf-8") for rel in REPORT_FILES]
         self.po = singular_po((self.languages / "octopus-learning-games-el.po").read_text(encoding="utf-8-sig"))
         self.pot = singular_po((self.languages / "octopus-learning-games.pot").read_text(encoding="utf-8-sig"))
         with (self.languages / "octopus-learning-games-el.mo").open("rb") as f:
@@ -78,9 +78,9 @@ class ReportLocalizationTests(unittest.TestCase):
         labels = {}
         for code in (self.report_code[0], self.report_code[2]):
             labels.update(re.findall(r"'([a-z_]+)'\s*=>\s*__\('([^']+)','octopus-learning-games'\)", code))
-        report = (self.root / "admin/includes/class-mmogame-admin-research-reports.php").read_text()
+        report = (self.root / "admin/includes/class-mmogame-admin-research-reports.php").read_text(encoding="utf-8")
         raw = set(re.findall(r"^\s*'([a-z_]+)'\s*=>\s*\[", report, re.M))
-        dashboard = (self.root / "admin/includes/class-mmogame-admin-learning-dashboard.php").read_text()
+        dashboard = (self.root / "admin/includes/class-mmogame-admin-learning-dashboard.php").read_text(encoding="utf-8")
         view_list = re.search(r"public const VIEWS=\[(.*?)\];", dashboard, re.S).group(1)
         views = set(re.findall(r"'([a-z_]+)'", view_list))
         self.assertEqual(len(raw), 23)
@@ -111,12 +111,12 @@ class ReportLocalizationTests(unittest.TestCase):
         self.assertNotIn("$_POST['olg_analytics_page']", export)
 
     def test_catalogue_and_locale_registration(self):
-        plugin = (self.root / "octopus-learning-games.php").read_text()
+        plugin = (self.root / "octopus-learning-games.php").read_text(encoding="utf-8")
         self.assertIn("add_action( 'init', 'mmogame_load_plugin_textdomain', 0 );", plugin)
         self.assertIn("load_plugin_textdomain( 'octopus-learning-games', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' )", plugin)
         self.assertEqual(self.catalog["wordpress_version"], "1.10.5")
         self.assertIn("Requires PHP: 8.1", plugin)
-        self.assertIn("Requires PHP: 8.1", (self.root / "readme.txt").read_text())
+        self.assertIn("Requires PHP: 8.1", (self.root / "readme.txt").read_text(encoding="utf-8"))
         for rel in (
             "languages/octopus-learning-games-el.po",
             "languages/octopus-learning-games-el.mo",

@@ -25,7 +25,7 @@ class WordPressUpgradeSuiteTests(unittest.TestCase):
                     r"function olg_legacy_\1(", source,
                 )
                 self.assertEqual(count, 1)
-                self.assertEqual((UPGRADE / "fixtures" / fixture).read_text(), expected)
+                self.assertEqual((UPGRADE / "fixtures" / fixture).read_text(encoding="utf-8"), expected)
 
     def test_every_legacy_table_has_a_seed_and_valid_column_names(self):
         schema = {}
@@ -33,7 +33,7 @@ class WordPressUpgradeSuiteTests(unittest.TestCase):
         for file in (UPGRADE / "fixtures").glob("legacy-*.php"):
             for name, body in re.findall(
                 r"CREATE TABLE '\s*\.\s*\$table_(mmogame\w*)\s*\.\s*' \(\s*(.*?)\) ' \.",
-                file.read_text(), re.S,
+                file.read_text(encoding="utf-8"), re.S,
             ):
                 required[name] = {
                     line.strip().split()[0] for line in body.splitlines()
@@ -44,7 +44,7 @@ class WordPressUpgradeSuiteTests(unittest.TestCase):
                     for m in re.finditer(r"^\s*(\w+)\s+(bigint|varchar|longtext|double)\b", body, re.M | re.I)
                 }
         self.assertEqual(len(schema), 16)
-        suite = (UPGRADE / "cases/SchemaUpgradeTest.php").read_text()
+        suite = (UPGRADE / "cases/SchemaUpgradeTest.php").read_text(encoding="utf-8")
         seeds = re.findall(r"\$this->insert\( '([^']+)', array\((.*?)\) \);", suite, re.S)
         self.assertEqual({name for name, _ in seeds}, set(schema))
         for name, body in seeds:
@@ -55,12 +55,12 @@ class WordPressUpgradeSuiteTests(unittest.TestCase):
                 self.assertIn("'id'=>", body)
 
     def test_native_callbacks_are_in_historical_order(self):
-        suite = (UPGRADE / "cases/SchemaUpgradeTest.php").read_text()
+        suite = (UPGRADE / "cases/SchemaUpgradeTest.php").read_text(encoding="utf-8")
         body = re.search(r"private const STEPS = array\((.*?)\);", suite, re.S).group(1)
         modules = re.findall(r"'(\w+)'", body)
         self.assertEqual(len(modules), 12)
         installer = "\n".join(
-            p.read_text() for p in (ROOT / "ports/files").rglob("*.php")
+            p.read_text(encoding="utf-8") for p in (ROOT / "ports/files").rglob("*.php")
             if p.parent.name == "db"
         )
         for priority, module in enumerate(modules, 1):
@@ -74,11 +74,11 @@ class WordPressUpgradeSuiteTests(unittest.TestCase):
         self.assertEqual(normal.find(".//directory").text, "cases")
         self.assertEqual(upgrade.find(".//directory").text, "cases")
         self.assertEqual(upgrade.attrib["bootstrap"], "bootstrap.php")
-        bootstrap = (UPGRADE / "bootstrap.php").read_text()
+        bootstrap = (UPGRADE / "bootstrap.php").read_text(encoding="utf-8")
         self.assertLess(bootstrap.index("OLG_RUN_WP_UPGRADE_TESTS"), bootstrap.index("require_once"))
-        runner = (UPGRADE / "run-upgrade-tests.cmd").read_text()
+        runner = (UPGRADE / "run-upgrade-tests.cmd").read_text(encoding="utf-8")
         self.assertIn('if not "%OLG_RUN_WP_UPGRADE_TESTS%"=="1"', runner)
-        suite = (UPGRADE / "cases/SchemaUpgradeTest.php").read_text()
+        suite = (UPGRADE / "cases/SchemaUpgradeTest.php").read_text(encoding="utf-8")
         self.assertIn("extends PHPUnit\\Framework\\TestCase", suite)
         self.assertNotIn("extends WP_UnitTestCase", suite)
         self.assertIn("private const PREFIX = 'olgtest_upgrade_'", suite)

@@ -46,7 +46,7 @@ def make_layout(source, target, ports, *, extra=None, outputs=None, assets=None)
             catalog["assets"][rel]=sha(old)
         if new is not None:
             write(source,rel,new)
-    (ports/"catalog.json").write_text(json.dumps(catalog))
+    (ports/"catalog.json").write_text(json.dumps(catalog), encoding="utf-8")
     return catalog
 
 

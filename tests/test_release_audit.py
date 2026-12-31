@@ -41,7 +41,15 @@ class ReleaseAuditTests(unittest.TestCase):
             for name, value in self.files.items():
                 archive.writestr(PREFIX + name, value)
             for name, value in extra:
-                archive.writestr(name, value)
+                if isinstance(name, str):
+                    # ZipInfo's constructor normalizes host separators on
+                    # Windows. Preserve the deliberately malformed on-disk
+                    # spelling so the audit really sees the attack fixture.
+                    entry = zipfile.ZipInfo(name)
+                    entry.filename = name
+                    archive.writestr(entry, value)
+                else:
+                    archive.writestr(name, value)
         return audit_package(self.path)
 
     def test_valid_metadata_and_ownership(self):
@@ -87,6 +95,15 @@ class ReleaseAuditTests(unittest.TestCase):
                 self.assertTrue(self.make([(PREFIX + name, b"x")])["blockers"])
         self.assertTrue(self.make([("other/plugin.php", b"x")])["blockers"])
 
+    def test_backslash_is_preserved_in_fixture_and_rejected(self):
+        raw = PREFIX + "a\\escape.php"
+        result = self.make([(raw, b"x")])
+        with zipfile.ZipFile(self.path) as archive:
+            self.assertIn(raw, [member.orig_filename for member in archive.infolist()])
+        self.assertTrue(result["blockers"])
+        self.assertTrue(any("ZIP path" in message or "malformed path" in message
+                            for message in result["blockers"]))
+
     def test_case_collisions_and_duplicates(self):
         self.assertTrue(self.make([(PREFIX + "GENERATED/another.js", b"x")])["blockers"])
         self.assertTrue(self.make([(PREFIX + "readme.txt/another", b"x")])["blockers"])
@@ -117,18 +134,18 @@ class ReleaseAuditTests(unittest.TestCase):
 
 class ReleaseMatrixTests(unittest.TestCase):
     def test_native_matrix_matches_converter(self):
-        reference = json.loads((ROOT / "ports/tests/mode-matrix.json").read_text())
-        local = json.loads((NATIVE / "cases/release/mode-matrix.json").read_text())
+        reference = json.loads((ROOT / "ports/tests/mode-matrix.json").read_text(encoding="utf-8"))
+        local = json.loads((NATIVE / "cases/release/mode-matrix.json").read_text(encoding="utf-8"))
         self.assertEqual(reference, local)
         self.assertEqual(sum(map(len, local.values())), 61)
         self.assertEqual(sum(len(m) for t, m in local.items() if t != "quiz"), 55)
         self.assertEqual(len(local["quiz"]), 6)
-        suite = (NATIVE / "cases/release/AllModesSmokeTest.php").read_text()
+        suite = (NATIVE / "cases/release/AllModesSmokeTest.php").read_text(encoding="utf-8")
         self.assertIn("@dataProvider non_quiz_modes", suite)
         self.assertIn("extends OLG_StationTestCase", suite)
 
     def test_release_runner_is_explicit_and_unfiltered(self):
-        runner = (NATIVE / "run-release-tests.cmd").read_text()
+        runner = (NATIVE / "run-release-tests.cmd").read_text(encoding="utf-8")
         self.assertIn('if not "%OLG_RUN_WP_TESTS%"=="1"', runner)
         self.assertIn('if not "%OLG_RUN_WP_UPGRADE_TESTS%"=="1"', runner)
         self.assertIn('if not "%~1"==""', runner)

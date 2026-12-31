@@ -64,7 +64,7 @@ EXPECTED = {
 
 class NativeSnapshotTests(unittest.TestCase):
     def test_native_snapshot_matches_full_reviewed_layout(self):
-        catalog = json.loads((PORTS / "catalog.json").read_text())
+        catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
         raw = {rel: (PORTS / "files" / rel).read_bytes()
                for rel in catalog["files"]}
         # Crossword's reviewed grid template has no separate raw snapshot.

@@ -77,7 +77,7 @@ class PwnEscapingMigrationTests(unittest.TestCase):
             data = (ref / rel).read_bytes()
             write(self.source, rel, data)
             c["source"][rel] = canonical(rel, data)
-        (self.ports / "catalog.json").write_text(json.dumps(c))
+        (self.ports / "catalog.json").write_text(json.dumps(c), encoding="utf-8")
         new = (self.target / PWN_GENERATED).read_bytes()
         old = new.replace(NEW, OLD)
         self.assertEqual(canonical(PWN_GENERATED, old), REVIEWED_PREVIOUS_GENERATED[PWN_GENERATED])

@@ -33,7 +33,7 @@ from .release_policy import ARTWORK_RENAMES, REVIEWED_PREVIOUS_GENERATED, REVIEW
 
 from .list_compat import HELPER_PATH, GENERATED_CALL_COUNTS, NATIVE_CALL_COUNTS, OLD_CALL
 
-VERSION = "3.44.4"
+VERSION = "3.44.6"
 PORTS = Path(__file__).resolve().parent.parent / "ports"
 TEXT = {".php", ".js", ".css", ".svg", ".txt", ".json", ".po", ".pot", ".xml", ".md"}
 

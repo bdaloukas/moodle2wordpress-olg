@@ -21,13 +21,13 @@ ADMIN = "admin/includes/"
 class QuestionListTests(unittest.TestCase):
     def setUp(self):
         self.root = PORTS / "files"
-        self.catalog = json.loads((PORTS / "catalog.json").read_text())
-        self.helper = (self.root / (ADMIN + "class-mmogame-admin-question-list.php")).read_text()
-        self.pages = (self.root / (ADMIN + "class-mmogame-admin-question-bank-pages-controller.php")).read_text()
-        self.tables = (self.root / (ADMIN + "class-mmogame-admin-question-bank-tables-controller.php")).read_text()
-        self.base = (self.root / (ADMIN + "class-mmogame-admin-question-bank-base-controller.php")).read_text()
-        self.repository = (self.root / (ADMIN + "class-mmogame-admin-question-bank-repository-controller.php")).read_text()
-        self.actions = (self.root / (ADMIN + "class-mmogame-admin-question-bank-actions-controller.php")).read_text()
+        self.catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
+        self.helper = (self.root / (ADMIN + "class-mmogame-admin-question-list.php")).read_text(encoding="utf-8")
+        self.pages = (self.root / (ADMIN + "class-mmogame-admin-question-bank-pages-controller.php")).read_text(encoding="utf-8")
+        self.tables = (self.root / (ADMIN + "class-mmogame-admin-question-bank-tables-controller.php")).read_text(encoding="utf-8")
+        self.base = (self.root / (ADMIN + "class-mmogame-admin-question-bank-base-controller.php")).read_text(encoding="utf-8")
+        self.repository = (self.root / (ADMIN + "class-mmogame-admin-question-bank-repository-controller.php")).read_text(encoding="utf-8")
+        self.actions = (self.root / (ADMIN + "class-mmogame-admin-question-bank-actions-controller.php")).read_text(encoding="utf-8")
 
     def test_validation_precedes_query_and_paging_is_bounded(self):
         section = self.pages.split("public function render_questions_page()", 1)[1]
@@ -114,10 +114,10 @@ class QuestionListTests(unittest.TestCase):
         for code in (self.helper, self.pages.split("public function render_questions_page()", 1)[1],
                      self.tables.split("protected function render_question_list_navigation(", 1)[1],
                      self.actions.split("public function save_question_from_request()", 1)[1],
-                     (self.root / (ADMIN + "class-mmogame-admin-question-editor.php")).read_text()):
+                     (self.root / (ADMIN + "class-mmogame-admin-question-editor.php")).read_text(encoding="utf-8")):
             keys.update(m.group(1).replace("\\'", "'") for m in TRANSLATION_CALL.finditer(code))
-        po = singular_po((self.root / "languages/octopus-learning-games-el.po").read_text())
-        pot = singular_po((self.root / "languages/octopus-learning-games.pot").read_text())
+        po = singular_po((self.root / "languages/octopus-learning-games-el.po").read_text(encoding="utf-8"))
+        pot = singular_po((self.root / "languages/octopus-learning-games.pot").read_text(encoding="utf-8"))
         with (self.root / "languages/octopus-learning-games-el.mo").open("rb") as f:
             mo = gettext.GNUTranslations(f)
         self.assertGreaterEqual(len(keys), 64)
@@ -136,4 +136,4 @@ class QuestionListTests(unittest.TestCase):
         name = "tests/question-list.test.php"
         self.assertEqual(sha((PORTS / name).read_bytes()), self.catalog["tests"][name])
         self.assertIn("classes/local/database/class-mmogame-database-wordpress.php", self.catalog["guards"])
-        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );", (self.root / "octopus-learning-games.php").read_text())
+        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );", (self.root / "octopus-learning-games.php").read_text(encoding="utf-8"))

@@ -7,7 +7,7 @@ class TestQuizCollaborationPort(unittest.TestCase):
     def test_exact_generated_sources(self):
         for rel,data in generate(self.source).items(): self.assertEqual(data,(PORTS/'files'/rel).read_bytes(),rel)
     def test_fingerprints(self):
-        c=json.loads((PORTS/'catalog.json').read_text())
+        c=json.loads((PORTS/'catalog.json').read_text(encoding="utf-8"))
         for rel in SOURCES: self.assertEqual(canonical(rel,self.source(rel)),c['source'][rel],rel)
     def test_all_modes(self):
         self.assertEqual(set(SUPPORTED['quiz']),{'alone','aduel','split','arguegraph','majority','unanimity'})

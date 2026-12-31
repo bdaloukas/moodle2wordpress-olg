@@ -115,3 +115,10 @@ The official SVN target is fixed to Octopus Learning Games. The optional
 config values `svn`, `svn_username` and `svn_work_dir` default to
 autodetection, interactive username and a separate local release directory.
 No password config field is accepted. Do not publish from CI.
+
+## GitHub source repository maintenance
+
+The converter source itself can be previewed, tested and published using
+`main.py --github-preview [ZIP]`, `--github-publish [ZIP]` and
+`--github-status`. This is independent of the installed WordPress plugin
+and its SVN release gate. Follow [GitHub publishing](GITHUB-PUBLISH.md).

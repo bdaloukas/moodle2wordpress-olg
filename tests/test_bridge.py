@@ -28,7 +28,7 @@ class TestPaths(unittest.TestCase):
     def test_paths(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)
-            self.assertEqual(safe_path(path, "a/b.js"), path / "a/b.js")
+            self.assertEqual(safe_path(path, "a/b.js"), path.resolve() / "a/b.js")
             for bad in ("../x", "a/../x", "/tmp/x", "a\\b", "C:x", "a//b", "CON.txt", "a."):
                 with self.subTest(bad=bad), self.assertRaises(ValueError):
                     safe_path(path, bad)
@@ -70,7 +70,7 @@ class TestDatabase(unittest.TestCase):
     def test_xml_filter_and_report(self):
         with tempfile.TemporaryDirectory() as temp:
             p = Path(temp) / "install.xml"
-            p.write_text(XML)
+            p.write_text(XML, encoding="utf-8")
             tables, warnings = parse_xml_tables(p)
             self.assertEqual(len(tables), 1)
             self.assertFalse(any("course" in x for x in tables[0]["fields"]))
@@ -131,11 +131,11 @@ define(['mmogametype_quiz/mmogametypequiz'], function(MmoGameTypeQuiz) {
 });"""
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "mmogametypequizalone.js"
-            path.write_text(js)
+            path.write_text(js, encoding="utf-8")
             result = convert_file(path)
             self.assertTrue(result["define_converted"])
-            self.assertIn("Copyright: keep", path.read_text())
-            self.assertIn("window.wp", path.read_text())
+            self.assertIn("Copyright: keep", path.read_text(encoding="utf-8"))
+            self.assertIn("window.wp", path.read_text(encoding="utf-8"))
             subprocess.run(["node", "--check", str(path)], check=True)
             subprocess.run(["node", "-e", """
 const vm=require('vm'), fs=require('fs'), assert=require('assert');
@@ -149,10 +149,10 @@ assert.strictEqual(Object.getPrototypeOf(window.MMOGAME.quiz.MmoGame_Quiz_Alone.
         with tempfile.TemporaryDirectory() as temp:
             source, target = Path(temp)/"source", Path(temp)/"target"
             (source/"lang/en").mkdir(parents=True)
-            (source/"lang/en/mmogame.php").write_text("<?php\n$string['js_a']='New source';\n$string['js_b']='Added';")
+            (source/"lang/en/mmogame.php").write_text("<?php\n$string['js_a']='New source';\n$string['js_b']='Added';", encoding="utf-8")
             (target/"languages").mkdir(parents=True)
             existing = 'msgid "js_a"\nmsgstr "Custom"\n'
-            (target/"languages/octopus-learning-games-en_US.po").write_text(existing)
+            (target/"languages/octopus-learning-games-en_US.po").write_text(existing, encoding="utf-8")
             js={"js/mmogame.js":"wp.i18n.__('js_a', 'octopus-learning-games');\nwp.i18n.__('js_b', 'octopus-learning-games');"}
             output={r:v for r,v,_ in proposals(source,target,js)}
             self.assertTrue(output["languages/octopus-learning-games-en_US.po"].startswith(existing))

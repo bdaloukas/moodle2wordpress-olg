@@ -41,7 +41,7 @@ class OwnershipRules(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=extract_baseline(BASELINE,Path(d))
             self.assertEqual(len(snapshot(root)),177)
-            self.assertIn("Version: 1.0.3",(root/"octopus-learning-games.php").read_text())
+            self.assertIn("Version: 1.0.3",(root/"octopus-learning-games.php").read_text(encoding="utf-8"))
             self.assertTrue((root/"licenses/assets.txt").is_file())
             self.assertEqual(sha(BASELINE.read_bytes()),BASELINE_HASH)
 
@@ -62,7 +62,7 @@ class OwnershipIntegration(unittest.TestCase):
                       assets={self.asset:(svg("old"),svg("new"))})
         write(self.source,self.engine,raw)
         c["source"][self.engine]=canonical(self.engine,raw)
-        (self.ports/"catalog.json").write_text(json.dumps(c))
+        (self.ports/"catalog.json").write_text(json.dumps(c), encoding="utf-8")
         port=Port("Engine",frozenset({self.engine}),lambda read:{self.engine:read(self.engine)},"generated engine")
         p=patch("olg.source_sync.PORTS_REGISTRY",(port,));p.start();self.addCleanup(p.stop)
 
@@ -186,7 +186,7 @@ class OwnershipIntegration(unittest.TestCase):
 
     def test_packaging_refuses_potential_local_secrets(self):
         self.install()
-        (self.target/".env").write_text("EXAMPLE=local")
+        (self.target/".env").write_text("EXAMPLE=local", encoding="utf-8")
         s=self.checked()
         with self.assertRaisesRegex(ValueError,"Local-only"):
             _package_checked(s,s.report())

@@ -9,8 +9,8 @@ from olg.bridge_common import sha
 class LearningAnalyticsTests(unittest.TestCase):
     def setUp(self):
         self.root = PORTS / "files"
-        self.analytics = (self.root / "admin/includes/class-mmogame-admin-learning-analytics.php").read_text()
-        self.report = (self.root / "admin/includes/class-mmogame-admin-research-reports.php").read_text()
+        self.analytics = (self.root / "admin/includes/class-mmogame-admin-learning-analytics.php").read_text(encoding="utf-8")
+        self.report = (self.root / "admin/includes/class-mmogame-admin-research-reports.php").read_text(encoding="utf-8")
 
     def test_source_columns(self):
         sources = re.findall(r"'(quiz|hangman|anagram)'\s*=>\['(_[a-z_]+)','([^']+)'\]", self.analytics)
@@ -21,11 +21,11 @@ class LearningAnalyticsTests(unittest.TestCase):
             if source == "quiz":
                 self.assertEqual(columns, set(quiz_columns))
             else:
-                install = (self.root / f"type/{source}/db/install.php").read_text()
+                install = (self.root / f"type/{source}/db/install.php").read_text(encoding="utf-8")
                 self.assertTrue(all(re.search(rf"^\s*{column}\s+(?:bigint|varchar|longtext)", install, re.M | re.I) for column in columns))
             self.assertTrue({"id", "auserid", "queryid", "timeanswer"} <= columns)
             self.assertFalse({"guid", "attemptkey", "sessionkey", "device", "nickname"} & columns)
-            self.assertIn(f"'{suffix}'", (self.root / "classes/local/wordgame/class-mmogame-wordgame-store.php").read_text())
+            self.assertIn(f"'{suffix}'", (self.root / "classes/local/wordgame/class-mmogame-wordgame-store.php").read_text(encoding="utf-8"))
         self.assertIn("WHERE mmogameid=%d AND numgame=%d", self.analytics)
         self.assertIn("(auserid,queryid,timeanswer,id)>(%d,%d,%d,%d)", self.analytics)
         self.assertIn("ORDER BY auserid,queryid,timeanswer,id LIMIT 500", self.analytics)
@@ -38,7 +38,7 @@ class LearningAnalyticsTests(unittest.TestCase):
         self.assertIn("self::DATASETS", self.report)
         for key in ["learning_player_items", "learning_players", "learning_items", "learning_audit"]:
             self.assertIn(f"'{key}'", self.analytics)
-        page = (self.root / "admin/mmogame-admin-grades.php").read_text()
+        page = (self.root / "admin/mmogame-admin-grades.php").read_text(encoding="utf-8")
         handler = page.split("function mmogame_export_research_from_request()", 1)[1]
         self.assertLess(handler.index("current_user_can"), handler.index("check_admin_referer"))
         self.assertLess(handler.index("check_admin_referer"), handler.index("$store->locked"))
@@ -46,7 +46,7 @@ class LearningAnalyticsTests(unittest.TestCase):
         self.assertLess(handler.index("research_csv"), handler.index("header("))
 
     def test_known_signal_not_inferred(self):
-        rules = (self.root / "type/hangman/classes/class-mmogame-hangman-rules.php").read_text()
+        rules = (self.root / "type/hangman/classes/class-mmogame-hangman-rules.php").read_text(encoding="utf-8")
         self.assertIn("public const LIMIT = 6;", rules)
         self.assertIn("$errors < 6", self.analytics)
         self.assertIn("($tools & 2)", self.analytics)
@@ -56,7 +56,7 @@ class LearningAnalyticsTests(unittest.TestCase):
         self.assertIn("$source_rows!==$expected", self.analytics)
 
     def test_catalogue(self):
-        catalog = json.loads((PORTS / "catalog.json").read_text())
+        catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
         name = "tests/learning-analytics.test.php"
         self.assertEqual(catalog["tests"][name], sha((PORTS / name).read_bytes()))
         self.assertIn("admin/includes/class-mmogame-admin-learning-analytics.php", catalog["files"])

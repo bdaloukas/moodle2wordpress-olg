@@ -122,6 +122,6 @@ class LanguageLayoutTests(unittest.TestCase):
             require_layout(root)
             self.assertEqual(kind(self.el),"wordpress")
             self.assertEqual(kind("generated/"+self.el),"generated")
-            (root/LEGACY_REGISTRY).write_text('{"schema":3,"exceptions":{}}')
+            (root/LEGACY_REGISTRY).write_text('{"schema":3,"exceptions":{}}', encoding="utf-8")
             with self.assertRaises(ValueError):
                 require_layout(root)

@@ -11,7 +11,7 @@ from layout_fixture import make_layout, svg, write
 
 class SharedLayout(unittest.TestCase):
     def setUp(self):
-        tmp=TemporaryDirectory();self.addCleanup(tmp.cleanup);root=Path(tmp.name)
+        tmp=TemporaryDirectory();self.addCleanup(tmp.cleanup);root=Path(tmp.name).resolve()
         self.source,self.target,self.output,self.ports=[root/x for x in ('moodle','wp','out','ports')]
         self.rel='assets/avatars/animals/test.svg'
         self.svg=svg("asset")

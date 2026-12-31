@@ -25,12 +25,15 @@ LEGACY_SCHEMA = "olg-sync-backup-1"
 
 
 def state_path_for(target: Path, output: Path) -> Path:
-    return safe_path(output, "state-" + sha(str(target).encode())[:16] + ".json")
+    # Sync has always used the resolved installation path for its state key.
+    # Resolve callers' aliases too (notably Windows' 8.3 temporary paths).
+    return safe_path(output, "state-" + sha(str(target.resolve()).encode())[:16] + ".json")
 
 
 def _sidecar(target: Path, extension: str) -> Path:
     # On Windows, alternate case spellings must share the same lock.
-    key = sha(os.path.normcase(str(target.resolve())).encode())[:24]
+    target = target.resolve()
+    key = sha(os.path.normcase(str(target)).encode())[:24]
     return safe_path(target.parent, f".olg-sync-{key}.{extension}")
 
 
@@ -67,12 +70,15 @@ def _clean_work(target: Path) -> None:
 
 
 def pending_backup(target: Path) -> Path | None:
+    target = target.resolve()
     path = pending_path(target)
     if digest(path) is None:
         return None
     try:
         data = json.loads(path.read_bytes())
-        if data.get("schema") != SCHEMA or Path(data.get("target", "")).resolve() != target:
+        raw_target = data.get("target")
+        if (data.get("schema") != SCHEMA or not isinstance(raw_target, str)
+                or not Path(raw_target).is_absolute() or Path(raw_target).resolve() != target):
             raise ValueError("Unexpected pending marker")
         raw = data["backup"]
         if not isinstance(raw, str) or not Path(raw).is_absolute():
@@ -125,11 +131,11 @@ def _assert_no_pending(target: Path) -> None:
 
 
 def _mark_pending(target: Path, backup: Path) -> None:
-    write_json(pending_path(target), {"schema": SCHEMA, "target": str(target), "backup": str(backup)})
+    write_json(pending_path(target), {"schema": SCHEMA, "target": str(target.resolve()), "backup": str(backup.resolve())})
 
 
 def _clear_pending(target: Path, backup: Path) -> None:
-    if pending_backup(target) != backup:
+    if pending_backup(target) != backup.resolve():
         raise RuntimeError("Pending marker changed; do not remove it manually")
     pending_path(target).unlink()
 

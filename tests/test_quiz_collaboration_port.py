@@ -11,9 +11,11 @@ class TestQuizCollaborationPort(unittest.TestCase):
         for rel in SOURCES: self.assertEqual(canonical(rel,self.source(rel)),c['source'][rel],rel)
     def test_all_modes(self):
         self.assertEqual(set(SUPPORTED['quiz']),{'alone','aduel','split','arguegraph','majority','unanimity'})
-    def test_development_guard_change_requires_review(self):
+    def test_production_registry_change_requires_review(self):
         with self.assertRaises(ValueError):
-            generate(lambda rel:self.source(rel).replace(b"defined('MMOGAME_COLLABORATION_DEV') && MMOGAME_COLLABORATION_DEV",b'true') if rel==PROVIDER else self.source(rel))
+            generate(lambda rel:self.source(rel).replace(b'singlechoiceonly: true',b'singlechoiceonly: false') if rel==PROVIDER else self.source(rel))
+        with self.assertRaises(ValueError):
+            generate(lambda rel:self.source(rel)+b"\nif (defined('MMOGAME_COLLABORATION_" b"DEV')) {}" if rel==PROVIDER else self.source(rel))
     def test_matching_drift_produces_draft(self):
         rel=MODE+'mmogame_arguegraph_roster.php'
         result=generate(lambda r:self.source(r).replace(b'MAX_STATIONS = 100',b'MAX_STATIONS = 99') if r==rel else self.source(r))

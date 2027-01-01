@@ -1,25 +1,23 @@
-# Quiz collaboration — experimental modes
+# Quiz collaboration — classroom modes
 
-The reference Moodle release 2026122706 already implements ArgueGraph, Majority
-and Unanimity behind an experimental development guard. OLG follows
-that policy. The converter reads the live Moodle tree and generates the pure
-rules, matching, roster, question snapshots, adaptive model helpers, phase-2
-discussion and scoring; the WordPress integration is a reviewed adapter.
+Moodle mmoGame 2027010101 exposes ArgueGraph, Majority and Unanimity without
+development switches. OLG 1.11.0 follows the production registry, but uses its
+own WordPress shortcode admission, teacher controls and per-period storage.
+The converter generates pure rules, matching, roster, snapshots, adaptive
+selection and scoring; the WordPress integration remains a reviewed adapter.
 
-## Local WAMP test
+## Staging setup (WAMP or HTTPS)
 
-1. Back up files AND the WordPress database. Run **main.py --apply** on the isolated layout-4 development tree; it
-   checks before applying. Verify the current schema (1.0.22 for reference 1.10.5).
-2. On an isolated test installation only, add the following line in
-   wp-config.php before its final stop-editing comment:
-   
-   ```php
-   define('MMOGAME_QUIZ_COLLABORATION_DEV', true);
-   ```
-   
-   This is a WordPress runtime opt-in, not another conversion program.
-   Do not enable on a public production installation. Remove the constant
-   to disable experimental modes without deleting their saved data.
+1. Back up files AND the WordPress database; finish active games. Build the
+   1.11.0 reference using `main.py --build` or review/merge the native update,
+   then run `main.py --apply`. Visit WordPress administration to complete
+   database schema 1.0.23. The modes become available without any developer
+   configuration when the collaboration and rate schemas are ready.
+2. Use HTTPS on a public installation. HTTP is allowed only when the actual
+   socket peer and configured home and REST URLs are loopback. Do not treat
+   client-provided proxy headers as proof of HTTPS or peer identity; a trusted
+   hosting proxy must configure WordPress/server HTTPS correctly. Do not cache
+   shortcode pages containing expiring launch tokens.
 3. In the OLG question bank, choose a category containing text-only
    multiple-choice questions with 2–9 options and exactly one full-credit
    answer (all other options have no positive fractional credit).
@@ -94,13 +92,11 @@ discussion and scoring; the WordPress integration is a reviewed adapter.
   admission requires the shortcode session, current period and a classroom
   code; subsequent operations are bound to a locally generated secret.
   Station numbers are pseudonyms, not WordPress profiles.
-- The join code is meant for a supervised classroom, not public internet
-  authentication. Polling, transaction behavior and load limits still need
-  multi-device MySQL and browser testing.
+- The 12-character random join code authorizes enrollment in a supervised classroom, not teacher administration. Requests use the existing launch and station credentials. Dedicated keyed-hash counters enforce aggregate, peer, game and station quotas, return HTTP 429 with Retry-After, and fail closed on storage errors. Expired rows are removed during subsequent traffic; no raw IP or station token is stored in this table. Real multi-device MySQL and browser/load testing is still required.
 - Results are deliberately separate from legacy Quiz grades. The teacher
   can view preserved periods and export pseudonymous CSV from terminal
   sessions; this is a WordPress report, not a byte-compatible Moodle archive.
   Do not assume that Moodle profile links or archive import are supported.
 - The validated native suite covers API and persistence scenarios, not every
   hardware or live classroom configuration. See [VALIDATION.md](VALIDATION.md).
-  The modes remain experimental; keep the opt-in disabled in production.
+  Do not publish this candidate until native integration, Plugin Check, HTTPS staging and concurrent-device acceptance tests pass.

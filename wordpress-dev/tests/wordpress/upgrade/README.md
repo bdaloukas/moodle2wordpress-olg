@@ -1,6 +1,6 @@
 # Historical WordPress schema-upgrade integration tests
 
-Reference runtime 1.10.5, current database version 1.0.22.
+Candidate runtime 1.11.0, database version 1.0.23.
 
 These four tests complement the 171 ordinary transaction-based scenarios.
 They start with the actual sixteen historical custom tables from the

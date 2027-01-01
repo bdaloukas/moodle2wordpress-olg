@@ -51,6 +51,6 @@ class AdminHistoryTests(unittest.TestCase):
     def test_catalogue_and_version(self):
         name = "tests/admin-history.test.php"
         self.assertEqual(self.catalog["tests"][name], sha((PORTS / name).read_bytes()))
-        self.assertEqual(self.catalog["wordpress_version"], "1.10.5")
+        self.assertEqual(self.catalog["wordpress_version"], "1.11.0")
         self.assertIn("admin/mmogame-admin-grades.php", self.catalog["files"])
         self.assertNotIn("admin/mmogame-admin-grades.php", self.catalog["guards"])

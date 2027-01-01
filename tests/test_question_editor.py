@@ -81,11 +81,11 @@ class EditorTests(unittest.TestCase):
                 self.assertRegex(po[key],r"[Α-Ωα-ωάέήίόύώ]")
                 self.assertEqual(mo.gettext(key),po[key])
         catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
-        self.assertEqual(catalog["wordpress_version"],"1.10.5")
+        self.assertEqual(catalog["wordpress_version"],"1.11.0")
         for suffix in ("editor.php","editor-store.php"):
             rel=ADMIN + "class-mmogame-admin-question-" + suffix
             self.assertEqual(catalog["files"][rel]["sha256"],sha((self.root/rel).read_bytes()))
             self.assertFalse(official_has(rel))
         rel="tests/question-editor.test.php"
         self.assertEqual(catalog["tests"][rel],sha((PORTS/rel).read_bytes()))
-        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );",(self.root/"octopus-learning-games.php").read_text(encoding="utf-8"))
+        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.23' );",(self.root/"octopus-learning-games.php").read_text(encoding="utf-8"))

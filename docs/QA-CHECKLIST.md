@@ -149,13 +149,13 @@ only verifies constructor routing, launch/close, session binding and filtering.
 
 - [ ] ADuel — two profiles, asynchronous opponent, feedback, repeat behavior.
 - [ ] Alone — one correct and incorrect MCQ, specific feedback, score.
-- [ ] ArgueGraph — isolated test opt-in, two or more stations, independent
+- [ ] ArgueGraph — two or more stations, independent
   first phase, maximum disagreement assignment, right relocation, bilateral
   ballots, additional practice feedback/retry, terminal report and period restart.
-- [ ] Majority — isolated test opt-in, 2–4 learners; first ballots immutable,
+- [ ] Majority — 2–4 learners; first ballots immutable,
   no grading before all votes, strict majority, unresolved teacher close.
 - [ ] Split — two seats, independent requests, feedback and stale replies.
-- [ ] Unanimity — isolated test opt-in; disagreement, re-vote, full agreement,
+- [ ] Unanimity — disagreement, re-vote, full agreement,
   no invented score for an unresolved round.
 
 For the three additional Quiz modes, use [QUIZ-COLLABORATION.md](QUIZ-COLLABORATION.md). Confirm the
@@ -200,3 +200,11 @@ and language; number of seats; traceable reproduction steps; expected and actual
 result; browser console/network response excluding credentials; relevant server
 log excluding personal data; and whether refresh or a new period changes the
 behavior. Do not share real student identifiers, session secrets or join codes.
+
+## Collaborative Quiz security (1.11.0)
+
+- [ ] Direct public HTTPS and loopback WAMP work; public HTTP and spoofed forwarding headers fail.
+- [ ] Schema 1.0.22 upgrades additively to 1.0.23; existing periods and CSV remain unchanged.
+- [ ] Storage failure fails closed; 429 and Retry-After back off; ordinary shared-NAT use remains available.
+- [ ] Mis-scoped credentials, stale sessions and unauthorized administrative commands are rejected.
+- [ ] Simulate the intended number of simultaneous stations on real MySQL/MariaDB and test cached shortcode pages/reconnect.

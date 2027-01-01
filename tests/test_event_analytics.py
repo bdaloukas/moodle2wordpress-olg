@@ -57,11 +57,11 @@ class EventAnalyticsTests(unittest.TestCase):
 
     def test_version_and_catalog(self):
         catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
-        self.assertEqual(catalog["wordpress_version"], "1.10.5")
+        self.assertEqual(catalog["wordpress_version"], "1.11.0")
         self.assertEqual(catalog["tests"]["tests/event-analytics.test.php"],
                          sha((PORTS / "tests/event-analytics.test.php").read_bytes()))
         filename="admin/includes/class-mmogame-admin-event-analytics.php"
         self.assertIn(filename,catalog["files"])
         self.assertFalse(official_has(filename))
         bootstrap=(self.root/"octopus-learning-games.php").read_text(encoding="utf-8")
-        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );",bootstrap)
+        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.23' );",bootstrap)

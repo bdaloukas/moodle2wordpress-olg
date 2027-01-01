@@ -1,5 +1,43 @@
 # Validation
 
+Converter **3.45.0**, reference WordPress **1.11.0**, database schema
+**1.0.23**, ownership layout 4, reviewed Moodle **2027010101** — candidate
+dated 1 January 2027.
+
+## Local candidate results
+
+- Source: final PHPCS-fixed Moodle ZIP, SHA-256
+  `9183d2a542903dd259fe00dc737056b0ed6b3c53befe6f0608dacad67a196e7c`.
+  Complete clean-build plan reported zero source changes/blockers against
+  the reviewed catalog. Its staged runtime matched the validated tree byte
+  for byte (331 files).
+- Python 3.12.16 on Linux: 252 tests, 251 passed, 1 skipped (real local SVN
+  test requires both svn and svnadmin). No failures.
+- PHP 8.5.14 WASM CLI: 168 runtime syntax checks and 32 isolated PHP tests
+  passed, including REST transport, rate-counter mock, 429/Retry-After,
+  migration authorization, index and retry behavior. The updated security
+  test was rerun on the same staged runtime. 36 native PHP test sources
+  passed syntax checks only.
+- Node.js: 21 syntax checks and 15 JavaScript tests passed, including
+  collaboration client backoff. All runtime checks were executed on a
+  separate pinned-baseline staged tree; not on an installed site.
+- Simulated layout-4 upgrade with the exact previous generated vocabulary
+  and no external state, after native updates: one managed update, no native
+  writes; repeated planning produced no changes. Unknown generated edits
+  blocked the operation. This is a file-level check, not a MySQL migration.
+- The candidate ZIP was assembled from the byte-verified staged plan and
+  checked using the converter's read-only package audit. This does not
+  replace a real WordPress installation or Plugin Check.
+
+**Not yet validated for release:** native PHPUnit on real WordPress/MySQL or
+MariaDB (including the new rate table and 1.0.23 migration), supported
+WordPress/PHP version matrix, Windows CI, actual public HTTPS installation,
+multi-device load/concurrency, WordPress Plugin Check or remote publication.
+Use the release gate before advocating production deployment. Rate quota
+values are provisional until classroom-load testing.
+
+## Previous validation: converter 3.44.6
+
 Converter 3.44.6 — 31 December 2026.
 Reference WordPress 1.10.5, database schema 1.0.22, ownership layout 4.
 

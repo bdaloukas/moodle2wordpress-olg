@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.45.0 — 2027-01-01 (candidate)
+
+Review Moodle 2027010101 and update OLG reference to 1.11.0. Enable collaborative Quiz modes after additive schema 1.0.23 migration; enforce HTTPS or loopback transport, bounded keyed-hash request counters and client backoff. Preserve native/source ownership and existing gameplay. Native and public acceptance remain release gates.
+
 ## 3.44.6 — 2026-12-31
 
 Add the maintainer-only GitHub source publication and Actions status commands

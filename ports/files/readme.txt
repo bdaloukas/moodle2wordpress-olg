@@ -4,7 +4,7 @@ Tags: game, quiz, learning, education, multiplayer
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.10.5
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,12 +33,12 @@ Available modes depend on the game type. They include individual play (Alone), a
 * Crossword: Alone, ADuel, Split, SplitRace and Cooperative.
 * Hangman: Alone, ADuel, Split and Step.
 * PWN: ADuel, Alone, ClassChallenge, Cooperative, Majority, Marathon, Puzzle, Split, SplitCoop, SplitRace, SplitRelay, SplitSurvival, SplitTeamRace, Sprint, Step and Unanimity.
-* Quiz: Alone, ADuel and Split. ArgueGraph, Majority and Unanimity are experimental Quiz modes, disabled by default.
+* Quiz: Alone, ADuel, Split, ArgueGraph, Majority and Unanimity.
 * Snakes: Alone, ADuel, Split, SplitRace, Cooperative, SplitRelay and SplitTeamRace.
 * Syllable: Alone, ADuel, Split, SplitRace, Cooperative, SplitRelay and SplitTeamRace.
 * WordSearch: Alone, ADuel, Split, SplitRace, Cooperative, SplitRelay and SplitTeamRace.
 
-The three experimental Quiz modes are intended for isolated test installations, not routine classroom deployment. They require explicit developer configuration.
+Collaborative Quiz modes support supervised classroom enrollment, shared-screen peer discussion and group decisions. Public participation requires HTTPS; local HTTP is restricted to loopback development sites.
 
 = Features =
 
@@ -93,7 +93,7 @@ Gameplay data is retained by default. Administrators may enable permanent data r
 
 = Are all game modes available by default? =
 
-The regular modes are listed under Game modes by type. The experimental Quiz modes ArgueGraph, Majority and Unanimity are disabled by default and are intended for isolated test installations.
+All listed modes are available once their database schemas are ready. Collaborative Quiz requires the teacher to configure a session and issue a classroom join code.
 
 == Requirements ==
 
@@ -114,6 +114,13 @@ The regular modes are listed under Game modes by type. The experimental Quiz mod
 7. Administrative page.
 
 == Changelog ==
+
+= 1.11.0 =
+
+* Enabled Quiz ArgueGraph, Majority and Unanimity after database upgrade, with no development switches.
+* Added HTTPS/loopback transport checks and short-lived database-backed request limits for collaborative Quiz.
+* Updated the collaborative Quiz reference to Moodle mmoGame 2027010101.
+* Added a separate rate-counter table via database migration 1.0.23; existing gameplay and history are preserved.
 
 = 1.10.5 =
 
@@ -141,6 +148,10 @@ The regular modes are listed under Game modes by type. The experimental Quiz mod
 
 == Upgrade Notice ==
 
+= 1.11.0 =
+
+Back up plugin files and the database, finish active games, and visit WordPress administration to complete schema 1.0.23. Verify the three collaborative Quiz modes on an HTTPS staging site before deployment.
+
 = 1.10.5 =
 
 Back up plugin files and the database before upgrading. Visit the WordPress administration to complete any pending database migrations to schema 1.0.22. Verify existing questions, shortcodes and game history on a staging installation before deploying to a production site.
@@ -150,6 +161,8 @@ Back up plugin files and the database before upgrading. Visit the WordPress admi
 The plugin stores activity content, game sessions, participant identifiers (including browser-based identifiers and WordPress user IDs where applicable), attempts, scores, progress and rankings in the local WordPress database. Depending on the mode, it may also store group participation, match records and question snapshots.
 
 Administrators can optionally enable learning-event recording for supported games. Recording is disabled by default. Disabling recording does not delete historical event data. Administrative reports and exports may contain pseudonymous participant identifiers and learning-performance information.
+
+Collaborative Quiz keeps short-lived keyed-hash rate counters in a separate table, not raw peer addresses or station secrets. Expired counters are removed during subsequent traffic.
 
 Site administrators should review who can access reports and exports, define appropriate retention practices for their educational context, and protect any exported data and backups. Gameplay records are retained on uninstall unless permanent deletion has been explicitly enabled.
 

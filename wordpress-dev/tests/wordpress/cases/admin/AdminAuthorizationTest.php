@@ -114,9 +114,6 @@ final class OLG_AdminAuthorizationTest extends OLG_WordgameTestCase {
 
     private function enable_collaboration(): void {
         // Existing collaboration tests use this development-only constant too.
-        if ( ! defined( 'MMOGAME_QUIZ_COLLABORATION_DEV' ) ) {
-            define( 'MMOGAME_QUIZ_COLLABORATION_DEV', true );
-        }
         $this->assertTrue( mmogame_quiz_collaboration_enabled() );
     }
 

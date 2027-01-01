@@ -37,7 +37,7 @@ function mmogame_collab_voting_report(array $s): array {
 function mmogame_collab_admin_page(): void {
     if(!current_user_can('manage_options'))wp_die('Access denied');
     echo '<div class="wrap"><h1>Quiz collaboration — development</h1>';
-    if(!mmogame_quiz_collaboration_enabled()){echo '<p>Experimental modes disabled. Enable only on an isolated test installation using the documented wp-config.php constant.</p></div>';return;}
+    if(!mmogame_quiz_collaboration_enabled()){echo '<p>Quiz collaboration database upgrade incomplete. Check database permissions and reload WordPress administration.</p></div>';return;}
     global $wpdb;
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Fresh capability-protected list of plugin classrooms; current period and mode must not be stale.
     $games=$wpdb->get_results($wpdb->prepare("SELECT id,name,mode,numgame FROM %i WHERE type='quiz' AND mode IN ('arguegraph','majority','unanimity') ORDER BY id",

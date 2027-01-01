@@ -10,7 +10,7 @@ It maintains the WordPress port from reviewed Moodle inputs while preserving
 WordPress-specific development. It also builds and audits release ZIPs and
 supports controlled publication to the official WordPress.org SVN repository.
 
-Converter version **3.44.6** · WordPress reference **1.10.5** · layout **4**.
+Converter version **3.45.0** · WordPress reference **1.11.0** · layout **4**.
 
 This is not a universal Moodle-to-WordPress converter, a site migration tool,
 or a replacement for either plugin. New game modes, schema changes and
@@ -43,7 +43,7 @@ See [maintenance guide](docs/MAINTENANCE.md) for details.
 - PHP CLI and Node.js for the candidate syntax and regression checks.
 - A local Moodle `mod/mmogame` source tree and a separate WordPress
   development plugin directory for normal synchronization.
-- The current WordPress plugin uses layout 4 (reference 1.10.5). The
+- The current WordPress plugin uses layout 4 (reference 1.11.0). The
   minimum declared runtime versions are WordPress 6.2 and PHP 8.1.
 - SVN CLI for WordPress release previews and maintainer publication.
 - Git CLI for publishing this converter source repository; GitHub CLI (`gh`)
@@ -106,6 +106,12 @@ directory. A blocked check does not change installed plugin files. Stop
 active games, avoid concurrent changes and back up files and the database
 before applying updates. File restoration does not restore databases.
 
+For the 1.11.0 reference upgrade, use the reviewed Moodle 2027010101 source.
+First build a candidate with `--build` or merge the updated native WordPress
+files from `wordpress-dev/native/` into the development workspace. Back up
+files and the database; visit WordPress administration to migrate to schema
+1.0.23. Ordinary `--apply` still never replaces native files.
+
 For a new installation, retrieve the current official WordPress version,
 or construct a reviewed reference ZIP independently with `--build`.
 The current converter intentionally refuses to migrate outdated layouts.
@@ -157,7 +163,7 @@ From the extracted new converter folder:
 
 ```bat
 py -3.12 main.py --github-preview
-py -3.12 main.py --github-publish --github-message "Update converter to 3.44.6"
+py -3.12 main.py --github-publish --github-message "Update converter to 3.45.0"
 py -3.12 main.py --github-status
 ```
 
@@ -165,8 +171,8 @@ Or publish a **complete converter source ZIP**, not an incremental patch or
 WordPress plugin ZIP:
 
 ```bat
-py -3.12 main.py --github-preview "C:/Downloads/moodle2wordpress-olg_3.44.6.zip" --github-message "Update converter to 3.44.6"
-py -3.12 main.py --github-publish "C:/Downloads/moodle2wordpress-olg_3.44.6.zip" --github-message "Update converter to 3.44.6"
+py -3.12 main.py --github-preview "C:/Downloads/moodle2wordpress-olg_3.45.0.zip" --github-message "Update converter to 3.45.0"
+py -3.12 main.py --github-publish "C:/Downloads/moodle2wordpress-olg_3.45.0.zip" --github-message "Update converter to 3.45.0"
 ```
 
 Review all additions, changes and deletions in `GITHUB-PLAN.txt`. To require
@@ -248,7 +254,7 @@ See [manual QA checklist](docs/QA-CHECKLIST.md) and [release guide](docs/MAINTEN
 | `baseline/` | Pinned public WordPress 1.0.3 release for reproducible reference builds |
 | `wordpress-dev/native/` | Current native WordPress update snapshot for explicit review/merge |
 | `wordpress-dev/tests/` | Native WordPress integration tests |
-| `docs/` | Current maintenance, QA, experimental collaboration and validation guides |
+| `docs/` | Current maintenance, QA, collaborative Quiz and validation guides |
 | `tests/` | Python regression tests |
 | `.github/workflows/` | Regression CI without credentials or publication |
 
@@ -262,7 +268,7 @@ the snapshots or recalibrate hashes simply to bypass a blocker.
 - [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md)
 - [License and component provenance](LICENSES.md)
 - [Native WordPress development files](wordpress-dev/README.md)
-- [Experimental Quiz collaboration](docs/QUIZ-COLLABORATION.md)
+- [Quiz collaboration](docs/QUIZ-COLLABORATION.md)
 
 Maintainer: Vasileios Daloukas.
 The original converter is GPL-3.0-or-later; bundled reference material,

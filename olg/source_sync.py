@@ -33,7 +33,7 @@ from .release_policy import ARTWORK_RENAMES, REVIEWED_PREVIOUS_GENERATED, REVIEW
 
 from .list_compat import HELPER_PATH, GENERATED_CALL_COUNTS, NATIVE_CALL_COUNTS, OLD_CALL
 
-VERSION = "3.44.6"
+VERSION = "3.45.0"
 PORTS = Path(__file__).resolve().parent.parent / "ports"
 TEXT = {".php", ".js", ".css", ".svg", ".txt", ".json", ".po", ".pot", ".xml", ".md"}
 
@@ -202,6 +202,14 @@ class Sync:
                     raise ValueError("Sync state is not layout 4; use the matching converter or restore the verified state")
                 if any(kind(p) == "wordpress" for p in self.state["managed"]):
                     raise ValueError("Sync state claims native WordPress paths")
+        if not self.bootstrap and self.catalog.get("wordpress_version") == "1.11.0":
+            # The security schema/REST adapter are native; never silently install a
+            # generated production registry on a still-experimental installation.
+            required = ("type/quiz/db/install-rate.php",
+                        "type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-security.php")
+            if tuple(map(int, re.findall(r"^\d+|(?<=\.)\d+", self.installed or ""))) < (1, 11, 0) or any(
+                    not (self.target / path).is_file() for path in required):
+                self.blockers.append("Merge the reviewed 1.11.0 native files or install the clean reference first; normal synchronization preserves native code.")
         pending = pending_backup(self.target)
         if pending:
             self.blockers.append(f'Unfinished deployment: run main.py --restore "{pending}" first')

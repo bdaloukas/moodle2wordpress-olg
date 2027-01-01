@@ -1,11 +1,11 @@
 <?php
-/** Additive storage for experimental Quiz collaboration. */
+/** Additive storage for Quiz collaboration. */
 defined('ABSPATH') || exit;
 function mmogame_quiz_collaboration_schema_ready(): bool {
     return version_compare((string)get_option('mmogame_db_version','0'),'1.0.21','>=');
 }
 function mmogame_quiz_collaboration_enabled(): bool {
-    return defined('MMOGAME_QUIZ_COLLABORATION_DEV') && MMOGAME_QUIZ_COLLABORATION_DEV === true && mmogame_quiz_collaboration_schema_ready();
+    return mmogame_quiz_collaboration_schema_ready() && mmogame_quiz_rate_schema_ready();
 }
 function mmogame_install_tables_quiz_collaboration(): void {
     global $wpdb;

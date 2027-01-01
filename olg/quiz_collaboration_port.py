@@ -40,8 +40,10 @@ def transplant(read,name):
     return text.encode()
 def generate(read):
     provider=clean(read(PROVIDER))
-    for anchor in ["foreach (['majority', 'unanimity', 'arguegraph'] as $name)", "defined('MMOGAME_COLLABORATION_DEV') && MMOGAME_COLLABORATION_DEV","singlechoiceonly: true"]:
-        if anchor not in provider: raise ValueError('Quiz development registry changed')
+    for anchor in ["foreach (['majority', 'unanimity', 'arguegraph'] as $name)", "singlechoiceonly: true","alwaysincludedescendants: true"]:
+        if anchor not in provider: raise ValueError('Quiz production registry changed')
+    if 'MMOGAME_COLLABORATION_' + 'DEV' in provider or re.search(r'defined\s*\(.*?COLLABORATION',provider):
+        raise ValueError('Quiz production registry cannot depend on a development switch')
     store=clean(read(STORE))
     for anchor in ["$state['initial'][$actor][$entryid] = $answerid;", "mmogame_arguegraph_roster::match(", "$state['phase'] = 'matched';"]:
         if anchor not in store: raise ValueError('Quiz phase-one storage contract changed')

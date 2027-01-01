@@ -67,7 +67,7 @@ class LearningDashboardTests(unittest.TestCase):
 
     def test_catalogue_and_version(self):
         catalog=json.loads((PORTS/"catalog.json").read_text(encoding="utf-8"))
-        self.assertEqual(catalog["wordpress_version"],"1.10.5")
+        self.assertEqual(catalog["wordpress_version"],"1.11.0")
         for rel in [
             "admin/includes/class-mmogame-admin-learning-dashboard.php",
             "admin/includes/class-mmogame-learning-dashboard-view.php",
@@ -78,4 +78,4 @@ class LearningDashboardTests(unittest.TestCase):
             self.assertFalse(official_has(rel))
         self.assertEqual(catalog["tests"]["tests/learning-dashboard.test.php"],
                          sha((PORTS/"tests/learning-dashboard.test.php").read_bytes()))
-        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );",(self.root/"octopus-learning-games.php").read_text(encoding="utf-8"))
+        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.23' );",(self.root/"octopus-learning-games.php").read_text(encoding="utf-8"))

@@ -10,7 +10,7 @@ import warnings
 import zipfile
 
 import main
-from olg.release_audit import audit_package, REQUIRED, PREFIX
+from olg.release_audit import audit_package, REQUIRED, SECURITY_REQUIRED, PREFIX
 from olg.release_policy import ARTWORK_RENAMES, RELICENSED, LICENSE_NEW, NEW_URL, SNAKES_CLIENT
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,10 +21,10 @@ class ReleaseAuditTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.path = Path(self.temp.name) / "octopus-learning-games.1.10.5.zip"
+        self.path = Path(self.temp.name) / "octopus-learning-games.1.11.0.zip"
         # Metadata from the real reference, not a second hand-written version.
         files = ROOT / "ports/files"
-        self.files = {name: b"fixture" for name in REQUIRED}
+        self.files = {name: b"fixture" for name in REQUIRED | SECURITY_REQUIRED}
         self.files.update({name: LICENSE_NEW for name in RELICENSED})
         self.files[SNAKES_CLIENT] += b"\n" + NEW_URL
         self.files["licenses/assets.txt"] = b"\n".join(name.encode() for name in ARTWORK_RENAMES.values())
@@ -55,8 +55,8 @@ class ReleaseAuditTests(unittest.TestCase):
     def test_valid_metadata_and_ownership(self):
         result = self.make()
         self.assertEqual(result["blockers"], [])
-        self.assertEqual(result["version"], "1.10.5")
-        self.assertEqual(result["database_version"], "1.0.22")
+        self.assertEqual(result["version"], "1.11.0")
+        self.assertEqual(result["database_version"], "1.0.23")
         self.assertEqual(result["layout"], {"schema": 4})
         self.assertEqual(result["file_count"], len(self.files))
         self.assertEqual(sum(result["ownership_counts"].values()), len(self.files))
@@ -72,11 +72,16 @@ class ReleaseAuditTests(unittest.TestCase):
         self.assertTrue(any("Snakes client" in b for b in result["blockers"]))
 
     def test_mismatch_and_old_layout(self):
-        self.files["readme.txt"] = self.files["readme.txt"].replace(b"Stable tag: 1.10.5", b"Stable tag: 1.0.3")
+        self.files["readme.txt"] = self.files["readme.txt"].replace(b"Stable tag: 1.11.0", b"Stable tag: 1.0.3")
         self.files["generated/layout.json"] = b'{"schema":3}'
         result = self.make()
         self.assertTrue(any("Stable tag" in b for b in result["blockers"]))
         self.assertTrue(any("ownership layout" in b for b in result["blockers"]))
+
+    def test_production_requires_security_files(self):
+        rel = "type/quiz/db/install-rate.php"
+        del self.files[rel]
+        self.assertIn(f"Missing production security file: {rel}", self.make()["blockers"])
 
     def test_missing_required_files(self):
         del self.files["type/pwn/db/install.php"]

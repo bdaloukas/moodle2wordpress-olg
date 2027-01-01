@@ -48,6 +48,7 @@ $mmogame_tables = array(
 	'mmogame_crossword_members',
 	'mmogame_crossword_rounds',
 	'mmogame_quiz_collaboration',
+	'mmogame_quiz_rate',
 	'mmogame_learning_events',
 	'mmogame_anagram_shared_seats',
 	'mmogame_anagram_shared_words',

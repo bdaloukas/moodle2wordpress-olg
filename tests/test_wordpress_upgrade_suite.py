@@ -58,7 +58,7 @@ class WordPressUpgradeSuiteTests(unittest.TestCase):
         suite = (UPGRADE / "cases/SchemaUpgradeTest.php").read_text(encoding="utf-8")
         body = re.search(r"private const STEPS = array\((.*?)\);", suite, re.S).group(1)
         modules = re.findall(r"'(\w+)'", body)
-        self.assertEqual(len(modules), 12)
+        self.assertEqual(len(modules), 13)
         installer = "\n".join(
             p.read_text(encoding="utf-8") for p in (ROOT / "ports/files").rglob("*.php")
             if p.parent.name == "db"

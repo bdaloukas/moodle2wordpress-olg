@@ -4,7 +4,7 @@ This directory contains two current, intentionally separate groups.
 
 | Folder | Purpose |
 | --- | --- |
-| `native/` | 48 reviewed native WordPress files collected from the final development updates incorporated into OLG 1.10.5. Plugin-relative paths; no generated/shared paths. |
+| `native/` | 54 reviewed native WordPress files collected from the prior release and OLG 1.11.0 candidate. Plugin-relative paths; no generated/shared paths. |
 | `tests/` | Native PHPUnit integration tests and guarded release runner, excluded from distributable plugin ZIPs. |
 
 The native snapshot replaces the earlier overlapping release-specific
@@ -15,7 +15,7 @@ in `../ports/files/`.
 
 ## Use the native snapshot
 
-The published 1.10.5 reference already contains these reviewed corrections.
+The 1.11.0 candidate contains these reviewed corrections; the prior 1.10.5 release does not contain the new collaboration security changes.
 If you are working with a different development tree, examine a diff and
 merge any necessary native changes individually. Do not blindly overwrite
 local native edits, translations, release metadata or a newer plugin.

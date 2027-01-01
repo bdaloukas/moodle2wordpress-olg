@@ -6,7 +6,7 @@
     const dictionaries=window.MMOGAME.quizCollaborationLanguage||{};
     const words={
         en:{close:'Close',join:'Join classroom',code:'Classroom code',players:'Players',station:'Station',waiting:'Waiting for the teacher',
-            not_configured:'The teacher has not configured this period yet.',pilot_disabled:'Development modes are disabled.',enrollment:'Enrollment closed, full, or incorrect code.',
+            not_configured:'The teacher has not configured this period yet.',schema_unavailable:'Quiz collaboration database upgrade incomplete.',secure_transport_required:'Use HTTPS to join this classroom.',rate_limited:'Too many requests. Please wait before retrying.',invalid_parameter:'Invalid request.',enrollment:'Enrollment closed, full, or incorrect code.',
             invalid_session:'Session expired. Reload the page.',disabled:'Game disabled.',stale:'The question changed. Please try again.',storage_error:'Server unavailable. Retry.',
             busy:'Station busy. Retry.',retry:'Retry',enrolling:'Waiting for all stations to join.',initial:'Individual answers',matched:'New seating plan',
             relocated:'Wait for the teacher to start discussion.',collaborative:'Discussion',collaborative_complete:'Completed',voting:'Voting',complete:'Completed',
@@ -17,7 +17,7 @@
             votes:'Ballot',agree:'Agreement',finished:'Waiting for other stations',final:'Final results',initialscore:'Initial correct',finalscore:'Final correct',
             practice:'Practice score',none:'Not answered',closed:'Session complete',phase2score:'Group result',newperiod:'A new period has started. Join with its new code.'},
         el:{close:'Κλείσιμο',join:'Εγγραφή στην τάξη',code:'Κωδικός τάξης',players:'Παίκτες',station:'Σταθμός',waiting:'Αναμονή εκπαιδευτικού',
-            not_configured:'Ο εκπαιδευτικός δεν έχει ρυθμίσει ακόμη αυτή τη συνεδρία.',pilot_disabled:'Οι πειραματικοί τρόποι είναι απενεργοποιημένοι.',enrollment:'Η εγγραφή έκλεισε, οι θέσεις γέμισαν ή ο κωδικός είναι λάθος.',
+            not_configured:'Ο εκπαιδευτικός δεν έχει ρυθμίσει ακόμη αυτή τη συνεδρία.',schema_unavailable:'Η αναβάθμιση της βάσης Quiz δεν ολοκληρώθηκε.',secure_transport_required:'Χρησιμοποιήστε HTTPS για συμμετοχή στην τάξη.',rate_limited:'Πολλά αιτήματα. Περιμένετε πριν δοκιμάσετε ξανά.',invalid_parameter:'Μη έγκυρο αίτημα.',enrollment:'Η εγγραφή έκλεισε, οι θέσεις γέμισαν ή ο κωδικός είναι λάθος.',
             invalid_session:'Η συνεδρία έληξε. Ανανεώστε τη σελίδα.',disabled:'Το παιχνίδι είναι ανενεργό.',stale:'Η ερώτηση άλλαξε. Δοκιμάστε ξανά.',storage_error:'Ο διακομιστής δεν είναι διαθέσιμος. Δοκιμάστε ξανά.',
             busy:'Ο σταθμός είναι απασχολημένος. Δοκιμάστε ξανά.',retry:'Επανάληψη',enrolling:'Αναμονή εγγραφής όλων των σταθμών.',initial:'Ατομικές απαντήσεις',matched:'Νέες θέσεις',
             relocated:'Περιμένετε να αρχίσει η συζήτηση.',collaborative:'Συζήτηση',collaborative_complete:'Ολοκληρώθηκε',voting:'Ψηφοφορία',complete:'Ολοκληρώθηκε',
@@ -38,7 +38,7 @@
         async gateOpen(id) {
             this.id=id;this.mode=this.wrapper.dataset.mode;if(!modes.includes(this.mode))throw Error('Invalid collaboration mode');
             this.abort=new AbortController();this.dead=false;this.busy=false;this.queue=[];this.pending=new Set();this.cursors=[0,0,0,0];this.pads=new Map();
-            this.period=0;this.view=null;this.notice='';this.size=2;
+            this.period=0;this.blockedUntil=0;this.view=null;this.notice='';this.size=2;
             this.storage='olg:quiz-collab:'+id;this.secret=this.getSecret();
             this.root=add(this.body,'main','olg-qc');this.keyListener=e=>this.keyDown(e);
             document.addEventListener('keydown',this.keyListener);
@@ -60,7 +60,7 @@
             const r=await window.fetch(this.wrapper.dataset.quizCollaborationUrl,{method:'POST',credentials:'same-origin',signal:this.abort.signal,
                 headers:{'Content-Type':'application/json','X-WP-Nonce':this.wrapper.dataset.nonce||''},
                 body:JSON.stringify({id:this.id,session:this.mmogameSession||this.wrapper.dataset.session,secret:this.secret,period:this.period,...body})});
-            if(!r.ok)throw Error('network');return (await r.json()).data;
+            if(!r.ok&&![403,413,429].includes(r.status))throw Error('network');return (await r.json()).data;
         }
         header(){
             this.root.replaceChildren();
@@ -88,12 +88,16 @@
             if(this.view)this.code=null;
         }
         async sync(){if(this.busy||this.dead||this.queue.length)return;await this.send({action:'sync'});}
-        schedule(){clearTimeout(this.timer);if(!this.dead&&this.view)this.timer=setTimeout(()=>this.sync(),['complete','collaborative_complete','aborted'].includes(this.view.phase)?8000:4000);}
+        schedule(){clearTimeout(this.timer);if(!this.dead&&(this.view||this.blockedUntil>Date.now())){
+            const delay=Math.max(this.blockedUntil-Date.now(),this.view&&['complete','collaborative_complete','aborted'].includes(this.view.phase)?8000:4000);
+            this.timer=setTimeout(()=>this.queue.length?this.drain():this.sync(),delay);
+        }}
         async send(body){
-            if(this.dead||this.busy)return;this.busy=true;clearTimeout(this.timer);
+            if(this.dead||this.busy||this.blockedUntil>Date.now())return;this.busy=true;clearTimeout(this.timer);
             try {
                 const res=await this.request(body);if(this.dead)return;
                 if(!res)throw Error('network');
+                if(res.errorcode==='rate_limited')this.blockedUntil=Date.now()+1000*Math.max(1,Math.min(60,Number(res.retryafter)||60));
                 if(res.errorcode==='period_changed'){
                     this.queue=[];this.pending.clear();this.period=res.period;this.secret=this.newSecret();this.login(t('newperiod'));return;
                 }
@@ -107,7 +111,7 @@
                     else this.login(t(res.errorcode));
                 }
             }catch(e){if(!this.dead){if(this.view){this.notice=t('storage_error');this.render();}else this.login(t('storage_error'));}}
-            finally {this.busy=false;if(body.action==='vote'){this.pending.delete(body.seat);if(this.view)this.render();}if(!this.dead){if(this.queue.length)this.drain();else this.schedule();}}
+            finally {this.busy=false;if(body.action==='vote'){this.pending.delete(body.seat);if(this.view)this.render();}if(!this.dead){if(this.queue.length&&this.blockedUntil<=Date.now())this.drain();else this.schedule();}}
         }
         current(seat){
             const v=this.view;if(!v)return null;
@@ -125,6 +129,7 @@
         }
         async drain(){
             if(this.busy||this.dead)return;
+            if(this.blockedUntil>Date.now()){this.schedule();return;}
             const event=this.queue.shift();if(!event)return;
             const slot=this.current(event.seat);
             if(this.view?.phase!==event.phase||!slot?.active||slot.q.entryid!==event.entry||slot.attempt!==event.attempt){this.pending.delete(event.seat);this.render();this.drain();return;}

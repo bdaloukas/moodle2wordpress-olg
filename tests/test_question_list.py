@@ -130,10 +130,10 @@ class QuestionListTests(unittest.TestCase):
 
     def test_release_and_reviewed_catalogue(self):
         rel = ADMIN + "class-mmogame-admin-question-list.php"
-        self.assertEqual(self.catalog["wordpress_version"], "1.10.5")
+        self.assertEqual(self.catalog["wordpress_version"], "1.11.0")
         self.assertFalse(official_has(rel))
         self.assertEqual(sha((self.root / rel).read_bytes()), self.catalog["files"][rel]["sha256"])
         name = "tests/question-list.test.php"
         self.assertEqual(sha((PORTS / name).read_bytes()), self.catalog["tests"][name])
         self.assertIn("classes/local/database/class-mmogame-database-wordpress.php", self.catalog["guards"])
-        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.22' );", (self.root / "octopus-learning-games.php").read_text(encoding="utf-8"))
+        self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.23' );", (self.root / "octopus-learning-games.php").read_text(encoding="utf-8"))

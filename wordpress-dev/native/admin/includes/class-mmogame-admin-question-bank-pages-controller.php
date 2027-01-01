@@ -142,7 +142,7 @@ abstract class MmoGame_Admin_Question_Bank_Pages_Controller extends MmoGame_Admi
                                         <?php endforeach; ?>
                                         <option value="arguegraph" <?php selected($mode_value,"arguegraph"); ?>>arguegraph</option>
                                         </select>
-                                        <p id="mmogame_quiz_collaboration_note" class="description" hidden>Experimental classroom modes. Use the Quiz collaboration admin page to enroll, start, match and stop stations. Test only.</p>
+                                        <p id="mmogame_quiz_collaboration_note" class="description" hidden>Shared-screen classroom modes. Use Quiz collaboration to configure enrollment, start, match and stop stations. Public participation requires HTTPS.</p>
                                         <div id="mmogame_wordsearch_note" hidden>
                                         <?php
                                         $wordsearch_cfg=MmoGame_WordSearch_Options::get('split');

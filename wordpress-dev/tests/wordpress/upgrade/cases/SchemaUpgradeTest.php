@@ -11,7 +11,7 @@ final class OLG_SchemaUpgradeTest extends PHPUnit\Framework\TestCase {
     private const STEPS = array(
         'feedback', 'hangman', 'hangman_modes', 'anagram', 'crossword',
         'pwn', 'snakes', 'syllable', 'wordsearch', 'anagram_shared',
-        'quiz_collaboration', 'learning_events',
+        'quiz_collaboration', 'learning_events', 'quiz_rate',
     );
     private const LEGACY_TABLES = array(
         'mmogame', 'mmogame_aa_users', 'mmogame_aa_avatars',

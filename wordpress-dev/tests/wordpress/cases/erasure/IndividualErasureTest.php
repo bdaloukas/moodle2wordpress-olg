@@ -184,9 +184,6 @@ final class OLG_IndividualErasureTest extends OLG_ErasureTestCase {
     }
 
     public function test_collaborative_quiz_rejects_legacy_erasure_and_explicit_full_erasure_is_scoped(): void {
-        if ( ! defined( 'MMOGAME_QUIZ_COLLABORATION_DEV' ) ) {
-            define( 'MMOGAME_QUIZ_COLLABORATION_DEV', true );
-        }
         global $wpdb;
         $game = $this->report_quiz();
         $other = $this->report_quiz();

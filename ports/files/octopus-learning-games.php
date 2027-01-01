@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Octopus Learning Games
  * Description: Educational multiplayer quiz games for WordPress.
- * Version: 1.10.5
+ * Version: 1.11.0
  * Requires at least: 6.2
  * Requires PHP: 8.1
  * Author: Vasileios Daloukas
@@ -22,9 +22,9 @@ define( 'MMOGAME_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MMOGAME_URL', plugin_dir_url( __FILE__ ) );
 
 define( 'MMOGAME_PLUGIN_FILE', __FILE__ );
-define( 'MMOGAME_VERSION', '1.10.5' );
+define( 'MMOGAME_VERSION', '1.11.0' );
 
-define( 'MMOGAME_DB_VERSION', '1.0.22' );
+define( 'MMOGAME_DB_VERSION', '1.0.23' );
 
 /** Register the bundled PHP translation catalog in the active WordPress locale. */
 function mmogame_load_plugin_textdomain(): void {
@@ -40,6 +40,7 @@ require_once MMOGAME_DIR . 'type/hangman/db/install.php';
 require_once MMOGAME_DIR . 'type/anagram/db/install.php';
 require_once MMOGAME_DIR . 'type/anagram/db/install-shared.php';
 require_once MMOGAME_DIR . 'type/quiz/db/install-collaboration.php';
+require_once MMOGAME_DIR . 'type/quiz/db/install-rate.php';
 require_once MMOGAME_DIR . 'type/crossword/db/install.php';
 require_once MMOGAME_DIR . 'type/pwn/db/install.php';
 require_once MMOGAME_DIR . 'type/snakes/db/install.php';
@@ -204,6 +205,7 @@ require_once MMOGAME_DIR . 'type/quiz/classes/collaboration/mmogame_arguegraph_s
 require_once MMOGAME_DIR . 'type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-engine.php';
 require_once MMOGAME_DIR . 'type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-store.php';
 require_once MMOGAME_DIR . 'type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-service.php';
+require_once MMOGAME_DIR . 'type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-security.php';
 require_once MMOGAME_DIR . 'type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-rest.php';
 require_once MMOGAME_DIR . 'type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-admin.php';
 
@@ -640,7 +642,8 @@ function mmogame_activate(): void {
 	mmogame_install_tables_anagram_shared();
 	mmogame_install_tables_quiz_collaboration();
 	mmogame_install_tables_learning_events();
-	if ( ! mmogame_verify_feedback_schema() || ! mmogame_verify_hangman_schema() || ! mmogame_verify_hangman_modes_schema() || ! mmogame_verify_anagram_schema() || ! mmogame_verify_crossword_schema() || ! mmogame_verify_pwn_schema() || ! mmogame_verify_snakes_schema() || ! mmogame_verify_syllable_schema() || ! mmogame_verify_wordsearch_schema() || ! mmogame_verify_anagram_shared_schema() || ! mmogame_verify_quiz_collaboration_schema() || ! mmogame_verify_learning_events_schema() ) {
+	mmogame_install_tables_quiz_rate();
+	if ( ! mmogame_verify_feedback_schema() || ! mmogame_verify_hangman_schema() || ! mmogame_verify_hangman_modes_schema() || ! mmogame_verify_anagram_schema() || ! mmogame_verify_crossword_schema() || ! mmogame_verify_pwn_schema() || ! mmogame_verify_snakes_schema() || ! mmogame_verify_syllable_schema() || ! mmogame_verify_wordsearch_schema() || ! mmogame_verify_anagram_shared_schema() || ! mmogame_verify_quiz_collaboration_schema() || ! mmogame_verify_learning_events_schema() || ! mmogame_verify_quiz_rate_schema() ) {
 		wp_die( esc_html__( 'Octopus Learning Games database upgrade failed. Check the database permissions.', 'octopus-learning-games' ) );
 	}
 	update_option( 'mmogame_db_version', MMOGAME_DB_VERSION );

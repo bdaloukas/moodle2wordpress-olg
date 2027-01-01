@@ -1,15 +1,14 @@
 # Native WordPress integration tests
 
-The runtime reference is OLG 1.10.5, database schema 1.0.22, layout 4.
-The release gate has 171 ordinary scenarios and 4 separate upgrade tests.
-These were confirmed by the maintainer on WordPress 7.2, PHP 8.4.15 and
+The runtime candidate is OLG 1.11.0, database schema 1.0.23, layout 4.
+The prior release gate had 171 ordinary scenarios and 4 separate upgrade tests. The candidate adds two collaboration scenarios and an additive schema step; these need a fresh run. The prior scenarios were confirmed by the maintainer on WordPress 7.2, PHP 8.4.15 and
 PHPUnit 9.6.39. See the [validation record](../../../docs/VALIDATION.md).
 
 The ordinary tests use actual WordPress APIs, the in-process REST dispatcher,
 and database tables. Coverage includes:
 
 - Installation, database adapter, shortcode/session admission and REST security.
-- Quiz attempts, ADuel, split and experimental collaboration.
+- Quiz attempts, ADuel, split and collaboration with transport and rate-counter checks.
 - All eight game types and the 61-mode candidate inventory (55 non-Quiz
   mode smoke cases plus six Quiz combinations), including session identity,
   reconnect and forged/expired credentials.

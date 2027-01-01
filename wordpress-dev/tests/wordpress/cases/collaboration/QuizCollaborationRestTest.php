@@ -1,21 +1,61 @@
 <?php
-/** Native integration tests for the development-only collaborative Quiz service. */
+/** Native integration tests for the collaborative Quiz service. */
 defined( 'OLG_WP_TEST_BOOTSTRAPPED' ) || exit;
 require_once dirname( __DIR__ ) . '/stations/StationTestCase.php';
 
 final class OLG_QuizCollaborationRestTest extends OLG_StationTestCase {
     public function set_up(): void {
         parent::set_up();
-        // Test process only; never edit wp-config.php or enable a live pilot.
-        if ( ! defined( 'MMOGAME_QUIZ_COLLABORATION_DEV' ) ) {
-            define( 'MMOGAME_QUIZ_COLLABORATION_DEV', true );
-        }
         $this->assertTrue( mmogame_quiz_collaboration_enabled() );
     }
 
     protected function request( array $game, array $args, ?string $nonce = null ): WP_REST_Response {
         $game['type'] = 'quiz-collaboration';
-        return parent::request( $game, $args, $nonce );
+        $old = $_SERVER;
+        $_SERVER['HTTPS'] = 'on';
+        $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
+        add_filter( 'rest_url', array( $this, 'secure_test_url' ) );
+        add_filter( 'home_url', array( $this, 'secure_test_url' ) );
+        try {
+            return parent::request( $game, $args, $nonce );
+        } finally {
+            remove_filter( 'rest_url', array( $this, 'secure_test_url' ) );
+            remove_filter( 'home_url', array( $this, 'secure_test_url' ) );
+            $_SERVER = $old;
+        }
+    }
+
+    public function secure_test_url( string $url ): string {
+        return set_url_scheme( $url, 'https' );
+    }
+
+    public function test_public_http_rejected_even_with_forwarded_header(): void {
+        $old = $_SERVER;
+        $_SERVER['HTTPS'] = 'off';
+        $_SERVER['SERVER_PORT'] = '80';
+        $_SERVER['REMOTE_ADDR'] = '203.0.113.9';
+        $_SERVER['HTTP_X_FORWARDED_PROTO'] = 'https';
+        try {
+            $r = new WP_REST_Request( 'POST', '/octopus-learning-games/v1/quiz-collaboration' );
+            $r->set_header( 'Content-Type', 'application/json' );
+            $r->set_body( '{}' );
+            $response = mmogame_quiz_collaboration_request( $r );
+            $this->assertSame( 403, $response->get_status() );
+            $this->assertSame( 'secure_transport_required', $response->get_data()['data']['errorcode'] );
+        } finally {
+            $_SERVER = $old;
+        }
+    }
+
+    public function test_rate_counter_rejects_excess_and_recovers_in_next_window(): void {
+        $secret = bin2hex( random_bytes( 32 ) );
+        $game = random_int( 10000000, 20000000 );
+        $now = time();
+        for ( $i = 0; $i < 120; $i++ ) {
+            $this->assertTrue( \OLG\Collaboration\Security::allow( $game, '192.0.2.17', $secret, 'sync', $now ) );
+        }
+        $this->assertFalse( \OLG\Collaboration\Security::allow( $game, '192.0.2.17', $secret, 'sync', $now ) );
+        $this->assertTrue( \OLG\Collaboration\Security::allow( $game, '192.0.2.17', $secret, 'sync', $now + 60 ) );
     }
 
     private function quiz_game( string $mode, int $stations = 1 ): array {

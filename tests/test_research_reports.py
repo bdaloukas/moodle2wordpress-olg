@@ -53,4 +53,4 @@ class ResearchReportsTests(unittest.TestCase):
         for name in ["tests/research-reports.test.php"]:
             self.assertEqual(self.catalog["tests"][name], sha((PORTS / name).read_bytes()))
         self.assertIn("admin/includes/class-mmogame-admin-research-reports.php", self.catalog["files"])
-        self.assertEqual(self.catalog["wordpress_version"], "1.10.5")
+        self.assertEqual(self.catalog["wordpress_version"], "1.11.0")

@@ -21,6 +21,9 @@ REQUIRED = {
     *("type/" + t + "/db/install.php" for t in (
         "anagram", "crossword", "hangman", "pwn", "quiz", "snakes", "syllable", "wordsearch")),
 }
+SECURITY_REQUIRED = {
+    "type/quiz/db/install-rate.php", "type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-security.php",
+}
 LOCAL_DIRS = {"tests", ".git", ".svn", ".hg", "__pycache__", ".pytest_cache",
               ".idea", ".vscode", ".mypy_cache"}
 LOCAL_FILES = {"wp-config.php", "config.json", LEGACY_REGISTRY, "auth.json",
@@ -164,6 +167,11 @@ def audit_package(path: Path) -> dict:
                     blockers.append("Plugin header, MMOGAME_VERSION and Stable tag must match")
                 if not db_version or not re.fullmatch(r"\d+(?:\.\d+){1,3}", db_version):
                     blockers.append("Invalid or missing database version")
+                if version and re.fullmatch(r"\d+(?:\.\d+){1,3}", version) and tuple(map(int, version.split("."))) >= (1, 11, 0):
+                    for rel in sorted(SECURITY_REQUIRED - files.keys()):
+                        blockers.append(f"Missing production security file: {rel}")
+                    if db_version and re.fullmatch(r"\d+(?:\.\d+){1,3}", db_version) and tuple(map(int, db_version.split("."))) < (1, 0, 23):
+                        blockers.append("Production Quiz collaboration requires database schema 1.0.23 or later")
                 if layout != {"schema": LAYOUT}:
                     blockers.append(f"Expected ownership layout {LAYOUT}")
                 for label in ("Requires at least", "Requires PHP"):

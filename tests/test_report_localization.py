@@ -114,7 +114,7 @@ class ReportLocalizationTests(unittest.TestCase):
         plugin = (self.root / "octopus-learning-games.php").read_text(encoding="utf-8")
         self.assertIn("add_action( 'init', 'mmogame_load_plugin_textdomain', 0 );", plugin)
         self.assertIn("load_plugin_textdomain( 'octopus-learning-games', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' )", plugin)
-        self.assertEqual(self.catalog["wordpress_version"], "1.10.5")
+        self.assertEqual(self.catalog["wordpress_version"], "1.11.0")
         self.assertIn("Requires PHP: 8.1", plugin)
         self.assertIn("Requires PHP: 8.1", (self.root / "readme.txt").read_text(encoding="utf-8"))
         for rel in (

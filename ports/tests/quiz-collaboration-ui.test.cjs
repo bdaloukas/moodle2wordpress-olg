@@ -22,13 +22,14 @@ const calls=[];
 const doc={documentElement:{lang:'el-GR'},createElement:tag=>new Element(tag),addEventListener(){},removeEventListener(){}};
 const q=(id)=>({entryid:id,text:'Ερώτηση',options:[{id:id*10+1,text:'Α'},{id:id*10+2,text:'Β'}]});
 let period=1,rev=0,joined=false,slots=[{seat:0,answered:0,question:q(1)},{seat:1,answered:0,question:q(1)}];
-let pendingReply;
+let pendingReply,limited=false;
 const view=()=>({mode:'arguegraph',phase:'initial',station:1,rev,size:2,questions:2,slots:JSON.parse(JSON.stringify(slots))});
 const window={MMOGAME:{},localStorage:{getItem(){return 'a'.repeat(64)},setItem(){}},
     crypto:{getRandomValues:a=>a.fill(2)},
     fetch:async(url,request)=>{
         const args=JSON.parse(request.body);calls.push({url,args,headers:request.headers});
         let data;
+        if(limited){limited=false;return {ok:false,status:429,json:async()=>({data:{errorcode:'rate_limited',retryafter:30}})};}
         if(args.period&&args.period!==period)data={errorcode:'period_changed',period};
         else if(args.action==='join'){joined=true;data={period,view:view()};}
         else if(!joined)data={errorcode:'join_required',period};
@@ -62,6 +63,7 @@ assert.equal(modes.length,3);
     assert.deepEqual(calls.filter(c=>c.args.action==='vote').map(c=>[c.args.seat,c.args.rev,c.args.answer]),[[0,0,11],[1,1,12]]);
     assert.equal(game.view.slots[0].answered,1);assert.equal(game.view.slots[1].answered,1);
     assert.equal(game.pending.size,0);
+    limited=true;await game.sync();assert.ok(game.blockedUntil>Date.now());const count=calls.length;await game.sync();assert.equal(calls.length,count);game.blockedUntil=0;
     period=2;timer();await new Promise(r=>setImmediate(r));assert.equal(game.view,null);assert.equal(game.period,2);
     game.dispose();assert.equal(game.abort.signal.aborted,true);
     const boot=fs.readFileSync(path.join(root,'js/mmogame-bootstrap.js'),'utf8');

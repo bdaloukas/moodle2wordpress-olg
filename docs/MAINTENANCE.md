@@ -30,6 +30,8 @@ For an outdated ownership layout, use an appropriate migration tool or
 build/install a clean package on a new test installation. Do not delete
 legacy ownership metadata or fabricate a layout marker.
 
+For the native/security schema transition from 1.10.5, follow [Upgrade 1.11.0](UPGRADE-1.11.0.md).
+
 ## Translation workflow
 
 Native editable sources are the Greek and English PO files and the POT
@@ -72,7 +74,7 @@ publication boundary only.
 2. Run the [manual acceptance checklist](QA-CHECKLIST.md), including
    representative browser smoke tests for the eight game families,
    Greek/English, shared-screen, asynchronous duel, teacher, anonymous
-   and authenticated flows, and experimental collaboration gating.
+   and authenticated flows, and collaborative Quiz HTTPS and admission controls.
 3. Build the actual workspace package:
 
    ```bat

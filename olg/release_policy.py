@@ -20,6 +20,8 @@ NEW_URL = b"'shared/type/snakes/pix/snakes'"
 # Enables the security-only transition from a clean 1.10.5 release ZIP even
 # when the previous external synchronization state is missing.
 REVIEWED_PREVIOUS_GENERATED = {
+    'generated/type/quiz/js/mmogame-quiz-collaboration-language.js': 'f33714fa78031f7a4dce2b8d01bd802955184b3d7868a52acb431eb9947b4c4f',
+
     "generated/type/quiz/classes/collaboration/mmogame_arguegraph_practice.php": "db7dabd5418d68e36271fcd1ec70dae299d127e8929e9d1e374ca2bd082cec44",
     "generated/type/quiz/classes/collaboration/mmogame_collaborative_question.php": "67f69410d9349d3842993386f973e4ef03d6b52bb236419d2a3fe68f29698889",
     "generated/type/wordsearch/classes/class-mmogame-wordsearch-word-bank.php": "5e90f429d9fc3cb807b12980ec8c2630a11bfaae808435ed5291e0563f18633f",

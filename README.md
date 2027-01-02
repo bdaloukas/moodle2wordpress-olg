@@ -10,7 +10,7 @@ It maintains the WordPress port from reviewed Moodle inputs while preserving
 WordPress-specific development. It also builds and audits release ZIPs and
 supports controlled publication to the official WordPress.org SVN repository.
 
-Converter version **3.45.0** · WordPress reference **1.11.0** · layout **4**.
+Converter version **3.47.3** · WordPress reference **1.11.1** · layout **4**.
 
 This is not a universal Moodle-to-WordPress converter, a site migration tool,
 or a replacement for either plugin. New game modes, schema changes and
@@ -43,13 +43,40 @@ See [maintenance guide](docs/MAINTENANCE.md) for details.
 - PHP CLI and Node.js for the candidate syntax and regression checks.
 - A local Moodle `mod/mmogame` source tree and a separate WordPress
   development plugin directory for normal synchronization.
-- The current WordPress plugin uses layout 4 (reference 1.11.0). The
+- The current WordPress plugin uses layout 4 (reference 1.11.1). The
   minimum declared runtime versions are WordPress 6.2 and PHP 8.1.
 - SVN CLI for WordPress release previews and maintainer publication.
 - Git CLI for publishing this converter source repository; GitHub CLI (`gh`)
   is optional for GitHub Actions status and native HTTPS authentication.
 - WordPress-develop, Composer, PHPUnit and a dedicated disposable database
   for the optional native WordPress release suite (Windows runner).
+
+## Demonstration and promotion tools (optional)
+
+Generate original GIFT question banks, provision a new **disposable local**
+Moodle demo course, and capture real browser screenshots and a short MP4.
+These actions are independent of synchronization, packaging and publication.
+
+```bat
+python main.py --demo-questions
+python -m pip install playwright
+python -m playwright install chromium
+python main.py --demo-all --demo-root C:\wamp64\www\moodle --demo-disposable
+```
+
+FFmpeg must be available for video. Use only a test Moodle installation and
+synthetic users. Existing courses are not changed; each provisioning run creates
+a new course and automatically generates the synthetic account password.
+Retry screenshot capture on the newest generated course with
+`python main.py --demo-screenshots --demo-latest` (no video or password prompt
+when the protected local generated credential is available).
+Promotional shared-screen scenes use at most four pupils. To capture only the
+pre-game palette and avatar selection screen, run
+`python main.py --demo-screenshots --demo-latest --demo-scene appearance`.
+Compatible earlier local demo manifests are upgraded in memory. WordPress pages can
+be captured via an editable scene manifest.
+See [Demo and promotion guide](docs/DEMO-MEDIA.md) for all commands, requirements,
+manual hardware captures and review safeguards.
 
 ## Get started
 
@@ -106,7 +133,7 @@ directory. A blocked check does not change installed plugin files. Stop
 active games, avoid concurrent changes and back up files and the database
 before applying updates. File restoration does not restore databases.
 
-For the 1.11.0 reference upgrade, use the reviewed Moodle 2027010101 source.
+For the 1.11.1 reference upgrade, use the reviewed Moodle 2027010101 source.
 First build a candidate with `--build` or merge the updated native WordPress
 files from `wordpress-dev/native/` into the development workspace. Back up
 files and the database; visit WordPress administration to migrate to schema
@@ -134,6 +161,8 @@ All operations use `main.py`. Without an action, it performs a dry run.
 | `--wp-tests` | Run the guarded native WordPress release suites (Windows) |
 | `--svn-preview [ZIP]` | Build or inspect a package and prepare an SVN release plan without remote writes |
 | `--publish [ZIP]` | Publish an explicitly approved OLG release via SVN |
+| `--readme-preview [FILE]` | Review only readme changes for the active SVN version |
+| `--readme-publish [FILE] --readme-plan SHA256` | Publish only the previously reviewed readme changes to trunk and the existing active tag |
 | `--github-preview [ZIP]` | Compare complete converter source snapshot against the GitHub branch; no remote writes or tests run |
 | `--github-publish [ZIP]` | Test, review and publish one fast-forward converter commit after exact confirmation |
 | `--github-status` | Read the exact branch HEAD's converter Actions workflow and both OS jobs |
@@ -163,7 +192,7 @@ From the extracted new converter folder:
 
 ```bat
 py -3.12 main.py --github-preview
-py -3.12 main.py --github-publish --github-message "Update converter to 3.45.0"
+py -3.12 main.py --github-publish --github-message "Update converter to 3.47.3"
 py -3.12 main.py --github-status
 ```
 
@@ -171,8 +200,8 @@ Or publish a **complete converter source ZIP**, not an incremental patch or
 WordPress plugin ZIP:
 
 ```bat
-py -3.12 main.py --github-preview "C:/Downloads/moodle2wordpress-olg_3.45.0.zip" --github-message "Update converter to 3.45.0"
-py -3.12 main.py --github-publish "C:/Downloads/moodle2wordpress-olg_3.45.0.zip" --github-message "Update converter to 3.45.0"
+py -3.12 main.py --github-preview "C:/Downloads/moodle2wordpress-olg_3.47.3.zip" --github-message "Update converter to 3.47.3"
+py -3.12 main.py --github-publish "C:/Downloads/moodle2wordpress-olg_3.47.3.zip" --github-message "Update converter to 3.47.3"
 ```
 
 Review all additions, changes and deletions in `GITHUB-PLAN.txt`. To require
@@ -243,6 +272,25 @@ a successful commit. If the commit outcome is uncertain, check the
 repository before retrying. Preview never uploads, and CI never publishes.
 
 See [manual QA checklist](docs/QA-CHECKLIST.md) and [release guide](docs/MAINTENANCE.md).
+
+## Update only the WordPress.org listing
+
+After the current plugin version is published, edit a standalone copy of
+`readme.txt`. This operation updates documentation without a ZIP, build,
+version bump, database migration or GitHub push:
+
+```bat
+py -3.12 main.py --readme-preview "C:/Downloads/readme.txt"
+py -3.12 main.py --readme-publish "C:/Downloads/readme.txt" --readme-plan SHA256
+```
+
+Replace `SHA256` with the full preview plan digest and keep the same input
+file. Review `README-DIFF.txt` before publishing. The exact current Stable tag
+must remain unchanged. The command modifies only `trunk/readme.txt` and the
+active tag's `readme.txt` (where necessary), in one confirmed SVN commit.
+It cannot bypass WordPress.org release-tag protection. See
+[readme-only publishing](docs/README-PUBLISH.md) for all checks and for
+keeping development copies in sync.
 
 ## Repository layout
 

@@ -1,5 +1,63 @@
 # Changelog
 
+## 3.47.3 — 2027-01-02
+
+- Capture the real two-seat Quiz Split appearance gate, with the shared color
+  palette and individual avatar choices visible before play.
+- Include the new `appearance` scene in generated plans and add it in memory
+  when reusing a compatible older locally generated plan. No new course,
+  session reset, password prompt, or manifest rewrite is necessary when its
+  saved synthetic credential is available.
+- No Moodle or WordPress runtime/plugin version changes.
+
+## 3.47.2 — 2027-01-02
+
+- Wait for actual loaded avatar graphics and allow a configurable browser
+  navigation/action timeout (default 120 seconds). Begin game-page readiness
+  checks at document commit instead of waiting for all document scripts.
+- Add `--demo-latest` to reuse the newest generated local course and protected
+  account credential without creating another course.
+- Report bounded local resource failures, pending requests, JavaScript error
+  types and safe game-interface counters for failed synthetic Moodle scenes.
+- Avoid routing callbacks for same-origin requests; preserve the cross-origin
+  navigation guard. No changes to either runtime plugin or its version.
+
+## 3.47.1 — 2027-01-02
+
+- Generate a Moodle-policy-compatible random password for new local demo
+  accounts without a terminal prompt; automatically reuse a protected local
+  credential for later captures.
+- Start independent and Split activities through the native teacher services
+  during provisioning instead of relying on browser-side teacher buttons.
+- Improve live reporting of scene failures, including failed step, expected
+  and observed seat counts, incremental reports and separate diagnostic images
+  restricted to the synthetic local game pages.
+- Use explicit plain-text GIFT quiz questions so the collaborative bank can
+  consume the generated questions; skip optional ArgueGraph media when the
+  current site security policy disallows GUID access.
+- Use 2- and 4-seat Quiz Split promotion scenes rather than a 9-seat image.
+- Select visibly different palettes and unused avatars through the native
+  choice controls where available; do not recolor the captured gameplay.
+- Capture each of the eight game types and append an English caption below
+  each promotional screenshot; retain the uncropped real original separately.
+- No changes to the Moodle or WordPress plugins or their versions.
+
+## 3.47.0 — 2027-01-02
+
+- Add optional isolated demo course provisioning, original GIFT content,
+  Playwright screenshots and FFmpeg promotional video creation.
+- Preserve the existing converter, WordPress reference 1.11.1 and publication workflows.
+
+
+## 3.46.0 — 2027-01-01
+
+Add digest-bound readme-only preview and interactive publication for the
+active WordPress.org release. Restrict commits to existing readme.txt files
+in trunk and the active tag, verify the version, metadata, SVN status and
+published revision, and do not retry an uncertain commit. Update the OLG
+reference to 1.11.1 with revised public documentation and description.
+Moodle reference 2027010101 and database schema 1.0.23 are unchanged.
+
 ## 3.45.0 — 2027-01-01 (candidate)
 
 Review Moodle 2027010101 and update OLG reference to 1.11.0. Enable collaborative Quiz modes after additive schema 1.0.23 migration; enforce HTTPS or loopback transport, bounded keyed-hash request counters and client backoff. Preserve native/source ownership and existing gameplay. Native and public acceptance remain release gates.

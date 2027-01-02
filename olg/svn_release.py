@@ -285,11 +285,24 @@ class SVN:
 
     def commit_interactive(self, wc, version, username, *, timeout=1200):
         """One commit in the real terminal; SVN itself reads the secret."""
+        self._commit_interactive(wc, username, f'Release {NAME} {version}',
+                                 ('trunk', 'tags/' + version), timeout=timeout)
+
+    def commit_readme_interactive(self, wc, version, username, paths, *, timeout=1200):
+        """One atomic commit of existing, explicitly named readme files only."""
+        version_key(version)
+        allowed = {'trunk/readme.txt', f'tags/{version}/readme.txt'}
+        require(bool(paths) and len(paths) == len(set(paths)) and set(paths) <= allowed,
+                'Readme-only commit contains an unexpected path.')
+        self._commit_interactive(wc, username, f'Update {NAME} {version} readme only',
+                                 paths, timeout=timeout)
+
+    def _commit_interactive(self, wc, username, message, paths, *, timeout):
         require(sys.stdin.isatty() and sys.stdout.isatty() and sys.stderr.isatty(),
                 'The SVN authentication prompt needs an interactive terminal.')
         cmd = self.command(
-            ('commit', '--username', username, '--message', f'Release {NAME} {version}',
-             '--', 'trunk', 'tags/' + version), interactive=True)
+            ('commit', '--username', username, '--message', message, '--', *paths),
+            interactive=True)
         print('Enter your SVN-specific password at the SVN client prompt. '
               'Reject any unexpected certificate warning. No password is passed through Python.',
               flush=True)

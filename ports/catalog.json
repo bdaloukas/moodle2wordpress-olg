@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "moodle_version": "2027010101",
-  "wordpress_version": "1.11.0",
+  "wordpress_version": "1.11.1",
   "files": {
     "admin/class-mmogame-admin-question-bank.php": {
       "sha256": "9dcaa5ab535e6d1b31cfdde7c0cf6f08ae8b566250dc8e07ab89d35820b332f6"
@@ -229,10 +229,10 @@
       "sha256": "172338802b716c82cb70fec964c883d05b8eaf7f3b2f84c372ec01f253ecc0e3"
     },
     "octopus-learning-games.php": {
-      "sha256": "4072561e342dfd7d8e66b75430fcf3c87dbaf982bf0c27831f812dc18c132ac9"
+      "sha256": "976deb7da6325a08fa6d30bb7cd6ccce7538de425fd85a88867e0234571a8981"
     },
     "readme.txt": {
-      "sha256": "839e8cb04600f2d811734cf96a3c02e6fcd58d4a407c5fdea951ebb22d2c1e31"
+      "sha256": "1143f69cf92d4245079df99c19ae19347bcb1545db83b791d8c26741fd91f97e"
     },
     "type/anagram/anagram-shared.css": {
       "sha256": "4a6244cff869aa0aedcd66faa12cc3e1f55447a9e6529e810a6cfa0686fec8b6"

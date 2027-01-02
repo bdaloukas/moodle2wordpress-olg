@@ -4,15 +4,15 @@ Tags: game, quiz, learning, education, multiplayer
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.11.0
+Stable tag: 1.11.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Educational quiz, word, number and board games for individual, competitive and collaborative learning on WordPress.
+Educational games for individual, competitive and collaborative learning, with eight game types and 61 game-mode combinations.
 
 == Description ==
 
-Octopus Learning Games provides eight educational game types for use in classrooms and other learning environments. Teachers can create activities, select learning content where applicable, and embed playable games in WordPress pages using shortcodes.
+Octopus Learning Games is an educational gaming platform for WordPress. Its eight game types and 61 game-mode combinations support individual practice, competition and collaboration. Teachers create learning activities, select content and embed games in pages using shortcodes. The responsive interface adapts to desktops, laptops, tablets and smartphones.
 
 = Games =
 
@@ -38,16 +38,22 @@ Available modes depend on the game type. They include individual play (Alone), a
 * Syllable: Alone, ADuel, Split, SplitRace, Cooperative, SplitRelay and SplitTeamRace.
 * WordSearch: Alone, ADuel, Split, SplitRace, Cooperative, SplitRelay and SplitTeamRace.
 
-Collaborative Quiz modes support supervised classroom enrollment, shared-screen peer discussion and group decisions. Public participation requires HTTPS; local HTTP is restricted to loopback development sites.
+= Collaborative Quiz =
+
+* ArgueGraph: pairs learners who initially disagree to encourage peer discussion and argumentation.
+* Majority: groups make decisions through majority voting.
+* Unanimity: groups discuss and work toward unanimous agreement.
+
+Teachers manage classroom sessions and issue join codes. Public participation requires HTTPS; local HTTP is restricted to loopback development sites.
 
 = Features =
 
-* Individual and shared-device learning activities with mode-specific scoring, rankings and feedback.
+* Individual and shared-device activities with scoring, rankings and feedback.
 * Adaptive question selection and answer-specific feedback in supported Quiz modes.
-* Keyboard and touch interaction, with avatars and other input options where supported.
-* WordPress question bank with category and type filters, literal search, paginated results, an optional question-quality review and question editing.
+* Keyboard and touch controls, avatars and other supported input options.
+* Question bank with filters, search, pagination, optional quality review and editing.
 * GIFT import and export for supported question types and feedback.
-* Administration of game sessions, grades and history, with research CSV exports and a learning analytics dashboard.
+* Session administration, grades, history, research CSV exports and learning analytics.
 * Optional learning-event recording, disabled by default.
 * Greek and English translations.
 
@@ -55,13 +61,13 @@ Reports describe observed practice performance. They do not measure delayed lear
 
 == Installation ==
 
-1. Install and activate Octopus Learning Games from the WordPress Plugins page, or upload the plugin folder to the WordPress plugins directory.
-2. Open the plugin's administration pages. Create or import suitable question-bank content for a game type that uses questions.
-3. Create and enable an activity, then insert its generated shortcode in a WordPress page or post. For example, an activity whose ID is 1 uses:
+1. Install and activate Octopus Learning Games through the WordPress Plugins page.
+2. Create or import question-bank content for game types that use questions.
+3. Create and enable an activity, then insert its generated shortcode in a page or post. Example:
 
 `[octopus_learning_games id="1"]`
 
-4. Open the page containing the shortcode and start the activity.
+4. Open the page and start the activity.
 
 The legacy `[mmogame]` shortcode is retained for existing installations.
 
@@ -69,7 +75,7 @@ The legacy `[mmogame]` shortcode is retained for existing installations.
 
 = Can participants play without a WordPress account? =
 
-Supported activities can use guest sessions. Authentication and participation options depend on the activity type and configuration.
+Yes, where supported and enabled. Collaborative Quiz participants join a teacher-managed session using a classroom code. Authentication options depend on the activity configuration; public Collaborative Quiz requires HTTPS.
 
 = Is multiplayer online? =
 
@@ -93,7 +99,7 @@ Gameplay data is retained by default. Administrators may enable permanent data r
 
 = Are all game modes available by default? =
 
-All listed modes are available once their database schemas are ready. Collaborative Quiz requires the teacher to configure a session and issue a classroom join code.
+Yes, after the database upgrade. The three collaborative Quiz modes require teacher-managed sessions, not development switches.
 
 == Requirements ==
 
@@ -105,15 +111,20 @@ All listed modes are available once their database schemas are ready. Collaborat
 
 == Screenshots ==
 
-1. Starting game with one player in the device.
+1. Starting game with one player on the device.
 2. Quiz gameplay screen with answers, timer, and score (QuizAlone).
 3. Quiz gameplay screen with answers, timer, and score (QuizAduel).
 4. Starting game with two players in one computer using gamepads (gamepads are optional).
 5. Quiz gameplay screen with answers, timer, and score (QuizSplit).
-6. Quiz gameplay screen with answers, timer, and score (Mobile phone).
+6. Quiz gameplay screen with answers, timer, and score (mobile phone).
 7. Administrative page.
 
 == Changelog ==
+
+= 1.11.1 =
+
+* Updated the plugin description, collaborative learning documentation and FAQ.
+* No gameplay or database schema changes.
 
 = 1.11.0 =
 
@@ -147,6 +158,10 @@ All listed modes are available once their database schemas are ready. Collaborat
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.11.1 =
+
+Documentation update; schema remains 1.0.23.
 
 = 1.11.0 =
 

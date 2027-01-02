@@ -67,7 +67,7 @@ class LearningDashboardTests(unittest.TestCase):
 
     def test_catalogue_and_version(self):
         catalog=json.loads((PORTS/"catalog.json").read_text(encoding="utf-8"))
-        self.assertEqual(catalog["wordpress_version"],"1.11.0")
+        self.assertEqual(catalog["wordpress_version"],"1.11.1")
         for rel in [
             "admin/includes/class-mmogame-admin-learning-dashboard.php",
             "admin/includes/class-mmogame-learning-dashboard-view.php",

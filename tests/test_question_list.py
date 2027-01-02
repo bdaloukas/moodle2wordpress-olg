@@ -130,7 +130,7 @@ class QuestionListTests(unittest.TestCase):
 
     def test_release_and_reviewed_catalogue(self):
         rel = ADMIN + "class-mmogame-admin-question-list.php"
-        self.assertEqual(self.catalog["wordpress_version"], "1.11.0")
+        self.assertEqual(self.catalog["wordpress_version"], "1.11.1")
         self.assertFalse(official_has(rel))
         self.assertEqual(sha((self.root / rel).read_bytes()), self.catalog["files"][rel]["sha256"])
         name = "tests/question-list.test.php"

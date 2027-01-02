@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Octopus Learning Games
- * Description: Educational multiplayer quiz games for WordPress.
- * Version: 1.11.0
+ * Description: Educational games for individual, competitive and collaborative learning on WordPress.
+ * Version: 1.11.1
  * Requires at least: 6.2
  * Requires PHP: 8.1
  * Author: Vasileios Daloukas
@@ -22,7 +22,7 @@ define( 'MMOGAME_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MMOGAME_URL', plugin_dir_url( __FILE__ ) );
 
 define( 'MMOGAME_PLUGIN_FILE', __FILE__ );
-define( 'MMOGAME_VERSION', '1.11.0' );
+define( 'MMOGAME_VERSION', '1.11.1' );
 
 define( 'MMOGAME_DB_VERSION', '1.0.23' );
 

@@ -21,7 +21,7 @@ class ReleaseAuditTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.path = Path(self.temp.name) / "octopus-learning-games.1.11.0.zip"
+        self.path = Path(self.temp.name) / "octopus-learning-games.1.11.1.zip"
         # Metadata from the real reference, not a second hand-written version.
         files = ROOT / "ports/files"
         self.files = {name: b"fixture" for name in REQUIRED | SECURITY_REQUIRED}
@@ -55,7 +55,7 @@ class ReleaseAuditTests(unittest.TestCase):
     def test_valid_metadata_and_ownership(self):
         result = self.make()
         self.assertEqual(result["blockers"], [])
-        self.assertEqual(result["version"], "1.11.0")
+        self.assertEqual(result["version"], "1.11.1")
         self.assertEqual(result["database_version"], "1.0.23")
         self.assertEqual(result["layout"], {"schema": 4})
         self.assertEqual(result["file_count"], len(self.files))
@@ -72,7 +72,7 @@ class ReleaseAuditTests(unittest.TestCase):
         self.assertTrue(any("Snakes client" in b for b in result["blockers"]))
 
     def test_mismatch_and_old_layout(self):
-        self.files["readme.txt"] = self.files["readme.txt"].replace(b"Stable tag: 1.11.0", b"Stable tag: 1.0.3")
+        self.files["readme.txt"] = self.files["readme.txt"].replace(b"Stable tag: 1.11.1", b"Stable tag: 1.0.3")
         self.files["generated/layout.json"] = b'{"schema":3}'
         result = self.make()
         self.assertTrue(any("Stable tag" in b for b in result["blockers"]))

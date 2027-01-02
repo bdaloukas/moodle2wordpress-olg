@@ -1,6 +1,6 @@
 # Native WordPress integration tests
 
-The runtime candidate is OLG 1.11.0, database schema 1.0.23, layout 4.
+The runtime candidate is OLG 1.11.1, database schema 1.0.23, layout 4.
 The prior release gate had 171 ordinary scenarios and 4 separate upgrade tests. The candidate adds two collaboration scenarios and an additive schema step; these need a fresh run. The prior scenarios were confirmed by the maintainer on WordPress 7.2, PHP 8.4.15 and
 PHPUnit 9.6.39. See the [validation record](../../../docs/VALIDATION.md).
 

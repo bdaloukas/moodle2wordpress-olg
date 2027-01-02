@@ -16,7 +16,9 @@ from olg.bridge_common import snapshot, safe_path
 from olg.build_package import build_package, package_workspace
 from olg.release_audit import audit_package
 from olg.svn_release import run_release
+from olg.svn_readme import run_readme
 from olg.github_release import run_github, github_status
+from olg.demo import runner as demo
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = PROJECT_ROOT / "config.json"
@@ -45,6 +47,8 @@ def parse_arguments(argv=None):
     action.add_argument("--wp-tests", action="store_true", help="Run the installed native WordPress release gate (Windows; explicit disposable DB opt-in required)")
     action.add_argument("--svn-preview", nargs="?", const="", metavar="ZIP", help="Preview SVN release; omit ZIP to create a checked package from the workspace")
     action.add_argument("--publish", nargs="?", const="", metavar="ZIP", help="Publish via SVN after preview and exact interactive confirmation; omit ZIP to package workspace")
+    action.add_argument("--readme-preview", nargs="?", const="", metavar="FILE", help="Preview only readme.txt changes for the active published SVN release")
+    action.add_argument("--readme-publish", nargs="?", const="", metavar="FILE", help="Publish only readme.txt changes after a matching preview and interactive confirmation")
     action.add_argument("--github-preview", nargs="?", const="", metavar="ZIP",
                         help="Preview publishing the complete converter snapshot to GitHub; omit ZIP to use this project")
     action.add_argument("--github-publish", nargs="?", const="", metavar="ZIP",
@@ -56,6 +60,7 @@ def parse_arguments(argv=None):
         "--restore", type=Path, metavar="BACKUP",
         help="Restore a completed file-only backup",
     )
+    demo.add_arguments(parser, action)
     parser.add_argument(
         "--config", type=Path,
         help="Configuration file (default: config.json next to main.py)",
@@ -67,11 +72,16 @@ def parse_arguments(argv=None):
     parser.add_argument("--github-message", help="Commit message for a GitHub preview/publication")
     parser.add_argument("--github-plan", metavar="SHA256",
                         help="Require a previously reviewed GitHub plan digest before publishing")
+    parser.add_argument("--readme-plan", metavar="SHA256", help="Required preview digest for --readme-publish")
     args = parser.parse_args(argv)
     if args.github_message is not None and args.github_preview is None and args.github_publish is None:
         parser.error("--github-message requires --github-preview or --github-publish")
     if args.github_plan is not None and args.github_publish is None:
         parser.error("--github-plan requires --github-publish")
+    if args.readme_plan is not None and args.readme_publish is None:
+        parser.error("--readme-plan requires --readme-publish")
+    if args.readme_publish is not None and not args.readme_plan:
+        parser.error("--readme-publish requires --readme-plan from --readme-preview")
     return args
 
 
@@ -94,7 +104,8 @@ def load_config(args):
             config[name] = value
     explicit_zip = bool(args.svn_preview or args.publish)
     github_action = args.github_preview is not None or args.github_publish is not None or args.github_status
-    required = () if explicit_zip or github_action else (("source", "output") if args.build else
+    readme_action = args.readme_preview is not None or args.readme_publish is not None
+    required = () if explicit_zip or github_action or readme_action or demo.is_demo(args) else (("source", "output") if args.build else
         (("target",) if args.inventory or args.ownership is not None or args.wp_tests else ("source", "target", "output")))
     for name in SVN_OPTION_NAMES + GITHUB_OPTION_NAMES:
         if config[name] is not None and (not isinstance(config[name], str) or not config[name].strip()):
@@ -144,7 +155,18 @@ def main(argv=None):
     if args.github_publish is not None and not (sys.stdin.isatty() and sys.stdout.isatty() and sys.stderr.isatty()):
         print("BLOCKED: --github-publish requires an interactive terminal.", file=sys.stderr)
         return 2
+    if args.readme_publish is not None and not (sys.stdin.isatty() and sys.stdout.isatty() and sys.stderr.isatty()):
+        print("BLOCKED: --readme-publish requires an interactive terminal.", file=sys.stderr)
+        return 2
     config = load_config(args)
+    if demo.is_demo(args):
+        return demo.run(args, config, PROJECT_ROOT)
+    if args.readme_preview is not None or args.readme_publish is not None:
+        requested = args.readme_publish if args.readme_publish is not None else args.readme_preview
+        return run_readme(Path(requested) if requested else PROJECT_ROOT / "ports" / "files" / "readme.txt",
+                          publish=args.readme_publish is not None,
+                          svn_executable=config.get("svn"), username=config.get("svn_username"),
+                          work_dir=config.get("svn_work_dir"), expected_plan=args.readme_plan)
     if args.github_status:
         return github_status(source_root=PROJECT_ROOT, git_executable=config.get("git"),
                              gh_executable=config.get("gh"), repo=config.get("github_repo"),

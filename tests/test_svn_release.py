@@ -69,7 +69,7 @@ class SvnReleaseTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name)
-        self.path=self.root/'octopus-learning-games.1.11.0.zip'
+        self.path=self.root/'octopus-learning-games.1.11.1.zip'
         self.work=self.root/'review'
         files={name:b'fixture' for name in REQUIRED | SECURITY_REQUIRED}
         files.update({name:LICENSE_NEW for name in RELICENSED})
@@ -135,12 +135,12 @@ class SvnReleaseTests(unittest.TestCase):
         self.client.run.assert_not_called()
 
     def test_approved_publication_one_commit_and_verify(self):
-        with patch('builtins.input',return_value='PUBLISH 1.11.0'):
+        with patch('builtins.input',return_value='PUBLISH 1.11.1'):
             self.assertEqual(svn.run_release(self.path,publish=True,username='author',work_dir=self.work),0)
         self.client.run.assert_not_called()
         self.client.commit_interactive.assert_called_once()
         args = self.client.commit_interactive.call_args.args
-        self.assertEqual(args[1:], ('1.11.0', 'author'))
+        self.assertEqual(args[1:], ('1.11.1', 'author'))
         self.assertEqual(args[0].name, 'svn-working-copy')
         self.assertFalse(self.client.commit_interactive.call_args.kwargs)
         self.verify.assert_called_once()
@@ -154,7 +154,7 @@ class SvnReleaseTests(unittest.TestCase):
 
     def test_ambiguous_commit_does_not_retry(self):
         self.client.commit_interactive.side_effect=svn.ReleaseError('network interrupted')
-        with patch('builtins.input',return_value='PUBLISH 1.11.0'):
+        with patch('builtins.input',return_value='PUBLISH 1.11.1'):
             self.assertEqual(svn.run_release(self.path,publish=True,username='author',work_dir=self.work),3)
         self.client.commit_interactive.assert_called_once()
         self.client.run.assert_not_called()
@@ -164,7 +164,7 @@ class SvnReleaseTests(unittest.TestCase):
     def test_repeated_version_is_blocked(self):
         def checkout(client,run):
             wc,rev=self.fake_checkout(client,run)
-            (wc/'tags'/'1.11.0').mkdir()
+            (wc/'tags'/'1.11.1').mkdir()
             return wc,rev
         self.checkout.side_effect=checkout
         self.assertEqual(svn.run_release(self.path,work_dir=self.work),2)
@@ -205,13 +205,13 @@ class SvnCommandTests(unittest.TestCase):
                 patch('sys.stdin.isatty', return_value=True), \
                 patch('sys.stdout.isatty', return_value=True), \
                 patch('sys.stderr.isatty', return_value=True):
-            self.client.commit_interactive(wc, '1.11.0', 'author')
+            self.client.commit_interactive(wc, '1.11.1', 'author')
         command = execute.call_args.args[0]
         self.assertEqual(command, [
             'svn.exe', 'commit', '--username', 'author', '--message',
-            'Release Octopus Learning Games 1.11.0', '--force-interactive',
+            'Release Octopus Learning Games 1.11.1', '--force-interactive',
             '--no-auth-cache', '--config-dir', str(self.config), '--',
-            'trunk', 'tags/1.11.0'
+            'trunk', 'tags/1.11.1'
         ])
         self.assertNotIn('--non-interactive', command)
         self.assertNotIn('--password', command)
@@ -227,14 +227,14 @@ class SvnCommandTests(unittest.TestCase):
                 patch('sys.stdout.isatty', return_value=True), \
                 patch('sys.stderr.isatty', return_value=True):
             with self.assertRaisesRegex(svn.ReleaseError, 'Interactive SVN commit failed'):
-                self.client.commit_interactive(self.root, '1.11.0', 'author')
+                self.client.commit_interactive(self.root, '1.11.1', 'author')
         execute.assert_called_once()
 
     def test_native_commit_requires_terminal(self):
         with patch.object(svn.subprocess, 'run') as execute, \
                 patch('sys.stdin.isatty', return_value=False):
             with self.assertRaisesRegex(svn.ReleaseError, 'interactive terminal'):
-                self.client.commit_interactive(self.root, '1.11.0', 'author')
+                self.client.commit_interactive(self.root, '1.11.1', 'author')
         execute.assert_not_called()
 
     def test_command_without_delimiter_retains_options(self):
@@ -282,15 +282,15 @@ class LocalSvnStagingTests(unittest.TestCase):
                 old = svn.inventory(wc / 'trunk')
                 self.assertEqual(svn.deletion_roots(old, new),
                                  ['obsolete dir', 'remove me.txt'])
-                svn.stage_release(client, wc, package, old, new, '1.11.0')
+                svn.stage_release(client, wc, package, old, new, '1.11.1')
                 self.assertEqual(client.last_revision(url), revision, 'Staging must not commit')
                 svn.equal_trees(svn.inventory(wc / 'trunk'), new, 'Local staged trunk')
-                svn.equal_trees(svn.inventory(wc / 'tags' / '1.11.0'), new, 'Local staged tag')
+                svn.equal_trees(svn.inventory(wc / 'tags' / '1.11.1'), new, 'Local staged tag')
                 client.run('commit', '--message', 'Isolated local test commit',
-                           'trunk', 'tags/1.11.0', cwd=wc)
+                           'trunk', 'tags/1.11.1', cwd=wc)
                 committed = client.last_revision(url)
                 self.assertNotEqual(committed, revision)
-                for rel, name in (('trunk', 'verified-trunk'), ('tags/1.11.0', 'verified-tag')):
+                for rel, name in (('trunk', 'verified-trunk'), ('tags/1.11.1', 'verified-tag')):
                     client.run('export', '-r', committed, url + '/' + rel, root / name)
                     svn.equal_trees(svn.inventory(root / name), new, 'Local committed ' + rel)
                 self.assertEqual(client.run('cat', url + '/tags/1.0.3/marker.txt'), b'old tag')

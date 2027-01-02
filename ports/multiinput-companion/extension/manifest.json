@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Octopus Learning Games - MultiInput",
+  "version": "1.5.0",
+  "description": "Independent local mice, optional single touchpad, and keyboards for Octopus Learning Games player panels.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3a9LojDkUfuWSghxZ9hOnyeVlkLezFEhd7jpZ8Kg0lSvx3WWZ0GZ6wh6aCGpXh8kT1y3nJ4TCHi9qvBUD/mR4zzXDnbFQvv0Od56v5cYxOIaBK+cCodUhI0jIC7LOSANQpBslIKWdz62Rb/KHxWh/yrAAfQ6QFhbt0C6HSn/ULBuBh/fV89B3huul8qk/EXaCL6LRDPyWxRyaSd4hLUJJRNY+qu5MoGW0qDJWu1AjurmJWr0ogGOJchrSgHb+SeYSi1LeFA/UXt0Nr9tMer5WOYA7nsAQHcD91BCgGGEE4Y9Rrkrkjn7m9SsCkPX8AY0vOIeYS7d3MnbtS5/JOG/BwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_title": "Activate Octopus Learning Games MultiInput"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

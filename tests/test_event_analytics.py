@@ -57,7 +57,7 @@ class EventAnalyticsTests(unittest.TestCase):
 
     def test_version_and_catalog(self):
         catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
-        self.assertEqual(catalog["wordpress_version"], "1.11.1")
+        self.assertEqual(catalog["wordpress_version"], "1.12.2")
         self.assertEqual(catalog["tests"]["tests/event-analytics.test.php"],
                          sha((PORTS / "tests/event-analytics.test.php").read_bytes()))
         filename="admin/includes/class-mmogame-admin-event-analytics.php"

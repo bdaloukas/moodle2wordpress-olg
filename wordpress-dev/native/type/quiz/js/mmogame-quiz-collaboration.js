@@ -206,13 +206,13 @@
                 }
             }
         }
-        panel(parent,i){const panel=add(parent,'section','olg-qc-panel seat-'+i);add(panel,'h3','',name(i));return panel;}
+        panel(parent,i){const panel=add(parent,'section','olg-qc-panel seat-'+i);panel.dataset.mmogameMultiSeat=String(i);add(panel,'h3','',name(i));return panel;}
         question(panel,q,seat,show=true,active=true){
             if(show)add(panel,'h3','olg-qc-question',q.text);
             if(!active||this.pending.has(seat)){add(panel,'p','olg-qc-notice',t('submitted'));return;}
             const choices=add(panel,'div','olg-qc-options');
             q.options.forEach((o,i)=>{
-                const b=button(choices,(i+1)+'. '+o.text,()=>this.vote(seat,o.id),'olg-qc-choice');
+                const b=button(choices,(i+1)+'. '+o.text,()=>this.vote(seat,o.id),'olg-qc-choice');b.dataset.mmogameMultiOption=String(i+1);
                 if(this.cursors[seat]===i)b.classList?.add('olg-qc-cursor');
             });
         }

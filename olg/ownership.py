@@ -95,6 +95,10 @@ def arrange(desired, outputs, js_map, copy_paths, native_inputs=None, *, publica
     for rel in result:
         result[rel] = shared_assets.rewrite(result[rel], rel)
 
+    if "js/mmogame-multiinput.js" in result:
+        from .multiinput_port import mark_seats
+        mark_seats(result)
+
     frontend_assets.relocate(result, frontend, relocated)
     language_catalogs.relocate(result, relocated, native_inputs)
     result[MARKER] = marker_bytes()

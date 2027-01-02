@@ -95,7 +95,7 @@ class TestFileTransaction(unittest.TestCase):
         self.assertFalse(sync.checked)
         self.assertIsNone(sync.checked_signature)
         summary=sync.report()
-        self.assertEqual(summary["installed_wordpress_version"],"1.11.1")
+        self.assertEqual(summary["installed_wordpress_version"],"1.12.2")
         self.assertEqual(summary["target_file_count"],len(sync.target_before))
         changes={row["path"]:row for row in summary["input_changes"]}
         self.assertEqual({p:r["status"] for p,r in changes.items()},

@@ -4,7 +4,7 @@ Tags: game, quiz, learning, education, multiplayer
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.11.1
+Stable tag: 1.12.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,20 +12,11 @@ Educational games for individual, competitive and collaborative learning, with e
 
 == Description ==
 
-Octopus Learning Games is an educational gaming platform for WordPress. Its eight game types and 61 game-mode combinations support individual practice, competition and collaboration. Teachers create learning activities, select content and embed games in pages using shortcodes. The responsive interface adapts to desktops, laptops, tablets and smartphones.
+Teachers create and embed activities using shortcodes, for individual practice, competition and collaboration on desktop and mobile devices.
 
 = Games =
 
-* Anagram: rearrange letter tiles to reconstruct words.
-* Crossword: solve connected word grids using short-answer questions.
-* Hangman: discover words by selecting letters, with individual, competitive and teacher-controlled rounds.
-* PWN: a number-based game that does not require a question bank.
-* Quiz: answer questions individually or in competitive and shared-device sessions.
-* Snakes: answer questions and move around a game board.
-* Syllable: combine syllables to construct words.
-* WordSearch: find words hidden in a letter grid.
-
-Available modes depend on the game type. They include individual play (Alone), asynchronous two-player competition (ADuel), independent split-screen play, races, team tasks, relay play and cooperative modes.
+Eight types: Anagram, Crossword, Hangman, PWN (number practice), Quiz, Snakes, Syllable and WordSearch. Activities cover vocabulary, arithmetic and question-based practice, with individual, competitive and cooperative modes.
 
 = Game modes by type =
 
@@ -59,6 +50,21 @@ Teachers manage classroom sessions and issue join codes. Public participation re
 
 Reports describe observed practice performance. They do not measure delayed learning retention on their own.
 
+= Optional multi-device input on Windows =
+
+Shared-screen players can use independent USB mice and keyboards on supported multi-seat modes. Install and explicitly activate the Octopus Learning Games MultiInput companion (Chrome or Edge), then assign devices in the game. Esc releases capture. The last assignment can be restored locally in the same browser and site installation; an optional laptop touchpad is treated as one combined unidentified mouse source. Shared team boards and single-player sessions retain their ordinary controls.
+
+The Windows companion is distributed separately at https://github.com/bdaloukas/moodle2wordpress-olg/releases/tag/multiinput-1.5.0 .
+
+= Suggested research citations =
+
+Please cite one or both relevant studies when publishing research using Octopus Learning Games:
+
+* Daloukas, V., Karatrantou, A., Koutromanos, G., & Panagiotakopoulos, C. (2026). Practice package design in computer-assisted learning: Intrinsic interest and delayed retention. International Journal on Integrating Technology in Education, 15(3), 15–28. https://doi.org/10.5121/ijite.2026.15302
+* Daloukas, V., Karatrantou, A., Koutromanos, G., & Panagiotakopoulos, C. (2026). Sharing screens during individualised digital game-based practice: Delayed performance and pupil experience in primary classrooms. International Journal on Integrating Technology in Education, 15(4), 1–18. https://doi.org/10.5121/ijite.2026.15401
+
+The additional Moodle-derived MultiInput controller is licensed GPL-3.0-or-later; other components retain their existing license notices.
+
 == Installation ==
 
 1. Install and activate Octopus Learning Games through the WordPress Plugins page.
@@ -75,11 +81,11 @@ The legacy `[mmogame]` shortcode is retained for existing installations.
 
 = Can participants play without a WordPress account? =
 
-Yes, where supported and enabled. Collaborative Quiz participants join a teacher-managed session using a classroom code. Authentication options depend on the activity configuration; public Collaborative Quiz requires HTTPS.
+Yes, where supported. Collaborative Quiz uses a classroom join code and requires HTTPS except on loopback.
 
 = Is multiplayer online? =
 
-ADuel supports asynchronous competition against a recorded opponent. Other modes support shared-device or split-screen participants, and some modes use teacher-controlled sessions. The available arrangements depend on the game.
+ADuel supports asynchronous competition. Other modes support shared screens or teacher-managed sessions.
 
 = Does every game need a question bank? =
 
@@ -121,6 +127,19 @@ Yes, after the database upgrade. The three collaborative Quiz modes require teac
 
 == Changelog ==
 
+= 1.12.2 =
+* Fix opaque game overlays and close-control placement. No database changes.
+
+= 1.12.1 =
+* Fixed shared-screen Quiz startup after selecting the number of learners.
+* Preserve the appearance gate data when waiting for the game to start.
+* No database schema changes.
+
+= 1.12.0 =
+* Optional Windows MultiInput: assign separate mice and keyboards to independently owned game panels, release with Esc, and restore the last local assignment.
+* MultiInput requires the separately distributed browser extension and Windows helper 1.5.0. No new server-side device identifiers are stored.
+
+
 = 1.11.1 =
 
 * Updated the plugin description, collaborative learning documentation and FAQ.
@@ -135,15 +154,8 @@ Yes, after the database upgrade. The three collaborative Quiz modes require teac
 
 = 1.10.5 =
 
-* Expanded the WordPress edition from the 1.0.3 public release to eight game types and their mode-specific activities.
-* Added Anagram, Crossword, Hangman, PWN, Snakes, Syllable and WordSearch game types alongside Quiz.
-* Added individual, asynchronous, shared-device, competitive and collaborative modes where applicable.
-* Extended Quiz feedback, supported GIFT imports and exports, and legacy shortcode compatibility.
-* Added question-bank search, filters, pagination, quality review and the question editor.
-* Added game-session history, research reporting, learning analytics and optional learning-event recording.
-* Included experimental Quiz collaboration modes for isolated test installations; these remain disabled by default.
-* Updated Greek and English PHP and JavaScript translation catalogs.
-* Updated the database schema to 1.0.22, with additive migrations from the original public version.
+* Added seven game types, shared-screen modes, GIFT import/export, question-bank management, feedback, reports and analytics.
+* Updated Greek and English translations and database schema to 1.0.22.
 
 = 1.0.3 =
 
@@ -159,17 +171,17 @@ Yes, after the database upgrade. The three collaborative Quiz modes require teac
 
 == Upgrade Notice ==
 
-= 1.11.1 =
+= 1.12.2 =
 
-Documentation update; schema remains 1.0.23.
+Fixes game overlays. No database changes.
 
-= 1.11.0 =
+= 1.12.1 =
 
-Back up plugin files and the database, finish active games, and visit WordPress administration to complete schema 1.0.23. Verify the three collaborative Quiz modes on an HTTPS staging site before deployment.
+Fixes Quiz Split startup after changing seat count. No database schema changes.
 
-= 1.10.5 =
+= 1.12.0 =
 
-Back up plugin files and the database before upgrading. Visit the WordPress administration to complete any pending database migrations to schema 1.0.22. Verify existing questions, shortcodes and game history on a staging installation before deploying to a production site.
+Install the full package; database schema remains 1.0.23. MultiInput requires the separate Windows companion 1.5.0. Back up files and data and test on staging first.
 
 == Privacy ==
 
@@ -179,11 +191,11 @@ Administrators can optionally enable learning-event recording for supported game
 
 Collaborative Quiz keeps short-lived keyed-hash rate counters in a separate table, not raw peer addresses or station secrets. Expired counters are removed during subsequent traffic.
 
-Site administrators should review who can access reports and exports, define appropriate retention practices for their educational context, and protect any exported data and backups. Gameplay records are retained on uninstall unless permanent deletion has been explicitly enabled.
+Administrators should protect reports and backups and define retention practices. Data is retained on uninstall unless permanent deletion is enabled.
 
 == External Services ==
 
-The plugin's gameplay and reporting features operate on the local WordPress site. Gameplay data is not sent by the plugin to a third-party service.
+Gameplay and reports stay on the local WordPress site. The optional companion download opens GitHub only on request.
 
 == Credits ==
 

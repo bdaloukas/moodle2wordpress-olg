@@ -3,8 +3,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const plugin = process.argv[2] || path.join(__dirname, '../files');
-const window = {MMOGAME: {MmoGameSplit: class {}, quiz: {}}};
-const context = {window, document: {}, wp: {i18n: {__: t => t}}, console, setTimeout, clearTimeout, AbortController};
+const window = {MMOGAME: {MmoGame: class {}, quiz: {}}};
+const context = {window, document: {createElement:()=>({})}, wp: {i18n: {__: t => t}}, console, setTimeout, clearTimeout, AbortController};
+vm.runInNewContext(fs.readFileSync(path.join(plugin,'generated/js/mmogamesplit.js'),'utf8'), context);
 vm.runInNewContext(fs.readFileSync(path.join(plugin,'generated/type/quiz/js/mmogametypequizsplit.js'),'utf8'), context);
 const Split = window.MMOGAME.quiz.MmoGame_Quiz_Split;
 function fixture() {
@@ -18,6 +19,68 @@ function fixture() {
 }
 (async()=>{
   let n=0;
+  // The actual gate <select> gives a string, even when its options are numeric.
+  // Exercise the real change listener and the real attempt readiness check.
+  for (const count of [2, 4, 9]) {
+    const instance = new Split();
+    const nodes = {};
+    let ran = 0;
+    instance.countAll=1; instance.body={textContent:''}; instance.padding=1; instance.iconSize=10;
+    instance.getContrastingColor=()=>''; instance.computeSizes=()=>{};
+    instance.getMinIconSize=()=>1; instance.createScreen=()=>{ran++;};
+    instance.createDivMessageStart=()=>{throw new Error('Unexpected waiting screen with valid attempts');};
+    instance.showError=(_where,error)=>{throw error;};
+    instance.gateSendStartSessions=()=>{};
+    instance.createDOMElement=(_tag,opts)=>{
+      const node={appendChild(){},addEventListener(name,fn){this[name]=fn;}};
+      nodes[opts.classnames]=node; return node;
+    };
+    instance.gateCreateSidebar();
+    const select=nodes['mmogame-select-split'];
+    select.value=String(count); select.change();
+    assert.equal(instance.countAll,count,'Seat count must remain a number after a UI selection');
+    assert.equal(instance.countX*instance.countY,count);
+    instance.sessionkeys=Array.from({length:count},(_,i)=>'session'+i);
+    instance.info={avatars:['avatar.svg']};
+    instance.gategetavatar=()=>0;
+    instance.splits=Array.from({length:count},(_,i)=>({avatarid:i+1,avatarpos:0}));
+    instance.callExternal=async(method,args)=>{
+      assert.equal(method,'mmogame_quiz_get_attempts_split');
+      assert.equal(args.sessionkeys,instance.sessionkeys.join(','));
+      return {state:1,statetime:0,attemptkeys:instance.sessionkeys.map((_,i)=>'attempt'+i),countqueries:1};
+    };
+    await instance.callGetAttemptsSplit();
+    assert.equal(ran,1,'Valid attempts should open gameplay immediately'); n++;
+  }
+  {
+    const instance=new Split();
+    instance.countAll=2;
+    instance.info={avatars:['a.svg','b.svg'],numavatars:[1,1]};
+    instance.sessionkeys=['session1','session2'];
+    instance.splits=[{avatarid:1,avatarpos:0},{avatarid:2,avatarpos:0}];
+    const gateInfo=instance.info;
+    let waiting=0, started=0, calls=0;
+    instance.computeSizes=()=>{};instance.getMinIconSize=()=>1;
+    instance.createScreen=()=>{started++;};
+    instance.createDivMessageStart=()=>{waiting++;};
+    instance.showError=(_where,error)=>{throw error;};
+    instance.callExternal=async()=>{
+      calls++;
+      return calls===1 ? {state:0,attemptkeys:[]} : {state:1,attemptkeys:['a','b'],statetime:0};
+    };
+    const previousTimer=context.setTimeout;
+    let retry;
+    try {
+      context.setTimeout=(fn,_delay)=>{retry=fn;};
+      await instance.callGetAttemptsSplit();
+      assert.equal(waiting,1);
+      assert.equal(instance.info,gateInfo,'Waiting must preserve gate data for retries');
+      assert.equal(typeof retry,'function');
+      await instance.callGetAttemptsSplit();
+      assert.equal(started,1);
+      assert.equal(calls,2); n++;
+    } finally { context.setTimeout=previousTimer; }
+  }
   {
     const {instance,sp,element} = fixture();
     instance.callExternal=async (method,params)=>{

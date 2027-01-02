@@ -20,5 +20,5 @@ class QuizProductionUpgrade(unittest.TestCase):
                 write(target,rel,(PORTS/'files'/rel).read_bytes())
             self.assertFalse(sync().blockers)
             main=target/'octopus-learning-games.php'
-            main.write_bytes(main.read_bytes().replace(b'Version: 1.11.1',b'Version: 1.10.5',1))
+            main.write_bytes(main.read_bytes().replace(b'Version: 1.12.2',b'Version: 1.10.5',1))
             self.assertTrue(any('Merge the reviewed 1.11.0 native files' in b for b in sync().blockers))

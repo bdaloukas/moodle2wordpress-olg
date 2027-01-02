@@ -149,6 +149,17 @@
 						statetime
 					} = response;
 
+					if (state !== 1 || ! Array.isArray( attemptkeys ) || attemptkeys.length !== this.countAll || attemptkeys.some( key => ! key )) {
+						this.createDivMessageStart( wp.i18n.__( 'js_wait_to_start', 'octopus-learning-games' ) );
+						setTimeout(
+							function () {
+								this.callGetAttemptsSplit();
+							}.bind( this ),
+							15000
+						);
+						return;
+					}
+
 					this.info = {
 						avatars: avatars,
 						attemptkeys: attemptkeys,
@@ -173,17 +184,6 @@
 
 					if (this.palette !== undefined) {
 						this.setColors( this.palette );
-					}
-
-					if (this.info.state !== 1 || ! this.info.attemptkeys || this.info.attemptkeys.length !== this.countAll || this.info.attemptkeys.some( key => ! key )) {
-						this.createDivMessageStart( wp.i18n.__( 'js_wait_to_start', 'octopus-learning-games' ) );
-						setTimeout(
-							function () {
-								this.callGetAttemptsSplit();
-							}.bind( this ),
-							15000
-						);
-						return;
 					}
 
 					if (this.info.statetime !== 0) {

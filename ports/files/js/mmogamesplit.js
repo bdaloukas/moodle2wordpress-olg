@@ -603,7 +603,7 @@
 			sel.addEventListener(
 				"change",
 				function () {
-					this.countAll = sel.value;
+					this.countAll = Number( sel.value );
 					this.countY   = Math.round( Math.sqrt( this.countAll ) );
 					this.countX   = Math.ceil( this.countAll / this.countY );
 

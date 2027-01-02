@@ -17,7 +17,7 @@ SIZE = {"width": 1920, "height": 1080}
 DEFAULT_TIMEOUT = 120
 CAPTION_HEIGHT = 72
 CAPTION_SIZE = {"width": SIZE["width"], "height": SIZE["height"] + CAPTION_HEIGHT}
-ACTIONS = {"wait", "click", "fill", "select", "count", "start", "pause", "manual", "wrong-answer", "open-details", "close-details", "choose-avatar", "choose-palette", "choose-option", "full-screen"}
+ACTIONS = {"wait", "click", "fill", "select", "count", "start", "pause", "manual", "wrong-answer", "open-details", "close-details", "choose-avatar", "choose-palette", "choose-option", "full-screen", "hangman-single"}
 LOGIN = {
     "moodle": ("/login/index.php", "#username", "#password", "#loginbtn"),
     "wordpress": ("/wp-login.php", "#user_login", "#user_pass", "#wp-submit"),
@@ -39,6 +39,32 @@ def site_url(base, path):
             and not any(ord(ch) < 32 for ch in path), "Use site-relative URLs (no traversal or external destinations).")
     return base.rstrip("/") + path
 
+def wordpress_generated(plan):
+    """Recognize only private generated loopback WordPress manifests."""
+    if not isinstance(plan,dict) or plan.get("platform")!="wordpress" or plan.get("synthetic") is not True:
+        return False
+    if urlsplit(plan.get("base_url","")).hostname not in ("localhost","127.0.0.1","::1") or plan.get("accounts"):
+        return False
+    if not re.fullmatch(r"[a-f0-9]{12}",str(plan.get("demo_token",""))): return False
+    pages=plan.get("pages")
+    if not isinstance(pages,dict) or not pages:return False
+    if not all(isinstance(v,dict) and type(v.get("page_id")) is int and v["page_id"]>0
+               and type(v.get("game_id")) is int and v["game_id"]>0 for v in pages.values()):
+        return False
+    return all(isinstance(row,dict) and row.get("role")=="public" and row.get("id") in pages and
+               row.get("url")==f"/?page_id={pages[row['id']]['page_id']}" for row in plan.get("scenes",[]))
+
+def wordpress_station_state(plan,row):
+    entry=plan.get("wordpress_stations",{}).get(row["id"])
+    if entry is None:return None
+    require(wordpress_generated(plan),"Station setup is restricted to generated loopback WordPress demos.")
+    require(row["role"]=="public" and row["id"] in {"quiz-majority","quiz-unanimity","quiz-arguegraph"}
+            and isinstance(entry,dict) and entry.get("id")==plan["pages"][row["id"]]["game_id"]
+            and re.fullmatch(r"[a-f0-9]{64}",str(entry.get("secret",""))),"Invalid synthetic station binding.")
+    u=urlsplit(plan["base_url"])
+    return {"cookies":[],"origins":[{"origin":f"{u.scheme}://{u.netloc}","localStorage":[
+        {"name":f"olg:quiz-collab:{entry['id']}","value":entry["secret"]}]}]}
+
 def validate_plan(plan, headed=False):
     require(isinstance(plan, dict) and plan.get("schema") == 1 and plan.get("platform") in LOGIN,
             "Expected schema 1 with platform moodle or wordpress.")
@@ -59,7 +85,7 @@ def validate_plan(plan, headed=False):
         for a in values:
             require(isinstance(a, dict) and a.get("action") in ACTIONS, "Unsupported scene action.")
             kind = a["action"]
-            if kind in {"wait", "click", "select", "fill", "count", "open-details", "close-details", "choose-avatar", "choose-palette", "choose-option", "full-screen"}:
+            if kind in {"wait", "click", "select", "fill", "count", "open-details", "close-details", "choose-avatar", "choose-palette", "choose-option", "full-screen", "hangman-single"}:
                 require(isinstance(a.get("selector"), str) and a["selector"].strip(), "Missing selector.")
             if kind in {"fill", "select"}:
                 require(isinstance(a.get("value"), str), "Select/fill require a text value.")
@@ -95,6 +121,10 @@ def validate_plan(plan, headed=False):
                     "Missing account for scene preparation.")
             site_url(base, pre.get("url", ""))
             steps(pre.get("steps", []))
+    if plan.get("wordpress_stations"):
+        require(isinstance(plan["wordpress_stations"],dict) and wordpress_generated(plan),"Invalid generated WordPress stations.")
+        require(set(plan["wordpress_stations"])<=ids,"Unknown station scene.")
+        for row in rows: wordpress_station_state(plan,row)
     return plan
 
 def get_playwright():
@@ -230,13 +260,32 @@ def choose_appearance(page, a, appearance):
 
 
 def perform_step(page, a, base, headed, appearance, timeout_ms=DEFAULT_TIMEOUT * 1000):
-    from playwright.sync_api import expect
     kind = a["action"]
     locator = page.locator(a["selector"]).first if "selector" in a else None
     if kind == "wait":
         locator.wait_for(state="visible")
     elif kind == "click":
-        locator.click()
+        if a["selector"] == ".mmogame-launch":
+            # The WordPress shortcode button is rendered before the footer
+            # scripts attach their handlers on DOMContentLoaded. A visible
+            # button alone is not evidence that the game is ready to launch.
+            page.wait_for_load_state("domcontentloaded", timeout=timeout_ms)
+            locator.click()
+            # Verify the native click actually opened the overlay before we
+            # attempt to select avatars, fill a nickname or inspect gameplay.
+            page.locator(".mmogame-overlay.is-open[aria-hidden='false']").first.wait_for(
+                state="visible", timeout=timeout_ms)
+        else:
+            locator.click()
+    elif kind == "hangman-single":
+        # The native first mode button is "one player" in every locale. Older
+        # schemas skip the mode selector and already expose the nickname gate.
+        # Wait for either actual entry path, never guess based on text.
+        nickname = page.locator(".olg-hangman-gate input").first
+        page.locator(a["selector"] + ", .olg-hangman-gate input").first.wait_for(
+            state="visible", timeout=timeout_ms)
+        if not nickname.is_visible():
+            locator.click()
     elif kind == "fill":
         locator.fill(a["value"])
     elif kind == "select":
@@ -244,6 +293,7 @@ def perform_step(page, a, base, headed, appearance, timeout_ms=DEFAULT_TIMEOUT *
         if locator.input_value() != a["value"]:
             locator.select_option(a["value"])
     elif kind == "count":
+        from playwright.sync_api import expect
         expect(page.locator(a["selector"])).to_have_count(a["value"], timeout=timeout_ms)
     elif kind == "start":
         # Never advance a legacy active game to its next phase on retry.
@@ -337,8 +387,9 @@ def perform(page, steps, base, headed, appearance=None, timeout_ms=DEFAULT_TIMEO
 
 
 def diagnostic_allowed(plan):
-    return (plan.get("synthetic") is True and plan.get("platform") == "moodle"
+    return ((plan.get("synthetic") is True and plan.get("platform") == "moodle"
             and urlsplit(plan["base_url"]).hostname in ("localhost", "127.0.0.1", "::1"))
+            or wordpress_generated(plan))
 
 
 # Inspect only local synthetic game traffic. No raw console messages, query
@@ -369,6 +420,17 @@ class BrowserDiagnostics:
             match = re.search(r"/(mod/mmogame/(?:assets/[A-Za-z0-9_./%-]+|[A-Za-z0-9_-]+\.php)|lib/(?:ajax/service(?:-nologin)?|requirejs|javascript|javascript-static)\.php|theme/(?:styles|image|javascript)\.php)$", path)
             if match:
                 return {"resource": "/" + match.group(1)[:200], "type": req.resource_type}
+            match = re.search(r"/(wp-content/plugins/octopus-learning-games/(?:generated/|shared/|js/|css/|type/)[A-Za-z0-9_./%-]+\.(?:js|css|svg|png|jpe?g|gif|webp|woff2?|mp3))$", path)
+            if match:
+                return {"resource": "/" + match.group(1)[:200], "type": req.resource_type}
+            # Support pretty and query-string WordPress REST routes, without
+            # recording request parameters or arbitrary URLs.
+            route = parse_qs(urlsplit(req.url).query).get("rest_route", [""])[0]
+            match = re.fullmatch(r"/octopus-learning-games/v1/(ajax|anagram|anagram-shared|crossword|hangman|pwn|snakes|syllable|wordsearch|quiz-collaboration)/?", route)
+            if not match:
+                match = re.search(r"/octopus-learning-games/v1/(ajax|anagram|anagram-shared|crossword|hangman|pwn|snakes|syllable|wordsearch|quiz-collaboration)/?$", path)
+            if match:
+                return {"resource": "/octopus-learning-games/v1/" + match.group(1), "type": req.resource_type}
             return {"resource": "[other local resource]", "type": req.resource_type}
         except (ValueError, AttributeError):
             return None
@@ -399,8 +461,21 @@ class BrowserDiagnostics:
             method = parse_qs(urlsplit(req.url).query).get("info", [""])[0]
             if method in {"mod_mmogame_start_sessions", "mod_mmogame_collaboration_start", "mod_mmogame_collaboration_refresh"} and response.status == 200 and len(self.ajax) < 20:
                 self.ajax[req] = (method, response)
+        info = self.resource(req)
+        if info and info["resource"].startswith("/octopus-learning-games/v1/") and response.status == 200 and len(self.ajax) < 20:
+            method = info["resource"]
+            try:
+                payload = req.post_data_json
+                if isinstance(payload, dict):
+                    candidate = payload.get("methodname") if method.endswith("/ajax") else payload.get("action")
+                    if candidate in {"mmogame_start_sessions", "mmogame_quiz_get_attempts_split", "mmogame_quiz_get_attempt",
+                                     "mmogame_quiz_send_answers_split", "mmogame_quiz_set_answer",
+                                     "start", "admit", "open", "current", "sync", "join"}:
+                        method += ":" + candidate
+            except (TypeError, ValueError, AttributeError):
+                pass
+            self.ajax[req] = (method, response)
         if response.status >= 400 and len(self.errors) < 30:
-            info = self.resource(response.request)
             if info:
                 self.errors.append(dict(info, status=response.status))
 
@@ -417,6 +492,24 @@ class BrowserDiagnostics:
     def ajax_summary(method, response):
         try:
             rows = response.json()
+            if method.startswith("/octopus-learning-games/v1/"):
+                data = rows.get("data") if isinstance(rows, dict) else None
+                if not isinstance(data, dict):
+                    return {"method": method, "error": "unexpected_response"}
+                code = data.get("errorcode")
+                summary = {"method": method, "service_error": bool(code)}
+                if isinstance(code, str) and code in {
+                        "invalid_parameter", "invalid_session", "invalid_sessionkey", "invalid_game",
+                        "invalid_avatarids", "no_user", "no_words", "game_unavailable", "game_waiting",
+                        "schema_pending", "storage_error", "busy", "invalid_attempt", "empty",
+                        "not_joined", "unauthorized", "rate_limit", "network"}:
+                    summary["errorcode"] = code
+                for key in ("avatars", "colorpalettes", "attemptkeys", "sessionkeys"):
+                    if isinstance(data.get(key), list):
+                        summary[key + "_returned"] = len(data[key])
+                if type(data.get("state")) is int and 0 <= data["state"] <= 100:
+                    summary["state"] = data["state"]
+                return summary
             if not isinstance(rows, list) or not rows or not isinstance(rows[0], dict):
                 return {"method": method, "error": "unexpected_response"}
             first = rows[0]
@@ -454,6 +547,26 @@ class BrowserDiagnostics:
                         document_ready_state: document.readyState
                     };
                 }""", timeout=2500)
+            elif page and origin(page.url) == origin(self.base):
+                result["interface"] = page.locator("body").evaluate("""body => {
+                    const wrapper = body.querySelector('.mmogame-wrapper');
+                    const root = wrapper?.querySelector('.mmogame-root');
+                    const overlay = wrapper?.querySelector('.mmogame-overlay');
+                    const gate = root?.querySelector('.mmogame-select-split');
+                    return {
+                        shortcode_present: !!wrapper,
+                        launch_present: !!wrapper?.querySelector('.mmogame-launch'),
+                        overlay_open: !!overlay?.classList.contains('is-open'),
+                        root_children: root?.childElementCount ?? 0,
+                        game_error_present: !!root?.querySelector('.mmogame-error'),
+                        split_selector_present: !!gate,
+                        selected_seats: gate && /^[0-9]+$/.test(gate.value) ? Number(gate.value) : null,
+                        nickname_fields: root?.querySelectorAll('form input[type="text"], form input:not([type])').length ?? 0,
+                        gameplay_seats: root?.querySelectorAll('[data-mmogame-multi-seat]').length ?? 0,
+                        toolbar_present: !!body.querySelector('.mmogame-multi-toolbar'),
+                        document_ready_state: document.readyState
+                    };
+                }""", timeout=2500)
         except Exception:
             pass
         return result
@@ -468,15 +581,42 @@ def wait_for_game_images(page):
         && getComputedStyle(img).display !== 'none').every(img => img.complete && img.naturalWidth > 0)""")
 
 
+def wordpress_diagnostic_target(plan, page, scene):
+    """Check a local synthetic page's actual game and title before saving pixels."""
+    if not wordpress_generated(plan) or scene not in plan["pages"]:
+        return False
+    expected = plan["pages"][scene]
+    if origin(page.url) != origin(plan["base_url"]):
+        return False
+    url = urlsplit(page.url)
+    # WordPress may redirect the plain page-ID URL to the generated slug
+    # when pretty permalinks are enabled.
+    canonical_path = urlsplit(plan["base_url"]).path.rstrip("/") + "/olg-demo-" + plan["demo_token"] + "-" + scene
+    if (parse_qs(url.query).get("page_id") != [str(expected["page_id"])]
+            and url.path.rstrip("/") != canonical_path):
+        return False
+    if page.locator(LOGIN["wordpress"][2]).is_visible():
+        return False
+    wrapper = page.locator(".mmogame-wrapper")
+    if wrapper.count() != 1 or wrapper.first.get_attribute("data-id", timeout=2000) != str(expected["game_id"]):
+        return False
+    # The shortcode ID alone does not establish that the current page is a
+    # synthetic demo. Require the exact generated title token as well.
+    label = "OLG Demo " + plan["demo_token"] + " " + scene
+    return label in page.title()
+
+
 def diagnostic_image(plan, page, output, scene, stage):
     # Save only local synthetic game pages, never login or arbitrary pages.
-    if not page or not plan.get("synthetic") or plan.get("platform") != "moodle":
+    if not page or not diagnostic_allowed(plan):
         return None
     try:
         base = plan["base_url"]
         path = urlsplit(page.url).path
-        if (urlsplit(base).hostname not in ("localhost", "127.0.0.1", "::1")
-                or origin(page.url) != origin(base)
+        if plan["platform"] == "wordpress":
+            if not wordpress_diagnostic_target(plan, page, scene):
+                return None
+        elif (origin(page.url) != origin(base)
                 or "/mod/mmogame/" not in path
                 or page.locator(LOGIN["moodle"][2]).is_visible()):
             return None
@@ -487,6 +627,7 @@ def diagnostic_image(plan, page, output, scene, stage):
         return str(target.relative_to(output)).replace("\\", "/")
     except Exception:
         return None
+
 
 def write_report(output, report):
     path = output / "report.json"
@@ -629,7 +770,8 @@ def capture(plan, output, *, password=None, screens=True, video=False, headed=Fa
                     if tempvideo:
                         tempvideo.mkdir()
                     stage = "browser-context"
-                    context = safe_context(browser, base, states[row.get("role", "public")], tempvideo, timeout_ms)
+                    state = wordpress_station_state(plan,row) if plan["platform"]=="wordpress" else None
+                    context = safe_context(browser, base, state or states[row.get("role", "public")], tempvideo, timeout_ms)
                     page = context.new_page()
                     tracker = BrowserDiagnostics(page, base) if diagnostic_allowed(plan) else None
                     stage = "navigation"

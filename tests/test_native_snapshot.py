@@ -11,6 +11,9 @@ from olg.source_sync import PORTS, asset
 # The complete union of the seven native update groups. This checks only
 # the manual snapshot, not WordPress ownership (which remains folder-based).
 EXPECTED = {
+    'css/mmogame-wp.css',
+    'type/anagram/js/mmogame-anagram.js',
+    'type/crossword/js/mmogame-crossword.js',
     'db/install.php',
     'type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-rest.php',
     'type/quiz/classes/collaboration/class-mmogame-quiz-collaboration-security.php',

@@ -11,13 +11,13 @@ assert.deepEqual(JSON.parse(read('generated/layout.json')), {schema: 4});
 const php = read('octopus-learning-games.php');
 const enqueue = php.slice(php.indexOf('function mmogame_enqueue_assets()'), php.indexOf('function mmogame_enqueue_assets_if_needed()'));
 const scripts = new Map(Array.from(enqueue.matchAll(/mmogame_enqueue_script_if_exists\(\s*'([^']+)'\s*,\s*'([^']+\.js)'/g), m => [m[1], m[2]]));
-assert.equal([...scripts].filter(([,p])=>p.startsWith('generated/')).length,14);
+assert.equal([...scripts].filter(([,p])=>p.startsWith('generated/')).length,15);
 for (const [,file] of scripts) exists(file);
 assert.equal(scripts.get('mmogame-bootstrap'),'js/mmogame-bootstrap.js');
 assert.equal(scripts.get('mmogame-hangman'),'type/hangman/js/mmogame-hangman.js');
 assert.equal(scripts.get('mmogame-quiz-collaboration'),'type/quiz/js/mmogame-quiz-collaboration.js');
 const styles = [...new Set([...enqueue.matchAll(/MMOGAME_URL\s*\.\s*'(generated\/[^']+\.css)'/g)].map(m=>m[1]))];
-assert.equal(styles.length,4);
+assert.equal(styles.length,5);
 for (const file of styles) { exists(file); assert.ok(enqueue.includes(`MMOGAME_DIR . '${file}'`)); }
 for (const locale of ['el','en_US']) {
     const base = `generated/languages/octopus-learning-games-${locale}-`;

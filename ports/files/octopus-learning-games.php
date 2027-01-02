@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Octopus Learning Games
  * Description: Educational games for individual, competitive and collaborative learning on WordPress.
- * Version: 1.11.1
+ * Version: 1.12.2
  * Requires at least: 6.2
  * Requires PHP: 8.1
  * Author: Vasileios Daloukas
@@ -22,7 +22,7 @@ define( 'MMOGAME_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MMOGAME_URL', plugin_dir_url( __FILE__ ) );
 
 define( 'MMOGAME_PLUGIN_FILE', __FILE__ );
-define( 'MMOGAME_VERSION', '1.11.1' );
+define( 'MMOGAME_VERSION', '1.12.2' );
 
 define( 'MMOGAME_DB_VERSION', '1.0.23' );
 
@@ -372,7 +372,11 @@ function mmogame_enqueue_assets() {
 			array( 'mmogame-wp' ), mmogame_filemtime( MMOGAME_DIR . 'type/anagram/anagram.css' ) );
 	}
 
-	if ( ! empty( $loaded_handles ) ) {
+	if ( mmogame_enqueue_script_if_exists( 'mmogame-multiinput', 'js/mmogame-multiinput.js' ) ) {
+        $loaded_handles[] = 'mmogame-multiinput';
+        wp_enqueue_style( 'mmogame-multiinput', MMOGAME_URL . 'css/mmogame-multiinput.css', array( 'mmogame-wp' ), mmogame_filemtime( MMOGAME_DIR . 'css/mmogame-multiinput.css' ) );
+    }
+    if ( ! empty( $loaded_handles ) ) {
 		$bootstrap_dependencies = array_merge( $loaded_handles, array( 'wp-i18n' ) );
 
 		mmogame_enqueue_script_if_exists(

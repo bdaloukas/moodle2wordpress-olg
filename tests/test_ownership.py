@@ -199,10 +199,10 @@ class OwnershipIntegration(unittest.TestCase):
     def test_native_version_is_the_candidate(self):
         self.install()
         main=self.target/"octopus-learning-games.php"
-        main.write_bytes(main.read_bytes().replace(b"Version: 1.11.1",b"Version: 1.11.2",1))
+        main.write_bytes(main.read_bytes().replace(b"Version: 1.12.2",b"Version: 1.12.3",1))
         s=self.checked()
         self.assertFalse(s.blockers,s.blockers)
-        self.assertEqual(s.report()["candidate_wordpress_version"],"1.11.2")
+        self.assertEqual(s.report()["candidate_wordpress_version"],"1.12.3")
         self.assertNotIn("octopus-learning-games.php",s.proposed)
 
     def test_native_write_cannot_pass_even_if_injected_in_plan(self):

@@ -33,7 +33,7 @@ from .release_policy import ARTWORK_RENAMES, REVIEWED_PREVIOUS_GENERATED, REVIEW
 
 from .list_compat import HELPER_PATH, GENERATED_CALL_COUNTS, NATIVE_CALL_COUNTS, OLD_CALL
 
-VERSION = "3.47.3"
+VERSION = "3.48.3"
 PORTS = Path(__file__).resolve().parent.parent / "ports"
 TEXT = {".php", ".js", ".css", ".svg", ".txt", ".json", ".po", ".pot", ".xml", ".md"}
 
@@ -210,6 +210,10 @@ class Sync:
             if tuple(map(int, re.findall(r"^\d+|(?<=\.)\d+", self.installed or ""))) < (1, 11, 0) or any(
                     not (self.target / path).is_file() for path in required):
                 self.blockers.append("Merge the reviewed 1.11.0 native files or install the clean reference first; normal synchronization preserves native code.")
+        if (not self.bootstrap and tuple(map(int,re.findall(r"^\d+|(?<=\.)\d+",self.catalog.get("wordpress_version") or ""))) >= (1,12,0)
+                and (tuple(map(int,re.findall(r"^\d+|(?<=\.)\d+",self.installed or ""))) < (1,12,0)
+                     or b"mmogame-multiinput" not in main)):
+            self.blockers.append("Install the complete 1.12.0 reference first; native MultiInput integration is intentionally not overwritten by daily sync.")
         pending = pending_backup(self.target)
         if pending:
             self.blockers.append(f'Unfinished deployment: run main.py --restore "{pending}" first')

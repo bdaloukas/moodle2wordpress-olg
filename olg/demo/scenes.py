@@ -155,3 +155,71 @@ def moodle_manifest(result):
     rows.sort(key=lambda row: priority.get(row["id"], 4))
     return with_appearance_scene({"schema": 1, "platform": "moodle", "base_url": base, "course_id": result["course_id"], "synthetic": True,
                                   "accounts": result["users"], "scenes": rows, "skipped": skipped})
+
+# Hangman has a native single/two-player choice when its modes schema is ready.
+# An older compatible schema can proceed directly to the nickname form.
+WP_HANGMAN_SINGLE = action("hangman-single", ".mmogame-root > .olg-hangman > button.olg-hangman-primary")
+
+
+def with_wordpress_hangman_scene(plan):
+    """Update only a generated local plan's known obsolete Hangman entry."""
+    old = [click(".mmogame-launch"), action("fill", ".olg-hangman-gate input", value="Demo"),
+           click(".olg-hangman-gate button[type=submit]")]
+    return dict(plan, scenes=[
+        dict(row, steps=[old[0], WP_HANGMAN_SINGLE, *old[1:]])
+        if row.get("id") == "hangman" and row.get("steps") == old else row
+        for row in plan["scenes"]])
+
+
+def wordpress_manifest(result):
+    """Native WordPress shortcode pages; different selectors from Moodle."""
+    pages = result["pages"]
+    rows = []
+    launch = [click(".mmogame-launch")]
+    def url(key):
+        return "/?" + urlencode({"page_id": pages[key]["page_id"]})
+    def add(key, title, ready, steps=(), shots=()):
+        if key in pages:
+            rows.append(scene(key, title, url(key), ready, [*launch, *steps], role="public", shots=shots))
+    def looks(palette, avatar, offset):
+        return [action("choose-palette", palette, value=offset), action("choose-avatar", avatar, value=offset)]
+    def split(count, offset, play=True):
+        base = [action("select", ".mmogame-select-split", value=str(count)),
+                action("count", ".mmogame-root .mmogame-area > .mmogame-split", value=count),
+                action("choose-palette", ".mmogame_color", value=offset),
+                *[action("choose-avatar", f".mmogame-root .mmogame-area > .mmogame-split:nth-child({i}) .mmogame-button-avatar",
+                         value=offset+i) for i in range(1,count+1)]]
+        return [*base, click(".mmogame-button-run"), action("count","[data-mmogame-multi-seat]",value=count)] if play else base
+    ready="[data-mmogame-multi-seat] [data-mmogame-multi-option]"
+    add("quiz-split-2","Quiz Split – Two learners practising independently on one screen",ready,split(2,2))
+    add("quiz-split-4","Quiz Split – Four learners practising independently on one screen",ready,split(4,4))
+    add("appearance","Personalization – Select the shared color palette and individual avatars",
+        ".mmogame-button-run",split(2,12,False))
+    add("multiinput","MultiInput for Windows – Assign devices or load the last local assignment",
+        ".mmogame-multi-toolbar[open] .mmogame-multi-setup",[*split(2,6),
+        action("open-details",".mmogame-multi-toolbar")])
+    add("feedback","Quiz Split – Answer-specific explanatory feedback",
+        "[data-olg-specificfeedback]",[ *split(2,8), action("wrong-answer")])
+    add("quiz","Quiz – Individual practice","#mmogame_quiz_input0",
+        [action("fill",".mmogame-gate-name",value="Demo"),
+         *looks(".mmogame-color",".mmogame-avatar",11),click(".mmogame-button-gate-submit")])
+    add("anagram","Anagram – Rearrange letters to find the word",".olg-anagram-rack .olg-anagram-tile",
+        [action("fill",".olg-anagram-gate input",value="Demo"),click(".olg-anagram-gate button[type=submit]")])
+    add("crossword","Crossword – Solve connected vocabulary clues",".olg-cw-cells .olg-cw-cell",
+        [action("fill",".olg-cw-seat form input",value="Demo"),click(".olg-cw-seat form button[type=submit]")])
+    add("hangman","Hangman – Guess the hidden word",".olg-hangman-word",
+        [WP_HANGMAN_SINGLE,action("fill",".olg-hangman-gate input",value="Demo"),click(".olg-hangman-gate button[type=submit]")])
+    for offset,(key,prefix,title,ready_selector) in enumerate((
+        ("pwn","pwn","PWN – Practice mental addition with falling numbers",".pwn-drop"),
+        ("snakes","snk","Snakes and Ladders – Answer questions and progress on the board",".snk-answer"),
+        ("syllable","syl","Syllable – Arrange syllables to form words",".syl-tray"),
+        ("wordsearch","ws","WordSearch – Find hidden words in the grid",".ws-cell"),
+    ),3):
+        add(key,title,ready_selector,[*looks(f".{prefix}-palettes button",f".{prefix}-choices button",offset),click(f".{prefix}-start")])
+    for mode,count in (("majority",3),("unanimity",2),("arguegraph",2)):
+        key=f"quiz-{mode}"
+        add(key,f"Quiz {'ArgueGraph' if mode=='arguegraph' else mode.title()} – Individual votes in a shared-screen classroom",
+            ".olg-qc-panel .olg-qc-choice",[action("count",".olg-qc-panel",value=count)])
+    return {"schema":1,"platform":"wordpress","synthetic":True,"base_url":result["base_url"],
+            "demo_token":result["token"],"accounts":{},"pages":pages,"scenes":rows,
+            "wordpress_stations":result.get("stations",{}),"skipped":result.get("skipped",[])}

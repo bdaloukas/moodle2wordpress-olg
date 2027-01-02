@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 from . import (anagram_shared_port, crossword_port, pwn_port,
-               quiz_collaboration_port, snakes_port, syllable_port, wordsearch_port)
+               quiz_collaboration_port, multiinput_port, snakes_port, syllable_port, wordsearch_port)
 
 SUPPORTED = {
     "anagram": ["alone", "aduel", "split", "splitrace", "splitcoop", "splitrelay",
@@ -28,6 +28,8 @@ class Port:
 
 
 PORTS_REGISTRY = (
+    Port("MultiInput", frozenset(multiinput_port.SOURCES), multiinput_port.generate,
+         "Independent local input generated from Moodle with WordPress overlay scoping."),
     Port("Crossword", frozenset({crossword_port.SOURCE}),
          lambda read: {crossword_port.TARGET: crossword_port.convert_grid(read(crossword_port.SOURCE))},
          "Crossword grid generated from the live Moodle source."),

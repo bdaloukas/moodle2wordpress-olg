@@ -60,4 +60,4 @@ class LearningAnalyticsTests(unittest.TestCase):
         name = "tests/learning-analytics.test.php"
         self.assertEqual(catalog["tests"][name], sha((PORTS / name).read_bytes()))
         self.assertIn("admin/includes/class-mmogame-admin-learning-analytics.php", catalog["files"])
-        self.assertEqual(catalog["wordpress_version"], "1.11.1")
+        self.assertEqual(catalog["wordpress_version"], "1.12.2")

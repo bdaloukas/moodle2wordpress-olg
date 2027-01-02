@@ -33,3 +33,5 @@ Use [tests/wordpress/README.md](tests/wordpress/README.md) to configure the
 separate test environment and explicitly install the development tests.
 Do not install them on a public production site. The native source code,
 test files and their license notices are preserved.
+
+For 1.12.2, install the full generated ZIP rather than only the native snapshot: MultiInput also requires generated browser scripts.

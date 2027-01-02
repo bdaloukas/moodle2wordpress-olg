@@ -81,7 +81,7 @@ class EditorTests(unittest.TestCase):
                 self.assertRegex(po[key],r"[Α-Ωα-ωάέήίόύώ]")
                 self.assertEqual(mo.gettext(key),po[key])
         catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
-        self.assertEqual(catalog["wordpress_version"],"1.11.1")
+        self.assertEqual(catalog["wordpress_version"],"1.12.2")
         for suffix in ("editor.php","editor-store.php"):
             rel=ADMIN + "class-mmogame-admin-question-" + suffix
             self.assertEqual(catalog["files"][rel]["sha256"],sha((self.root/rel).read_bytes()))

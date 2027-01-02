@@ -26,3 +26,8 @@ licenses when redistributing source or generated output.
 The original project is maintained by Vasileios Daloukas. Contributions
 that contain third-party materials must identify their provenance and
 redistribution permissions.
+
+The generated MultiInput controller and `ports/multiinput-companion/` are
+GPL-3.0-or-later. The WordPress package includes the GPLv3 license text with the
+controller; existing GPL-2.0-or-later files retain their notices. The optional
+Windows installer is a separately distributed source package.

@@ -122,7 +122,7 @@ def validate_path(rel, *, directory=False):
         if parts[0] == "baseline":
             require(not directory and rel == BASELINE, f"Unexpected baseline member: {rel!r}")
         if not directory and rel != BASELINE:
-            require(Path(rel).suffix.lower() in EXTENSIONS, f"Unreviewed source file type: {rel!r}")
+            require(Path(rel).suffix.lower() in EXTENSIONS or rel in {"ports/multiinput-companion/LICENSE","ports/multiinput-companion/native/MultiInput.cs"}, f"Unreviewed source file type: {rel!r}")
     return rel
 
 

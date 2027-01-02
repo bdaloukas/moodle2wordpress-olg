@@ -1,5 +1,30 @@
 # Changelog
 
+## 3.48.3 — WordPress 1.12.2 candidate
+- Handle the single-player Hangman mode selector and preserve compatibility with the direct nickname gate.
+- Provision PWN without a question bank, as required by the arithmetic engine. Older synthetic demos must be recreated for PWN.
+- Isolate the WordPress game overlay from theme content and move its close control out of the game layout.
+- No Moodle, Windows companion or database schema version changes.
+
+## 3.48.2 — WordPress demo capture reliability
+- Wait for WordPress DOMContentLoaded before clicking the native launch button, then verify that the game overlay opened.
+- Record bounded WordPress REST service summaries and interface state on failed synthetic captures.
+- Save diagnostic PNGs only when the generated loopback page, title token and actual shortcode ID match.
+- No WordPress, Moodle, MultiInput companion or database schema version changes.
+
+## 3.48.1 — WordPress 1.12.1 candidate
+- Normalize the seat count selected in the legacy Split gate to a number; valid Quiz Split attempts now pass the readiness check.
+- Preserve gate data while waiting for attempts, so subsequent polls do not access missing avatar metadata.
+- Test the actual gate change handler and attempt startup for 2, 4 and 9 learners, and the wait/retry path.
+- No Moodle, Windows companion or database schema version change.
+ 
+## 3.48.0 — WordPress 1.12.0 candidate
+- Review Moodle 2027010205: separate device capture, optional laptop touchpad, local last assignment and independent seat routing.
+- Generate WordPress MultiInput, preserve the shortcode overlay and add an optional common Windows companion 1.5.0.
+- Create real WordPress demo pages from synthetic content and capture all eight game types, shared Quiz screens, appearance, feedback and collaboration modes.
+- No changes to the WordPress database schema; no automatic deletion or remote publication.
+
+
 ## 3.47.3 — 2027-01-02
 
 - Capture the real two-seat Quiz Split appearance gate, with the shared color

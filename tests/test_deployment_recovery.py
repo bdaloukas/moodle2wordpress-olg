@@ -337,7 +337,7 @@ class RegistryTest(unittest.TestCase):
         matrix = json.loads((ROOT / "ports/tests/mode-matrix.json").read_text(encoding="utf-8"))
         self.assertEqual(matrix, SUPPORTED)
         self.assertEqual(sum(map(len,matrix.values())),61)
-        self.assertEqual(len(PORTS_REGISTRY),7)
+        self.assertEqual(len(PORTS_REGISTRY),8)
 
 
 if __name__ == "__main__":

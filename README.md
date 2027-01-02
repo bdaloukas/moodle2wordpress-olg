@@ -10,7 +10,7 @@ It maintains the WordPress port from reviewed Moodle inputs while preserving
 WordPress-specific development. It also builds and audits release ZIPs and
 supports controlled publication to the official WordPress.org SVN repository.
 
-Converter version **3.47.3** · WordPress reference **1.11.1** · layout **4**.
+Converter version **3.48.3** · WordPress reference **1.12.2** · layout **4**.
 
 This is not a universal Moodle-to-WordPress converter, a site migration tool,
 or a replacement for either plugin. New game modes, schema changes and
@@ -43,7 +43,7 @@ See [maintenance guide](docs/MAINTENANCE.md) for details.
 - PHP CLI and Node.js for the candidate syntax and regression checks.
 - A local Moodle `mod/mmogame` source tree and a separate WordPress
   development plugin directory for normal synchronization.
-- The current WordPress plugin uses layout 4 (reference 1.11.1). The
+- The current WordPress plugin uses layout 4 (reference 1.12.2). The
   minimum declared runtime versions are WordPress 6.2 and PHP 8.1.
 - SVN CLI for WordPress release previews and maintainer publication.
 - Git CLI for publishing this converter source repository; GitHub CLI (`gh`)
@@ -133,7 +133,7 @@ directory. A blocked check does not change installed plugin files. Stop
 active games, avoid concurrent changes and back up files and the database
 before applying updates. File restoration does not restore databases.
 
-For the 1.11.1 reference upgrade, use the reviewed Moodle 2027010101 source.
+For the 1.12.2 reference upgrade, use the reviewed Moodle 2027010205 source.
 First build a candidate with `--build` or merge the updated native WordPress
 files from `wordpress-dev/native/` into the development workspace. Back up
 files and the database; visit WordPress administration to migrate to schema
@@ -192,7 +192,7 @@ From the extracted new converter folder:
 
 ```bat
 py -3.12 main.py --github-preview
-py -3.12 main.py --github-publish --github-message "Update converter to 3.47.3"
+py -3.12 main.py --github-publish --github-message "Update converter to 3.48.3"
 py -3.12 main.py --github-status
 ```
 
@@ -200,8 +200,8 @@ Or publish a **complete converter source ZIP**, not an incremental patch or
 WordPress plugin ZIP:
 
 ```bat
-py -3.12 main.py --github-preview "C:/Downloads/moodle2wordpress-olg_3.47.3.zip" --github-message "Update converter to 3.47.3"
-py -3.12 main.py --github-publish "C:/Downloads/moodle2wordpress-olg_3.47.3.zip" --github-message "Update converter to 3.47.3"
+py -3.12 main.py --github-preview "C:/Downloads/moodle2wordpress-olg_3.48.3.zip" --github-message "Update converter to 3.48.3"
+py -3.12 main.py --github-publish "C:/Downloads/moodle2wordpress-olg_3.48.3.zip" --github-message "Update converter to 3.48.3"
 ```
 
 Review all additions, changes and deletions in `GITHUB-PLAN.txt`. To require
@@ -322,3 +322,56 @@ Maintainer: Vasileios Daloukas.
 The original converter is GPL-3.0-or-later; bundled reference material,
 WordPress code and individual assets retain their respective licenses
 and notices as described in [LICENSES.md](LICENSES.md).
+
+
+## WordPress demo and independent devices (3.48.3)
+
+Install the complete WordPress 1.12.2 candidate on a disposable LOCAL site first.
+The normal synchronization operation preserves native WordPress files; it must
+not be used instead of the full 1.12.2 upgrade.
+
+```bat
+python main.py --demo-all --demo-disposable --demo-platform wordpress --demo-root "C:\wamp64\www\wordpress"
+```
+
+For screenshots without recording, run `--demo-setup` with the same options
+then `python main.py --demo-screenshots --demo-platform wordpress --demo-latest`.
+No WordPress user password is needed. The helper creates new synthetic
+questions, game sessions and published shortcode pages on loopback only;
+never deletes existing data, and does not change native site settings. The
+private demo manifest contains synthetic classroom station tokens; do not
+publish it. Only publish captioned screenshots/MP4 after reviewing the report.
+The capture waits for WordPress footer scripts and verifies the native game overlay
+opened; failed local synthetic captures include guarded diagnostic PNGs and bounded
+REST/DOM diagnostics. Reuse an existing manifest without recreating demo pages,
+including for individual capture retries via repeatable `--demo-scene` flags.
+For PWN created before converter 3.48.3, provision a fresh local demo: PWN uses
+its internal arithmetic engine rather than a question bank. Existing games
+are never silently rewritten.
+The script varies the available native palette and avatar selections; native
+WordPress Anagram, Crossword, Hangman and collaboration do not expose the same
+appearance choosers as the corresponding Moodle games.
+
+### MultiInput companion
+
+The same 1.5.0 Windows companion supports Moodle and WordPress. The source and
+installer are built separately (no binary/native installer in the WordPress ZIP):
+
+```bat
+python main.py --multiinput-package
+```
+
+Before publishing the WordPress plugin, publish the generated source ZIP
+`mmoGame_MultiInput_Windows_1.5.0.zip` as a GitHub Release asset on tag
+`multiinput-1.5.0` of bdaloukas/moodle2wordpress-olg. The WordPress download
+link is pinned to that asset. Open the game overlay before clicking the
+Chrome/Edge extension. Independent control is available for the reviewed
+separate-panel modes only; cooperative or shared boards retain ordinary input.
+An older companion continues to work with Moodle, but WordPress requires the
+1.5.0 extension. Install the companion only from a trusted source.
+
+```bat
+gh release create multiinput-1.5.0 "..\olg-multiinput-release\mmoGame_MultiInput_Windows_1.5.0.zip" --repo bdaloukas/moodle2wordpress-olg --title "Octopus Learning Games MultiInput 1.5.0" --notes "Windows companion for Moodle and WordPress"
+```
+
+The Moodle-derived controller and companion retain GPL-3.0-or-later notices.

@@ -28,8 +28,8 @@ class QuizTransportTests(unittest.TestCase):
         self.assertEqual(self.catalog["tests"][name], sha((PORTS / name).read_bytes()))
 
     def test_release_and_schema(self):
-        self.assertEqual(self.catalog["wordpress_version"], "1.11.1")
-        self.assertIn("define( 'MMOGAME_VERSION', '1.11.1' );", self.bootstrap)
+        self.assertEqual(self.catalog["wordpress_version"], "1.12.2")
+        self.assertIn("define( 'MMOGAME_VERSION', '1.12.2' );", self.bootstrap)
         self.assertIn("define( 'MMOGAME_DB_VERSION', '1.0.23' );", self.bootstrap)
         for name in ("get-attempt", "get-highscore"):
             rel = f"type/quiz/classes/external/class-mmogame-quiz-{name}.php"

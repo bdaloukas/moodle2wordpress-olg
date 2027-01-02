@@ -20,6 +20,9 @@ NEW_URL = b"'shared/type/snakes/pix/snakes'"
 # Enables the security-only transition from a clean 1.10.5 release ZIP even
 # when the previous external synchronization state is missing.
 REVIEWED_PREVIOUS_GENERATED = {
+    # Exact Quiz Split files from WordPress 1.12.0.
+    "generated/type/quiz/js/mmogametypequizsplit.js": "77911c49b47dc6e5e3b5c634110cedc7ab7cf915962beb021c637ef00d443849",
+    "generated/js/mmogamesplit.js": "2d74abcd4edebf60a224250d631c09aa3f17488e5614e2e6aa810e6c07713a71",
     'generated/type/quiz/js/mmogame-quiz-collaboration-language.js': 'f33714fa78031f7a4dce2b8d01bd802955184b3d7868a52acb431eb9947b4c4f',
 
     "generated/type/quiz/classes/collaboration/mmogame_arguegraph_practice.php": "db7dabd5418d68e36271fcd1ec70dae299d127e8929e9d1e374ca2bd082cec44",

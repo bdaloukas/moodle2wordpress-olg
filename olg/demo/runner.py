@@ -10,8 +10,8 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-from .questions import write_questions
-from .scenes import moodle_manifest, with_appearance_scene
+from .questions import write_questions, WORDS, QUIZ
+from .scenes import moodle_manifest, with_appearance_scene, wordpress_manifest, with_wordpress_hangman_scene
 from .media import capture, validate_plan, preflight, DEFAULT_TIMEOUT
 from . import credentials
 
@@ -31,7 +31,8 @@ def add_arguments(parser, actions):
     ):
         actions.add_argument("--demo-" + flag, action="store_true", help=help_text)
     parser.add_argument("--demo-output", type=Path, help="Parent for private demo runs (default: sibling olg-demo-output)")
-    parser.add_argument("--demo-root", type=Path, help="Moodle installation containing config.php (or inferred from --source)")
+    parser.add_argument("--demo-platform", choices=("moodle","wordpress"), default="moodle", help="Platform to provision or reuse (default: moodle)")
+    parser.add_argument("--demo-root", type=Path, help="Local installation: Moodle config.php or WordPress wp-load.php / wp-config.php")
     parser.add_argument("--demo-category", type=int, default=1, help="Existing Moodle course category ID (default: 1)")
     parser.add_argument("--demo-disposable", action="store_true", help="Explicit consent to create synthetic course and accounts on disposable loopback Moodle")
     parser.add_argument("--demo-manifest", type=Path, help="Manifest from --demo-setup or a custom capture plan")
@@ -73,7 +74,7 @@ def run_directory(args, config, project, moodle_root=None):
     output.mkdir()
     return output
 
-def latest_manifest(parent):
+def latest_manifest(parent, platform="moodle"):
     """Reuse only a locally generated synthetic Moodle plan, never arbitrary plans."""
     paths = []
     for path in Path(parent).glob("demo-*/demo-manifest.json"):
@@ -83,15 +84,15 @@ def latest_manifest(parent):
         try:
             plan = json.loads(path.read_text(encoding="utf-8-sig"))
             validate_plan(plan, headed=True)
-            if credentials._generated_demo(plan):
+            if plan.get("platform")==platform and (credentials._generated_demo(plan) or generated_wordpress(plan)):
                 paths.append(path)
         except (OSError, ValueError, KeyError, TypeError):
             continue
     if not paths:
-        raise ValueError("No previous generated local Moodle demo found; pass --demo-manifest or create one with --demo-setup.")
+        raise ValueError("No previous generated local demo for this platform found; pass --demo-manifest or create one with --demo-setup.")
     newest = max(paths, key=lambda path: (path.stat().st_mtime_ns, path.parent.name))
     # Do not silently capture an older course or ask for an unknown password.
-    if not (newest.parent / credentials.FILENAME).is_file() and not os.environ.get("OLG_DEMO_PASSWORD"):
+    if platform=="moodle" and not (newest.parent / credentials.FILENAME).is_file() and not os.environ.get("OLG_DEMO_PASSWORD"):
         raise ValueError("The latest demo has no saved generated credential; use --demo-manifest with its password or create a fresh demo.")
     return newest
 
@@ -156,6 +157,42 @@ def provision(root, output, category, php, password):
     print("New demo course:", plan["course_id"], flush=True)
     return plan, password
 
+def resolve_wordpress_root(explicit):
+    if explicit is None:
+        raise ValueError("Provide --demo-root pointing to your disposable local WordPress installation.")
+    root=explicit.resolve()
+    if not (root/"wp-load.php").is_file() or not (root/"wp-config.php").is_file():
+        raise ValueError("--demo-root must contain wp-load.php and wp-config.php.")
+    return root
+
+def generated_wordpress(plan):
+    from .media import wordpress_generated
+    return wordpress_generated(plan)
+
+def provision_wordpress(root, output, php):
+    write_questions(output/"questions")
+    req={"disposable":True,"root":str(root),"token":secrets.token_hex(6),"words":WORDS,"quiz":QUIZ}
+    script=Path(__file__).with_name("setup_wordpress.php")
+    try:
+        proc=subprocess.run([php,str(script)],input=json.dumps(req),encoding="utf-8",errors="replace",
+                            capture_output=True,timeout=300)
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("WordPress demo setup timed out; inspect the local site before retrying.") from exc
+    for line in proc.stderr.splitlines():
+        if line.startswith(("Created demonstration page: ","Demo setup stopped: ")):
+            print(line,flush=True)
+    lines=[line for line in proc.stdout.splitlines() if line.startswith("OLG_DEMO_RESULT=")]
+    if proc.returncode or len(lines)!=1:
+        raise ValueError("WordPress demo provisioning failed. No automatic deletion; inspect new local pages.")
+    plan=wordpress_manifest(json.loads(lines[0].split("=",1)[1]))
+    validate_plan(plan)
+    # This file contains local, synthetic station credentials only. Never publish it or
+    # include it in the gallery/ZIP. No WordPress account password is created or used.
+    path=output/"demo-manifest.json"
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+    with os.fdopen(fd,"w",encoding="utf-8") as f: json.dump(plan,f,ensure_ascii=False,indent=2)
+    return plan
+
 def template():
     return {
         "schema": 1, "platform": "wordpress", "base_url": "http://localhost/wordpress",
@@ -171,7 +208,7 @@ def run(args, config, project):
     browser = args.demo_screenshots or args.demo_video or args.demo_all
     video = args.demo_video or args.demo_all
     if setup and not args.demo_disposable:
-        raise ValueError("Demo provisioning requires --demo-disposable; only use a disposable loopback Moodle.")
+        raise ValueError("Demo provisioning requires --demo-disposable; only use a disposable loopback installation.")
     if args.demo_all and args.demo_scene:
         raise ValueError("Create the demo first with --demo-setup, then select scene IDs using capture actions.")
     if not 10 <= args.demo_timeout <= 300:
@@ -179,17 +216,17 @@ def run(args, config, project):
     if args.demo_latest:
         if setup or not browser or args.demo_manifest:
             raise ValueError("--demo-latest requires a capture action without --demo-manifest or provisioning.")
-        args.demo_manifest = latest_manifest((args.demo_output or (project.parent / "olg-demo-output")).resolve())
+        args.demo_manifest = latest_manifest((args.demo_output or (project.parent / "olg-demo-output")).resolve(), args.demo_platform)
         print("Reusing demo manifest:", args.demo_manifest, flush=True)
     if setup and args.demo_manifest:
         raise ValueError("Provisioning creates its own manifest; do not provide --demo-manifest.")
     if browser and not setup and not args.demo_manifest:
-        raise ValueError("Provide --demo-manifest from --demo-setup, or use --demo-all on disposable Moodle.")
+        raise ValueError("Provide --demo-manifest from --demo-setup, or use --demo-all on a disposable installation.")
     if args.demo_manifest and not browser:
         raise ValueError("--demo-manifest requires a capture action.")
     if args.demo_scene and not browser:
         raise ValueError("--demo-scene requires a capture action.")
-    root = resolve_moodle_root(args.demo_root, config.get("source")) if setup else None
+    root = (resolve_wordpress_root(args.demo_root) if args.demo_platform=="wordpress" else resolve_moodle_root(args.demo_root, config.get("source"))) if setup else None
     plan = None if setup else (json.loads(args.demo_manifest.read_text(encoding="utf-8-sig"))
                                if browser else None)
     if plan:
@@ -198,6 +235,10 @@ def run(args, config, project):
             # Upgrade only generated local plans in memory. Keep the saved
             # manifest and its private credential untouched.
             plan = with_appearance_scene(plan)
+            validate_plan(plan, args.demo_headed)
+        elif generated_wordpress(plan):
+            # Repair the known old Hangman gate without modifying saved data.
+            plan = with_wordpress_hangman_scene(plan)
             validate_plan(plan, args.demo_headed)
         ids = {r["id"] for r in plan["scenes"]}
         if not set(args.demo_scene) <= ids:
@@ -216,7 +257,10 @@ def run(args, config, project):
         print(json.dumps(write_questions(output / "questions"), ensure_ascii=False))
         return 0
     if setup:
-        plan, password = provision(root, output, args.demo_category, config["php"], password)
+        if args.demo_platform=="wordpress":
+            plan, password = provision_wordpress(root, output, config["php"]), None
+        else:
+            plan, password = provision(root, output, args.demo_category, config["php"], password)
     if browser:
         for omitted in plan.get("skipped", []):
             print(f'Skipped optional scene: {omitted["id"]} — {omitted["reason"]}', flush=True)

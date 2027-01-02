@@ -1,0 +1,62 @@
+/* Keep the real game isolated from the containing WordPress theme. */
+.mmogame-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    z-index: 999999;
+    background: #fff;
+    isolation: isolate;
+    overflow: auto;
+}
+
+.mmogame-overlay.is-open { display: block; }
+
+.mmogame-root {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+/* The generic close button must not consume space before the game root.
+ * Game-specific styles for legacy Anagram and Hangman can still override it. */
+.mmogame-overlay > .mmogame-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    z-index: 1;
+    background: #fff;
+    color: #172f49;
+    border: 1px solid #718398;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+/* Legacy Quiz uses viewport-based positioning starting at the top-left.
+ * Keep its close control clear of the avatar and question controls. */
+.mmogame-wrapper[data-type="quiz"]:is([data-mode="alone"],[data-mode="aduel"],[data-mode="split"]) .mmogame-overlay {
+    overflow: hidden;
+}
+.mmogame-wrapper[data-type="quiz"]:is([data-mode="alone"],[data-mode="aduel"],[data-mode="split"]) .mmogame-overlay > .mmogame-close {
+    top: auto;
+    right: auto;
+    bottom: 12px;
+    left: 12px;
+}
+
+/* Crossword is a scrolling native game, not a viewport-sized legacy canvas. */
+.mmogame-wrapper[data-type="crossword"] .mmogame-overlay {
+    background: #f0f5f6;
+}
+.mmogame-wrapper[data-type="crossword"] .mmogame-root {
+    height: auto;
+    padding: 48px 12px 24px;
+}
+
+/* These games provide their own accessible close controls, which invoke
+ * the generic button programmatically. Avoid a duplicate visible control. */
+.mmogame-overlay:has(.olg-qc,.olg-as-header) > .mmogame-close {
+    visibility: hidden;
+}

@@ -81,4 +81,4 @@ class QualityTests(unittest.TestCase):
         catalog = json.loads((PORTS / "catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog["files"][QUALITY]["sha256"], sha((self.root / QUALITY).read_bytes()))
         self.assertFalse(official_has(QUALITY))
-        self.assertEqual(catalog["wordpress_version"], "1.11.1")
+        self.assertEqual(catalog["wordpress_version"], "1.12.2")

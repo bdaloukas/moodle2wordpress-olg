@@ -413,6 +413,13 @@
         install(table, feedback, fresh) {
             const previous = this.tables.get(table.leader);
             table.nodes = previous?.nodes || table.wells.map(() => add(this.grid, 'section', 'pwn-panel'));
+            if (!previous && this.mode === 'split') {
+                table.nodes.forEach(node => node.addEventListener('mmogame-multi-key', event => {
+                    if (node.onmmogamemultikey) {
+                        node.onmmogamemultikey(event);
+                    }
+                }));
+            }
             this.tables.set(table.leader, table);
             for (const user of table.users) {
                 const p = this.players[user.seat];
@@ -445,6 +452,10 @@
             well.members.forEach(seat => {
                 this.players[seat].panel = panel;
             });
+            if (this.mode === 'split' && well.members.length === 1) {
+                panel.dataset.mmogameMultiSeat = String(well.members[0]);
+                panel.onmmogamemultikey = event => this.keyDown(event, well.members[0]);
+            }
             panel.setAttribute('aria-busy', active.some(p => p.pending));
             panel.style.setProperty('--accent', main.accent);
             panel.style.setProperty('--rows', this.settings.height + 2);
@@ -700,7 +711,7 @@
             }
             window.requestAnimationFrame(time => this.frame(time));
         }
-        keyDown(e) {
+        keyDown(e, assignedSeat = null) {
             if (e.ctrlKey || e.metaKey || e.altKey || this.help.open || !this.players || e.target.tagName === 'SELECT') {
                 return;
             }
@@ -716,7 +727,7 @@
             }
             e.preventDefault();
             const side = Number(code.startsWith('Arrow') || code.startsWith('Numpad'));
-            let p = this.players[this.players.length === 1 ? 0 : side];
+            let p = this.players[assignedSeat ?? (this.players.length === 1 ? 0 : side)];
             if (this.phase === 'playing' && ['splitrelay', 'splitteamrace'].includes(this.mode)) {
                 p = this.players.find(person => person.task && (this.mode === 'splitrelay' || person.task.index === side));
             }

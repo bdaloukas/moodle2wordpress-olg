@@ -60,6 +60,7 @@ def parse_arguments(argv=None):
         "--restore", type=Path, metavar="BACKUP",
         help="Restore a completed file-only backup",
     )
+    action.add_argument("--multiinput-package", action="store_true", help="Build a separate Windows MultiInput source and installer ZIP")
     demo.add_arguments(parser, action)
     parser.add_argument(
         "--config", type=Path,
@@ -138,6 +139,10 @@ def run_native_tests(config):
 
 def main(argv=None):
     args = parse_arguments(argv)
+    if args.multiinput_package:
+        from olg.multiinput_companion import package
+        print(package(PROJECT_ROOT, args.output or PROJECT_ROOT.parent / "olg-multiinput-release"))
+        return 0
     if args.restore:
         print(json.dumps(restore(args.restore), ensure_ascii=False))
         return 0
